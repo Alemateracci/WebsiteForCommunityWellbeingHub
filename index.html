@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  Language choice page (entry point of the website)
+  Purpose: sends visitors to the home page in their browser language
+  (Polish → frontend/pl/, Ukrainian → frontend/uk/, anything else → frontend/en/).
+  If JavaScript is off, the three buttons below let the visitor choose.
+  No header or footer here – it is only a language chooser.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Community Wellbeing Hub – choose your language</title>
+    <meta name="description" content="Community Wellbeing Hub, Wrocław. Choose your language: English, Polski, Українська.">
+    <!-- Links to each language version (for search engines) -->
+    <link rel="alternate" hreflang="en" href="frontend/en/">
+    <link rel="alternate" hreflang="pl" href="frontend/pl/">
+    <link rel="alternate" hreflang="uk" href="frontend/uk/">
+    <link rel="alternate" hreflang="x-default" href="frontend/en/">
+    <!-- Styles: fonts, global variables and this page's layout -->
+    <link rel="stylesheet" href="frontend/assets/css/fonts.css">
+    <link rel="stylesheet" href="frontend/assets/css/global.css">
+    <link rel="stylesheet" href="frontend/assets/css/language.css">
+    <!-- Redirect to the visitor's language -->
+    <script>
+      /* Sends visitors to their browser language (Polish or Ukrainian), otherwise English.
+         The links below still work if JavaScript is off. */
+      (function () {
+        var langs = navigator.languages || [navigator.language || 'en'];
+        var target = 'en';
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i]).toLowerCase().slice(0, 2);
+          if (code === 'pl' || code === 'uk' || code === 'en') {
+            target = code;
+            break;
+          }
+        }
+        // Clean folder link on a server, index.html when opened straight from files
+        var file = window.location.protocol === 'file:' ? 'index.html' : '';
+        window.location.replace('frontend/' + target + '/' + file);
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Fallback: logo, name and three language buttons -->
+    <main class="language-page">
+      <img class="language-page__logo" src="frontend/assets/images/logo.svg" alt="" width="72" height="72">
+      <h1>Community Wellbeing Hub</h1>
+      <p>Choose your language <span lang="pl">· Wybierz język</span> <span lang="uk">· Оберіть мову</span></p>
+      <ul class="language-page__list">
+        <li><a class="btn btn--secondary" href="frontend/en/" lang="en" hreflang="en">English</a></li>
+        <li><a class="btn btn--secondary" href="frontend/pl/" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a class="btn btn--secondary" href="frontend/uk/" lang="uk" hreflang="uk">Українська</a></li>
+      </ul>
+    </main>
+    <!-- Makes the folder links work when the site is opened from files -->
+    <script>
+      /* When opened from files, folder links need index.html added */
+      if (window.location.protocol === 'file:') {
+        document.querySelectorAll('a[href$="/"]').forEach(function (a) {
+          a.setAttribute('href', a.getAttribute('href') + 'index.html');
+        });
+      }
+    </script>
+  </body>
+</html>
