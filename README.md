@@ -11,7 +11,7 @@ The Community Wellbeing Hub website gives local residents one place to find well
 ## How the website is structured
 
 ```
-index.html                 language choice page (entry point)
+index.html                 entry point – opens the home page in the browser language
 frontend/
 ├── assets/                shared files used by every page
 │   ├── css/               global.css, layout.css, fonts.css + one CSS file per page
@@ -25,8 +25,6 @@ frontend/
 ├── pl/                    Polish pages (same structure)
 └── uk/                    Ukrainian pages (same structure)
 ```
-
-**Languages.** Each language has its own folder and URL (`/frontend/en/`, `/frontend/pl/`, `/frontend/uk/`). Every page exists in all three languages, and the language switch opens the same page in the other language. The `index.html` in the project root sends visitors to the home page in their browser language (Polish, Ukrainian, otherwise English) and shows three language buttons if JavaScript is off.
 
 **Clean URLs.** Each page has its own folder with an `index.html` inside, so addresses look like `/frontend/en/services/` instead of `/frontend/en/services.html`. Links point to the folder. A server (Live Server, GitHub Pages or the back end) opens `index.html` automatically. When the site is opened straight from the files, `layout.js` adds `index.html` to these links so they still work. The home page and the error page are the only files directly in the language folder.
 
