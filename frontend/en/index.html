@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  Home page (English version)
+  Purpose: home page – explains what the Hub is and links to the main tasks.
+  Structure: skip link → header → urgent help banner → main content → footer.
+  The same page exists in English (en), Polish (pl) and Ukrainian (uk);
+  the language switch links between them. Styles: global.css + layout.css.
+-->
+<html lang="en" class="no-js">
+  <head>
+    <!-- Page title, description and links to the other language versions -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home – Community Wellbeing Hub</title>
+    <meta name="description" content="Free local health and wellbeing services, events and support in Wrocław.">
+    <link rel="alternate" hreflang="en" href="../en/">
+    <link rel="alternate" hreflang="pl" href="../pl/">
+    <link rel="alternate" hreflang="uk" href="../uk/">
+    <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <script src="../assets/js/layout.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <!-- ===== HEADER (same on every page) ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <!-- Logo: links to the home page -->
+        <a class="brand" href="./" aria-label="Community Wellbeing Hub – home page"><img class="brand__mark" src="../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
+        <!-- Book now (main action) and the menu button shown on smaller screens -->
+        <div class="header-actions">
+          <a class="btn btn--primary header-book" href="./booking/">Book now</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Menu" data-close-label="Close">
+            <img class="icon icon--open" src="../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Menu</span>
+          </button>
+        </div>
+        <!-- Menu panel: always visible on wide screens, opened by the menu button on small screens -->
+        <div class="nav-panel" id="nav-panel">
+          <!-- Main menu: the current page is marked with aria-current -->
+          <nav class="main-nav" aria-label="Main menu">
+            <ul class="main-nav__list">
+              <li><a class="main-nav__link" href="./" aria-current="page">Home</a></li>
+              <li><a class="main-nav__link" href="./services/">Services</a></li>
+              <li><a class="main-nav__link" href="./events/">Events</a></li>
+              <li><a class="main-nav__link" href="./news/">News</a></li>
+              <li><a class="main-nav__link" href="./about/">About</a></li>
+              <li><a class="main-nav__link" href="./support/">Support</a></li>
+              <li><a class="main-nav__link" href="./contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <!-- Tools: language switch (keeps you on the same page) and larger text button -->
+          <div class="header-tools">
+            <nav aria-label="Choose language" class="lang-nav">
+              <ul class="lang-switch">
+                <li><a href="../en/" lang="en" hreflang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+                <li><a href="../pl/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+                <li><a href="../uk/" lang="uk" hreflang="uk"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+              </ul>
+            </nav>
+            <button class="text-size-btn" type="button" aria-pressed="false" data-text-size><img class="icon" src="../assets/images/icons/text-size.svg" alt="" width="20" height="20"><span>Larger text</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
+    <section class="urgent-banner" aria-label="Urgent help">
+      <div class="container urgent-banner__inner"><img class="icon" src="../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>This website is not for emergencies. In danger now? Call 112.</span><a href="./emergency/">Get urgent help</a></div>
+    </section>
+    <!-- ===== MAIN CONTENT (different on every page) ===== -->
+    <main id="main" tabindex="-1">
+      <div class="container page-placeholder">
+        <h1>Home</h1>
+        <p>This page is being built.</p>
+      </div>
+    </main>
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <!-- "Still need help?" box with a link to the Contact page -->
+        <div class="help-box">
+          <div>
+            <h2>Still need help?</h2>
+            <p>Can’t find what you need? Our team is happy to help.</p>
+          </div>
+          <a class="btn btn--primary" href="./contact/">Contact us</a>
+        </div>
+        <!-- Four footer columns -->
+        <div class="footer-grid">
+          <!-- 1. Contact details: address, phone, email, opening hours -->
+          <section aria-labelledby="f-contact">
+            <h2 id="f-contact">Contact details</h2>
+            <address class="footer-contact">
+              <p><img class="icon" src="../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Address: </span>ul. Przykładowa 12, 50-001 Wrocław</span></p>
+              <p><img class="icon" src="../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Phone: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></p>
+              <p><img class="icon" src="../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Email: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></p>
+              <p><img class="icon" src="../assets/images/icons/clock.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Opening hours: </span>Mon–Fri 9:00–18:00, Sat 10:00–14:00</span></p>
+            </address>
+          </section>
+          <!-- 2. Links to all main pages (sitemap) -->
+          <nav aria-labelledby="f-pages">
+            <h2 id="f-pages">Pages</h2>
+            <ul class="footer-list">
+              <li><a href="./">Home</a></li>
+              <li><a href="./services/">Services</a></li>
+              <li><a href="./events/">Events</a></li>
+              <li><a href="./news/">News</a></li>
+              <li><a href="./about/">About</a></li>
+              <li><a href="./support/">Support</a></li>
+              <li><a href="./contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <!-- 3. Short description of the Hub -->
+          <section aria-labelledby="f-about">
+            <h2 id="f-about">About the Hub</h2>
+            <p>A free local service supporting the health and wellbeing of everyone living in Wrocław.</p>
+            <p class="footer-more"><a href="./about/">More about us</a></p>
+          </section>
+          <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
+          <nav aria-labelledby="f-help">
+            <h2 id="f-help">Help and information</h2>
+            <ul class="footer-list">
+              <li><a href="./support/">Support and FAQ</a></li>
+              <li><a href="./cancel/">Cancel a booking</a></li>
+              <li><a href="./privacy/">Privacy policy</a></li>
+              <li><a href="./accessibility/">Accessibility statement</a></li>
+              <li><a class="footer-urgent" href="./emergency/">Get urgent help</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Bottom row: copyright and language switch -->
+        <div class="footer-bottom">
+          <p>© 2026 Community Wellbeing Hub. Prototype created for a university project.</p>
+          <div class="footer-lang"><span class="visually-hidden">Choose language:</span>
+            <ul class="lang-switch">
+              <li><a href="../en/" lang="en" hreflang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+              <li><a href="../pl/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+              <li><a href="../uk/" lang="uk" hreflang="uk"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
