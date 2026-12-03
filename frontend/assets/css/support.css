@@ -1,0 +1,176 @@
+/* =========================================================
+   support.css – Support page
+   Question search, questions as an accordion and the
+   "Didn't find your answer?" section with the contact form
+   (form card styles come from contact.css).
+   ========================================================= */
+
+.support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+
+  padding-block: var(--space-5) var(--space-6);
+}
+
+/* Search the questions */
+
+.faq-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+
+  margin-bottom: var(--space-5);
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.faq-search__status {
+  min-height: 1.5em;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* No questions found */
+
+.faq-empty {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+.faq-empty h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+}
+
+.faq-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+
+  margin-top: var(--space-2);
+}
+
+/* Topics */
+
+.faq {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.faq-topic h2 {
+  margin-bottom: var(--space-2);
+}
+
+.faq-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* One question and its answer */
+
+.faq-item {
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.faq-item__question {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.faq-item__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
+
+  font-weight: 700;
+  text-align: left;
+
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  cursor: pointer;
+}
+
+.faq-item__button:hover {
+  color: var(--teal-800);
+  background: var(--teal-50);
+}
+
+.faq-item__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform .2s ease;
+}
+
+.faq-item__button[aria-expanded="true"] .faq-item__icon {
+  transform: rotate(180deg);
+}
+
+.faq-item__answer {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.faq-item__answer > * + * {
+  margin-top: var(--space-1);
+}
+
+.faq-item__answer ul {
+  display: grid;
+  gap: .25rem;
+  padding-left: 1.25rem;
+}
+
+/* Didn't find your answer: next to the questions, or under them on small screens */
+
+.support-message h2 {
+  margin-bottom: var(--space-1);
+}
+
+.support-message > p {
+  margin-bottom: var(--space-3);
+}
+
+.support-message .contact-form-card {
+  padding: var(--space-3);
+}
+
+/* Smaller screens */
+
+@media (max-width: 60rem) {
+  .support-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .faq-item__button {
+    padding: var(--space-2);
+  }
+  .faq-item__answer {
+    padding: 0 var(--space-2) var(--space-2);
+  }
+  .faq-search {
+    padding: var(--space-2);
+  }
+}

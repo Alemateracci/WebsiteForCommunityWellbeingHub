@@ -322,9 +322,13 @@ a:hover {
 }
 
 .field__tag {
+  display: inline-block;
+
   margin-left: .35rem;
+
   font-weight: 600;
   font-size: var(--text-small);
+
   color: var(--muted);
 }
 
@@ -483,6 +487,10 @@ textarea.input {
 }
 
 /* The box is drawn with CSS so its inside can change colour */
+
+.check > span {
+  min-width: 0;
+}
 
 .check input {
   flex: none;

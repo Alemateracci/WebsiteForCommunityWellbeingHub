@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Support page (Polish version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: answers to common questions (accordion with search) and the same contact form as the Contact page.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + contact.css, support.css.
 -->
 <html lang="pl" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pomoc i FAQ – Community Wellbeing Hub</title>
-    <meta name="description" content="Pomoc i FAQ – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Odpowiedzi na częste pytania o rezerwację, anulowanie, wizytę w Hubie i Twoje dane oraz formularz do zadania innego pytania.">
     <link rel="alternate" hreflang="en" href="../../en/support/">
     <link rel="alternate" hreflang="pl" href="../../pl/pomoc/">
     <link rel="alternate" hreflang="uk" href="../../uk/dovidka/">
@@ -25,8 +24,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/contact.css">
+    <link rel="stylesheet" href="../../assets/css/support.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/contact-form.js" defer></script>
+    <script src="../../assets/js/support.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +80,285 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
-          <ol>
-            <li><a href="../">Strona główna</a></li>
-            <li><span aria-current="page">Pomoc i FAQ</span></li>
-          </ol>
-        </nav>
-        <h1>Pomoc i FAQ</h1>
-        <p>Ta strona jest w budowie. Nagłówek, menu i stopka już działają, więc możesz sprawdzić linki.</p>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+            <ol>
+              <li><a href="../">Strona główna</a></li>
+              <li><span aria-current="page">Pomoc i FAQ</span></li>
+            </ol>
+          </nav>
+          <h1>Pomoc i pytania</h1>
+          <p class="page-head__intro">Znajdź szybkie odpowiedzi na częste pytania. Jeśli nie znajdziesz tego, czego szukasz, wyślij nam wiadomość przez formularz na tej stronie.</p>
+        </div>
+      </div>
+      <div class="container support-layout">
+        <!-- Left (or top on small screens): search and questions -->
+        <div class="support-main">
+          <!-- Search the questions (needs JavaScript, so it is hidden until the script runs) -->
+          <div class="faq-search" role="search" hidden data-faq-search data-found-one="Znaleziono 1 pytanie" data-found-many="Znalezione pytania: {n}">
+            <label class="field__label" for="faq-search-input">Szukaj w pytaniach</label>
+            <input class="input" id="faq-search-input" type="search" placeholder="np. anulowanie, bezpłatnie, wózek" autocomplete="off" aria-describedby="faq-status">
+            <p class="faq-search__status" id="faq-status" role="status" aria-live="polite" data-faq-status></p>
+          </div>
+          <!-- Shown when no question matches the search -->
+          <div class="faq-empty" hidden data-faq-empty>
+            <h2>Żadne pytanie nie pasuje do wyszukiwania</h2>
+            <p>Spróbuj krótszego lub innego słowa, na przykład <strong>rezerwacja</strong>, <strong>anuluj</strong>, <strong>bezpłatnie</strong> lub <strong>schody</strong>.</p>
+            <p class="faq-empty__actions">
+              <a href="#support-message-title">Albo wyślij nam swoje pytanie</a>
+              <button class="btn btn--secondary" type="button" data-faq-clear>Wyczyść wyszukiwanie</button>
+            </p>
+          </div>
+          <!-- Questions grouped by topic; each question opens its answer (accordion) -->
+          <div class="faq" data-faq>
+            <!-- Topic: Rezerwacja i anulowanie -->
+            <section class="faq-topic" aria-labelledby="topic-booking" data-faq-topic>
+              <h2 id="topic-booking">Rezerwacja i anulowanie</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-1-q" data-faq-button>
+                      <span>Jak zarezerwować miejsce?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-1">
+                    <p>Znajdź zajęcia na stronie <a href="../wydarzenia/">Wydarzenia</a> i naciśnij <strong>Zarezerwuj</strong>. Rezerwacja ma trzy krótkie kroki: wybierz termin, podaj, kto przyjdzie, a potem sprawdź i potwierdź. Możesz też zarezerwować telefonicznie: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-2" id="faq-2-q" data-faq-button>
+                      <span>Czy potrzebuję konta?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-2">
+                    <p>Nie. Nigdy nie potrzebujesz konta ani hasła. Przy rezerwacji prosimy tylko o imię i nazwisko oraz adres e-mail.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-3" id="faq-3-q" data-faq-button>
+                      <span>Czy mogę zarezerwować miejsce dla kogoś innego?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-3">
+                    <p>Tak. W kroku 2 wybierz <strong>Ktoś inny</strong>. Potrzebujemy tylko imienia i nazwiska tej osoby oraz Twojego adresu e-mail. Potwierdzenie wyślemy do Ciebie, a także do niej, jeśli podasz jej e-mail.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-4" id="faq-4-q" data-faq-button>
+                      <span>Jak anulować rezerwację?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-4">
+                    <p>Anulowanie jest bezpłatne i zajmuje chwilę. Możesz:</p>
+                    <ul>
+                      <li>użyć linku <strong>Anuluj rezerwację</strong> w e-mailu z potwierdzeniem albo</li>
+                      <li>zadzwonić do Hubu: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</li>
+                    </ul>
+                    <p>Jeśli nie możesz przyjść, anuluj rezerwację, aby ktoś inny mógł zająć Twoje miejsce.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-5" id="faq-5-q" data-faq-button>
+                      <span>Co jeśli na zajęciach nie ma miejsc?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-5">
+                    <p>Większość zajęć odbywa się co tydzień. Na stronie <a href="../wydarzenia/">Wydarzenia</a> zobaczysz inne terminy z wolnymi miejscami.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Topic: Wizyta w Hubie -->
+            <section class="faq-topic" aria-labelledby="topic-visiting" data-faq-topic>
+              <h2 id="topic-visiting">Wizyta w Hubie</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-6" id="faq-6-q" data-faq-button>
+                      <span>Czy to coś kosztuje?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-6">
+                    <p>Nie. Wszystkie nasze usługi i wydarzenia są bezpłatne dla wszystkich mieszkańców Wrocławia.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-7" id="faq-7-q" data-faq-button>
+                      <span>Czy mogę wejść z wózkiem inwalidzkim lub dziecięcym?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-7">
+                    <p>Tak. Główne wejście jest bez schodów, a sala wspólna, kuchnia i toaleta dla osób z niepełnosprawnościami są na parterze. Do sali 2 prowadzą tylko schody, dlatego przy każdym wydarzeniu podajemy, czy jest dostęp bez schodów. Więcej w <a href="../deklaracja-dostepnosci/">deklaracji dostępności</a>.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-8" id="faq-8-q" data-faq-button>
+                      <span>Co powinienem ze sobą zabrać?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-8">
+                    <p>Przy każdym wydarzeniu piszemy, co zabrać. Na większość zajęć nie trzeba niczego przynosić.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-9" id="faq-9-q" data-faq-button>
+                      <span>W jakich językach mówicie?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-9">
+                    <p>Nasz zespół mówi po polsku, angielsku i ukraińsku, a ta strona jest dostępna we wszystkich trzech językach. Użyj przycisków języka na górze każdej strony.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Topic: Odpowiednia pomoc -->
+            <section class="faq-topic" aria-labelledby="topic-help" data-faq-topic>
+              <h2 id="topic-help">Odpowiednia pomoc</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-10" id="faq-10-q" data-faq-button>
+                      <span>Czy Hub jest służbą ratunkową?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-10">
+                    <p>Nie. Jeśli Ty lub ktoś inny jest teraz w niebezpieczeństwie, zadzwoń pod <a href="tel:112">112</a>. Na stronie <a href="../pilna-pomoc/">Pilna pomoc</a> znajdziesz inne bezpłatne, całodobowe telefony wsparcia.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-11" id="faq-11-q" data-faq-button>
+                      <span>Nie wiem, która usługa jest dla mnie</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-11">
+                    <p>Nic nie szkodzi. Przejrzyj nasze <a href="../uslugi/">Usługi</a> albo zadzwoń lub napisz, a pomożemy wybrać.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Topic: Ta strona i Twoje dane -->
+            <section class="faq-topic" aria-labelledby="topic-website" data-faq-topic>
+              <h2 id="topic-website">Ta strona i Twoje dane</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-12" id="faq-12-q" data-faq-button>
+                      <span>Co robicie z moimi danymi?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-12">
+                    <p>Używamy ich tylko do rezerwacji miejsca lub odpowiedzi na wiadomość i nigdy nie pytamy o zdrowie. Przeczytaj naszą <a href="../polityka-prywatnosci/">politykę prywatności</a>.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-13" id="faq-13-q" data-faq-button>
+                      <span>Jak powiększyć tekst?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-13">
+                    <p>Naciśnij <strong>Większy tekst</strong> na górze dowolnej strony. Możesz też powiększyć stronę w przeglądarce (Ctrl i + w Windows, Cmd i + na Macu).</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <!-- Right (or bottom on small screens): the same contact form as on the Contact page -->
+        <section class="support-message" aria-labelledby="support-message-title">
+          <h2 id="support-message-title" tabindex="-1">Nie znalazłeś odpowiedzi?</h2>
+          <p>Wyślij nam pytanie, a odpowiemy e-mailem. Możesz też zadzwonić pod numer <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+          <div class="contact-form-card">
+            <form class="contact-form" id="support-form" action="#" method="post" novalidate data-contact-form>
+              <!-- Error summary: shown after Send when fields are empty, links to each field -->
+              <div class="alert alert--error" id="support-summary" tabindex="-1" hidden data-error-summary>
+                <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+                <div>
+                  <h2 class="alert__title">Sprawdź formularz</h2>
+                  <p>Uzupełnij te pola:</p>
+                  <ul data-error-list></ul>
+                </div>
+              </div>
+              <!-- Success message: shown after a successful send -->
+              <div class="alert alert--success" id="support-success" tabindex="-1" hidden data-success>
+                <img class="icon" src="../../assets/images/icons/success.svg" alt="" width="24" height="24">
+                <div>
+                  <h2 class="alert__title">Dziękujemy – wiadomość została wysłana</h2>
+                  <p>Odpowiemy w ciągu 2 dni roboczych, zwykle e-mailem.</p>
+                </div>
+              </div>
+              <!-- Your name -->
+              <div class="field">
+                <label class="field__label" for="support-name">Imię i nazwisko<span class="field__tag">(wymagane)</span></label>
+                <input class="input" id="support-name" name="name" type="text" autocomplete="name" placeholder="np. Anna Kowalska" required data-error="Wpisz imię i nazwisko">
+                <p class="field__error" id="support-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- Email address -->
+              <div class="field">
+                <label class="field__label" for="support-email">Adres e-mail<span class="field__tag">(wymagane)</span></label>
+                <p class="field__hint" id="support-email-hint">Na ten adres wyślemy odpowiedź.</p>
+                <input class="input" id="support-email" name="email" type="email" autocomplete="email" placeholder="np. anna@example.com" aria-describedby="support-email-hint" required data-error="Wpisz adres e-mail">
+                <p class="field__error" id="support-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- Phone number -->
+              <div class="field">
+                <label class="field__label" for="support-phone">Numer telefonu<span class="field__tag">(opcjonalnie)</span></label>
+                <p class="field__hint" id="support-phone-hint">Tylko jeśli chcesz, żebyśmy oddzwonili.</p>
+                <input class="input" id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="np. +48 600 123 456" aria-describedby="support-phone-hint">
+              </div>
+              <!-- Your message -->
+              <div class="field">
+                <label class="field__label" for="support-message">Twoja wiadomość<span class="field__tag">(wymagane)</span></label>
+                <textarea class="input" id="support-message" name="message" rows="6" placeholder="np. O której zaczyna się joga na krzesłach?" required data-error="Wpisz wiadomość"></textarea>
+                <p class="field__error" id="support-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- Short privacy note next to the form (PR2) -->
+              <p class="form-privacy">Twoje dane wykorzystamy tylko do odpowiedzi na wiadomość. Usuniemy je 12 miesięcy po odpowiedzi. Przeczytaj naszą <a href="../polityka-prywatnosci/">politykę prywatności</a>.</p>
+              <!-- Privacy policy and use of details: unticked by default (PR4) -->
+              <!-- I accept the privacy policy -->
+              <div class="field">
+                <label class="check">
+                  <input id="support-privacy-accept" name="privacy-accept" type="checkbox" required data-error="Zaakceptuj politykę prywatności">
+                  <span>Akceptuję politykę prywatności<span class="field__tag">(wymagane)</span></span>
+                </label>
+                <p class="field__error" id="support-privacy-accept-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- I agree that the Hub stores and uses my details to answer my message -->
+              <div class="field">
+                <label class="check">
+                  <input id="support-data-accept" name="data-accept" type="checkbox" required data-error="Wyraź zgodę na użycie danych do odpowiedzi">
+                  <span>Zgadzam się, aby Hub przechowywał i wykorzystywał moje dane do odpowiedzi na wiadomość<span class="field__tag">(wymagane)</span></span>
+                </label>
+                <p class="field__error" id="support-data-accept-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <button class="btn btn--primary" type="submit">Wyślij wiadomość</button>
+            </form>
+          </div>
+        </section>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

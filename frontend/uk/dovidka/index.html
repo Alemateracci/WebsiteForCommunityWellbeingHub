@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Support page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: answers to common questions (accordion with search) and the same contact form as the Contact page.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + contact.css, support.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Довідка та FAQ – Community Wellbeing Hub</title>
-    <meta name="description" content="Довідка та FAQ – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Відповіді на поширені запитання про бронювання, скасування, відвідування Hub і ваші дані, а також форма для інших запитань.">
     <link rel="alternate" hreflang="en" href="../../en/support/">
     <link rel="alternate" hreflang="pl" href="../../pl/pomoc/">
     <link rel="alternate" hreflang="uk" href="../../uk/dovidka/">
@@ -25,8 +24,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/contact.css">
+    <link rel="stylesheet" href="../../assets/css/support.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/contact-form.js" defer></script>
+    <script src="../../assets/js/support.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +80,285 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Довідка та FAQ</span></li>
-          </ol>
-        </nav>
-        <h1>Довідка та FAQ</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Довідка та FAQ</span></li>
+            </ol>
+          </nav>
+          <h1>Довідка та запитання</h1>
+          <p class="page-head__intro">Знайдіть швидкі відповіді на поширені запитання. Якщо не знайдете потрібного, надішліть нам повідомлення через форму на цій сторінці.</p>
+        </div>
+      </div>
+      <div class="container support-layout">
+        <!-- Left (or top on small screens): search and questions -->
+        <div class="support-main">
+          <!-- Search the questions (needs JavaScript, so it is hidden until the script runs) -->
+          <div class="faq-search" role="search" hidden data-faq-search data-found-one="Знайдено 1 запитання" data-found-many="Знайдено запитань: {n}">
+            <label class="field__label" for="faq-search-input">Пошук серед запитань</label>
+            <input class="input" id="faq-search-input" type="search" placeholder="напр. скасувати, безкоштовно, візок" autocomplete="off" aria-describedby="faq-status">
+            <p class="faq-search__status" id="faq-status" role="status" aria-live="polite" data-faq-status></p>
+          </div>
+          <!-- Shown when no question matches the search -->
+          <div class="faq-empty" hidden data-faq-empty>
+            <h2>Немає запитань за вашим пошуком</h2>
+            <p>Спробуйте коротше або інше слово, наприклад <strong>бронювання</strong>, <strong>скасувати</strong>, <strong>безкоштовно</strong> чи <strong>сходи</strong>.</p>
+            <p class="faq-empty__actions">
+              <a href="#support-message-title">Або надішліть нам своє запитання</a>
+              <button class="btn btn--secondary" type="button" data-faq-clear>Очистити пошук</button>
+            </p>
+          </div>
+          <!-- Questions grouped by topic; each question opens its answer (accordion) -->
+          <div class="faq" data-faq>
+            <!-- Topic: Бронювання та скасування -->
+            <section class="faq-topic" aria-labelledby="topic-booking" data-faq-topic>
+              <h2 id="topic-booking">Бронювання та скасування</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-1-q" data-faq-button>
+                      <span>Як забронювати місце?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-1">
+                    <p>Знайдіть заняття на сторінці <a href="../podii/">Події</a> і натисніть <strong>Забронювати</strong>. Бронювання має три короткі кроки: оберіть дату, вкажіть, хто прийде, перевірте й підтвердьте. Також можна забронювати телефоном: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-2" id="faq-2-q" data-faq-button>
+                      <span>Чи потрібен обліковий запис?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-2">
+                    <p>Ні. Обліковий запис чи пароль ніколи не потрібні. Під час бронювання ми просимо лише ім’я та адресу ел. пошти.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-3" id="faq-3-q" data-faq-button>
+                      <span>Чи можна забронювати місце для іншої людини?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-3">
+                    <p>Так. На кроці 2 оберіть <strong>Інша людина</strong>. Нам потрібні лише її ім’я та ваша адреса ел. пошти. Підтвердження надійде вам, а також їй, якщо ви вкажете її пошту.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-4" id="faq-4-q" data-faq-button>
+                      <span>Як скасувати бронювання?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-4">
+                    <p>Скасування безкоштовне й займає хвилину. Ви можете:</p>
+                    <ul>
+                      <li>скористатися посиланням <strong>Скасувати бронювання</strong> в листі з підтвердженням або</li>
+                      <li>зателефонувати до Hub: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</li>
+                    </ul>
+                    <p>Якщо не можете прийти, скасуйте бронювання, щоб місце отримав хтось інший.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-5" id="faq-5-q" data-faq-button>
+                      <span>Що робити, якщо місць немає?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-5">
+                    <p>Більшість занять відбувається щотижня. На сторінці <a href="../podii/">Події</a> ви побачите інші дати з вільними місцями.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Topic: Відвідування Hub -->
+            <section class="faq-topic" aria-labelledby="topic-visiting" data-faq-topic>
+              <h2 id="topic-visiting">Відвідування Hub</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-6" id="faq-6-q" data-faq-button>
+                      <span>Чи це щось коштує?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-6">
+                    <p>Ні. Усі наші послуги та події безкоштовні для всіх мешканців Вроцлава.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-7" id="faq-7-q" data-faq-button>
+                      <span>Чи можна потрапити з інвалідним чи дитячим візком?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-7">
+                    <p>Так. Головний вхід без сходів, а спільна зала, кухня й доступний туалет на першому поверсі. До кімнати 2 ведуть лише сходи, тому для кожної події вказано, чи є доступ без сходів. Докладніше в <a href="../zaiava-pro-dostupnist/">заяві про доступність</a>.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-8" id="faq-8-q" data-faq-button>
+                      <span>Що взяти з собою?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-8">
+                    <p>Для кожної події вказано, що взяти. На більшість занять нічого брати не потрібно.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-9" id="faq-9-q" data-faq-button>
+                      <span>Якими мовами ви розмовляєте?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-9">
+                    <p>Наша команда розмовляє українською, польською та англійською, і цей сайт доступний усіма трьома мовами. Скористайтеся кнопками мови вгорі будь-якої сторінки.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Topic: Правильна допомога -->
+            <section class="faq-topic" aria-labelledby="topic-help" data-faq-topic>
+              <h2 id="topic-help">Правильна допомога</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-10" id="faq-10-q" data-faq-button>
+                      <span>Чи є Hub екстреною службою?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-10">
+                    <p>Ні. Якщо вам або комусь іншому зараз загрожує небезпека, телефонуйте <a href="tel:112">112</a>. На сторінці <a href="../terminova-dopomoha/">Термінова допомога</a> є інші безкоштовні цілодобові лінії підтримки.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-11" id="faq-11-q" data-faq-button>
+                      <span>Не знаю, яка послуга мені підходить</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-11">
+                    <p>Нічого страшного. Перегляньте наші <a href="../posluhy/">Послуги</a> або зателефонуйте чи напишіть нам, і ми допоможемо обрати.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Topic: Цей сайт і ваші дані -->
+            <section class="faq-topic" aria-labelledby="topic-website" data-faq-topic>
+              <h2 id="topic-website">Цей сайт і ваші дані</h2>
+              <div class="faq-list">
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-12" id="faq-12-q" data-faq-button>
+                      <span>Що ви робите з моїми даними?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-12">
+                    <p>Ми використовуємо їх лише для бронювання місця або відповіді на повідомлення й ніколи не питаємо про здоров’я. Прочитайте нашу <a href="../polityka-konfidentsiinosti/">політику конфіденційності</a>.</p>
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <h3 class="faq-item__question">
+                    <button class="faq-item__button" type="button" aria-expanded="true" aria-controls="faq-13" id="faq-13-q" data-faq-button>
+                      <span>Як збільшити текст?</span>
+                      <img class="faq-item__icon" src="../../assets/images/icons/chevron.svg" alt="" width="20" height="20">
+                    </button>
+                  </h3>
+                  <div class="faq-item__answer" id="faq-13">
+                    <p>Натисніть <strong>Більший текст</strong> угорі будь-якої сторінки. Також можна збільшити сторінку в браузері (Ctrl і + у Windows, Cmd і + на Mac).</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <!-- Right (or bottom on small screens): the same contact form as on the Contact page -->
+        <section class="support-message" aria-labelledby="support-message-title">
+          <h2 id="support-message-title" tabindex="-1">Не знайшли відповіді?</h2>
+          <p>Надішліть нам запитання, і ми відповімо електронною поштою. Також можна зателефонувати за номером <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+          <div class="contact-form-card">
+            <form class="contact-form" id="support-form" action="#" method="post" novalidate data-contact-form>
+              <!-- Error summary: shown after Send when fields are empty, links to each field -->
+              <div class="alert alert--error" id="support-summary" tabindex="-1" hidden data-error-summary>
+                <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+                <div>
+                  <h2 class="alert__title">Перевірте форму</h2>
+                  <p>Заповніть ці поля:</p>
+                  <ul data-error-list></ul>
+                </div>
+              </div>
+              <!-- Success message: shown after a successful send -->
+              <div class="alert alert--success" id="support-success" tabindex="-1" hidden data-success>
+                <img class="icon" src="../../assets/images/icons/success.svg" alt="" width="24" height="24">
+                <div>
+                  <h2 class="alert__title">Дякуємо – повідомлення надіслано</h2>
+                  <p>Ми відповімо протягом 2 робочих днів, зазвичай електронною поштою.</p>
+                </div>
+              </div>
+              <!-- Your name -->
+              <div class="field">
+                <label class="field__label" for="support-name">Ім’я та прізвище<span class="field__tag">(обов’язково)</span></label>
+                <input class="input" id="support-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище">
+                <p class="field__error" id="support-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- Email address -->
+              <div class="field">
+                <label class="field__label" for="support-email">Адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
+                <p class="field__hint" id="support-email-hint">Сюди ми надішлемо відповідь.</p>
+                <input class="input" id="support-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="support-email-hint" required data-error="Введіть адресу ел. пошти">
+                <p class="field__error" id="support-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- Phone number -->
+              <div class="field">
+                <label class="field__label" for="support-phone">Номер телефону<span class="field__tag">(за бажанням)</span></label>
+                <p class="field__hint" id="support-phone-hint">Лише якщо хочете, щоб ми вам передзвонили.</p>
+                <input class="input" id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="support-phone-hint">
+              </div>
+              <!-- Your message -->
+              <div class="field">
+                <label class="field__label" for="support-message">Ваше повідомлення<span class="field__tag">(обов’язково)</span></label>
+                <textarea class="input" id="support-message" name="message" rows="6" placeholder="напр. О котрій починається йога на стільцях?" required data-error="Напишіть повідомлення"></textarea>
+                <p class="field__error" id="support-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- Short privacy note next to the form (PR2) -->
+              <p class="form-privacy">Ми використаємо ваші дані лише для відповіді на повідомлення. Ми видалимо їх через 12 місяців після відповіді. Прочитайте нашу <a href="../polityka-konfidentsiinosti/">політику конфіденційності</a>.</p>
+              <!-- Privacy policy and use of details: unticked by default (PR4) -->
+              <!-- I accept the privacy policy -->
+              <div class="field">
+                <label class="check">
+                  <input id="support-privacy-accept" name="privacy-accept" type="checkbox" required data-error="Прийміть політику конфіденційності">
+                  <span>Приймаю політику конфіденційності<span class="field__tag">(обов’язково)</span></span>
+                </label>
+                <p class="field__error" id="support-privacy-accept-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <!-- I agree that the Hub stores and uses my details to answer my message -->
+              <div class="field">
+                <label class="check">
+                  <input id="support-data-accept" name="data-accept" type="checkbox" required data-error="Дайте згоду на використання даних для відповіді">
+                  <span>Погоджуюся, що Hub зберігатиме й використовуватиме мої дані, щоб відповісти на повідомлення<span class="field__tag">(обов’язково)</span></span>
+                </label>
+                <p class="field__error" id="support-data-accept-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <button class="btn btn--primary" type="submit">Надіслати повідомлення</button>
+            </form>
+          </div>
+        </section>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
