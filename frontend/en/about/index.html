@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   About page (English version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: explains what the Hub does, its aim, who it is for and what it can and cannot help with (not emergencies).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + about.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About the Hub – Community Wellbeing Hub</title>
-    <meta name="description" content="About the Hub – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="What the Community Wellbeing Hub in Wrocław does, who it is for, and what it can and cannot help with.">
     <link rel="alternate" hreflang="en" href="../../en/about/">
     <link rel="alternate" hreflang="pl" href="../../pl/o-nas/">
     <link rel="alternate" hreflang="uk" href="../../uk/pro-nas/">
@@ -25,6 +24,7 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/about.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
   </head>
@@ -77,18 +77,157 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../">Home</a></li>
-            <li><span aria-current="page">About the Hub</span></li>
-          </ol>
-        </nav>
-        <h1>About the Hub</h1>
-        <p>This page is being built. The header, menu and footer already work, so you can test the links.</p>
+      <!-- Page heading: what the Hub is, with a wide photo underneath -->
+      <div class="page-head">
+        <div class="container">
+          <div class="about-head">
+            <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="../">Home</a></li>
+                <li><span aria-current="page">About the Hub</span></li>
+              </ol>
+            </nav>
+            <h1>About the Community Wellbeing Hub</h1>
+            <p class="page-head__intro">We are a free community centre in Wrocław. We help people feel better, stay active and meet others, through friendly groups, classes and health checks.</p>
+          </div>
+          <img class="about-photo" src="../../assets/images/about/group.webp" alt="A large group of smiling people of different ages waving at the camera in a park under the trees" width="1600" height="606">
+        </div>
       </div>
+      <!-- Our aim and three things that make the Hub easy to use -->
+      <section class="section" aria-labelledby="aim-title">
+        <div class="container">
+          <div class="about-aim">
+            <h2 id="aim-title">Our aim</h2>
+            <p>Nobody in our city should feel alone or not know where to turn. The Hub is a place where anyone can come, take part and get pointed to the right help – without forms, fees or waiting lists.</p>
+          </div>
+          <ul class="values">
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/users.svg" alt="" width="32" height="32">
+              <h3>Free and open to all</h3>
+              <p>Every service and event is free. You do not need an account or a referral.</p>
+            </li>
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/support.svg" alt="" width="32" height="32">
+              <h3>In your language</h3>
+              <p>Our team and this website speak English, Polish and Ukrainian.</p>
+            </li>
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/accessible.svg" alt="" width="32" height="32">
+              <h3>Easy to get to</h3>
+              <p>Step-free entrance, a hearing loop and plain, simple information.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- What we do: the six service areas -->
+      <section class="section section--sand" aria-labelledby="what-title">
+        <div class="container">
+          <h2 id="what-title">What we do</h2>
+          <p class="section-lead">Our services are grouped into six areas. Some are regular groups you can join any week, others are one-off events.</p>
+          <ul class="areas">
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/wellbeing.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Mental wellbeing</h3>
+                <p>Small support groups for stress, worry and low mood, led by trained staff.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/active.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Staying active</h3>
+                <p>Gentle exercise for every level, like chair yoga and walking groups.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/family.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Family</h3>
+                <p>Relaxed weekend activities for parents, carers and children together.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/learning.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Learning and language</h3>
+                <p>Polish conversation clubs and practical classes such as healthy cooking.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/health.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Health checks</h3>
+                <p>Free blood pressure and simple health checks with a nurse.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/social.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Meeting people</h3>
+                <p>Coffee mornings and chats – a warm place to meet your neighbours.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="about-more"><a class="btn btn--secondary" href="../services/">See all services</a></p>
+        </div>
+      </section>
+      <!-- Who the Hub is for, and what it can and cannot help with (NFR10) -->
+      <section class="section" aria-labelledby="who-title">
+        <div class="container about-columns">
+          <div>
+            <h2 id="who-title">Who the Hub is for</h2>
+            <p>Everyone who lives in Wrocław is welcome. Many of our visitors are:</p>
+            <ul class="about-list">
+              <li>older people who want to stay active and meet others</li>
+              <li>parents and carers looking for things to do with children</li>
+              <li>people who are new to Poland and learning Polish</li>
+              <li>anyone feeling stressed, lonely or low</li>
+              <li>family members and carers who book for someone else</li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="can-title">What we can and cannot help with</h2>
+            <div class="can-grid">
+              <div class="can-box can-box--yes">
+                <h3>We can</h3>
+                <ul>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>offer free groups, classes and health checks</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>listen and point you to the right service</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>help you book for yourself or someone else</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>give information in English, Polish or Ukrainian</span></li>
+                </ul>
+              </div>
+              <div class="can-box can-box--no">
+                <h3>We cannot</h3>
+                <ul>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>help in an emergency or a crisis</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>diagnose illness, give treatment or prescribe medicine</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>replace your doctor or a mental health service</span></li>
+                </ul>
+                <p class="can-box__note">In danger now? Call 112 or see <a href="../emergency/">Get urgent help</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Next step: a clear banner to find a session (contact is in the footer box below) -->
+      <section class="about-join-section" aria-labelledby="join-title">
+        <div class="container">
+          <div class="join-card">
+            <div class="join-card__text">
+              <h2 id="join-title">Come and join us</h2>
+              <p>Find a session that suits you this week.</p>
+            </div>
+            <ol class="join-steps">
+              <li><span class="join-steps__number" aria-hidden="true">1</span><span>Pick a session</span></li>
+              <li><span class="join-steps__number" aria-hidden="true">2</span><span>Book in 3 short steps</span></li>
+              <li><span class="join-steps__number" aria-hidden="true">3</span><span>Come along – it is free</span></li>
+            </ol>
+            <a class="btn join-card__btn" href="../events/">See upcoming events</a>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">

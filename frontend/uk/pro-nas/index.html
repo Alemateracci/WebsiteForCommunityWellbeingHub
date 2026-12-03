@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   About page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: explains what the Hub does, its aim, who it is for and what it can and cannot help with (not emergencies).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + about.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Про Hub – Community Wellbeing Hub</title>
-    <meta name="description" content="Про Hub – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Чим займається Community Wellbeing Hub у Вроцлаві, для кого він і з чим може, а з чим не може допомогти.">
     <link rel="alternate" hreflang="en" href="../../en/about/">
     <link rel="alternate" hreflang="pl" href="../../pl/o-nas/">
     <link rel="alternate" hreflang="uk" href="../../uk/pro-nas/">
@@ -25,6 +24,7 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/about.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
   </head>
@@ -77,18 +77,157 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Про Hub</span></li>
-          </ol>
-        </nav>
-        <h1>Про Hub</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+      <!-- Page heading: what the Hub is, with a wide photo underneath -->
+      <div class="page-head">
+        <div class="container">
+          <div class="about-head">
+            <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+            <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+              <ol>
+                <li><a href="../">Головна</a></li>
+                <li><span aria-current="page">Про Hub</span></li>
+              </ol>
+            </nav>
+            <h1>Про Community Wellbeing Hub</h1>
+            <p class="page-head__intro">Ми – безкоштовний громадський центр у Вроцлаві. Ми допомагаємо людям почуватися краще, бути активними й знайомитися з іншими через дружні групи, заняття та перевірки здоров’я.</p>
+          </div>
+          <img class="about-photo" src="../../assets/images/about/group.webp" alt="Велика група усміхнених людей різного віку махає в камеру в парку під деревами" width="1600" height="606">
+        </div>
       </div>
+      <!-- Our aim and three things that make the Hub easy to use -->
+      <section class="section" aria-labelledby="aim-title">
+        <div class="container">
+          <div class="about-aim">
+            <h2 id="aim-title">Наша мета</h2>
+            <p>Ніхто в нашому місті не повинен почуватися самотнім чи не знати, куди звернутися. Hub – це місце, куди кожен може прийти, долучитися й дізнатися, де знайти потрібну допомогу, – без анкет, оплат і черг.</p>
+          </div>
+          <ul class="values">
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/users.svg" alt="" width="32" height="32">
+              <h3>Безкоштовно й для всіх</h3>
+              <p>Усі послуги й події безкоштовні. Не потрібні ні обліковий запис, ні направлення.</p>
+            </li>
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/support.svg" alt="" width="32" height="32">
+              <h3>Вашою мовою</h3>
+              <p>Наша команда й цей сайт говорять українською, польською та англійською.</p>
+            </li>
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/accessible.svg" alt="" width="32" height="32">
+              <h3>Легко дістатися</h3>
+              <p>Вхід без сходів, індукційна петля та прості, зрозумілі пояснення.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- What we do: the six service areas -->
+      <section class="section section--sand" aria-labelledby="what-title">
+        <div class="container">
+          <h2 id="what-title">Чим ми займаємося</h2>
+          <p class="section-lead">Наші послуги поділено на шість напрямів. Деякі – це постійні групи, до яких можна долучитися будь-якого тижня, інші – разові події.</p>
+          <ul class="areas">
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/wellbeing.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Психічне здоров’я</h3>
+                <p>Невеликі групи підтримки при стресі, тривозі й пригніченому настрої під керівництвом фахівців.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/active.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Фізична активність</h3>
+                <p>Легкі вправи для будь-якого рівня, як-от йога на стільцях і групи ходьби.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/family.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Сім’я</h3>
+                <p>Спокійні заняття у вихідні для батьків, опікунів і дітей разом.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/learning.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Навчання та мова</h3>
+                <p>Розмовні клуби польської мови та практичні заняття, як-от здорове харчування.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/health.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Перевірка здоров’я</h3>
+                <p>Безкоштовне вимірювання тиску та прості перевірки здоров’я з медсестрою.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/social.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Зустрічі</h3>
+                <p>Зустрічі за кавою й розмови – тепле місце, щоб познайомитися із сусідами.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="about-more"><a class="btn btn--secondary" href="../posluhy/">Усі послуги</a></p>
+        </div>
+      </section>
+      <!-- Who the Hub is for, and what it can and cannot help with (NFR10) -->
+      <section class="section" aria-labelledby="who-title">
+        <div class="container about-columns">
+          <div>
+            <h2 id="who-title">Для кого Hub</h2>
+            <p>Ласкаво просимо всіх мешканців Вроцлава. Серед наших відвідувачів багато:</p>
+            <ul class="about-list">
+              <li>літніх людей, які хочуть бути активними й знайомитися з іншими</li>
+              <li>батьків і опікунів, які шукають заняття з дітьми</li>
+              <li>людей, які нещодавно приїхали до Польщі й вивчають польську</li>
+              <li>тих, хто відчуває стрес, самотність чи пригнічення</li>
+              <li>родичів і опікунів, які бронюють місце для іншої людини</li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="can-title">З чим ми можемо, а з чим не можемо допомогти</h2>
+            <div class="can-grid">
+              <div class="can-box can-box--yes">
+                <h3>Ми можемо</h3>
+                <ul>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>запропонувати безкоштовні групи, заняття й перевірки</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>вислухати й підказати потрібну послугу</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>допомогти забронювати місце для вас чи іншої людини</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>надати інформацію українською, польською чи англійською</span></li>
+                </ul>
+              </div>
+              <div class="can-box can-box--no">
+                <h3>Ми не можемо</h3>
+                <ul>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>допомогти в екстреній ситуації чи кризі</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>ставити діагнози, лікувати чи виписувати ліки</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>замінити вашого лікаря чи службу психічного здоров’я</span></li>
+                </ul>
+                <p class="can-box__note">Вам загрожує небезпека? Телефонуйте 112 або перегляньте <a href="../terminova-dopomoha/">Термінова допомога</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Next step: a clear banner to find a session (contact is in the footer box below) -->
+      <section class="about-join-section" aria-labelledby="join-title">
+        <div class="container">
+          <div class="join-card">
+            <div class="join-card__text">
+              <h2 id="join-title">Приєднуйтеся до нас</h2>
+              <p>Знайдіть заняття для себе цього тижня.</p>
+            </div>
+            <ol class="join-steps">
+              <li><span class="join-steps__number" aria-hidden="true">1</span><span>Оберіть заняття</span></li>
+              <li><span class="join-steps__number" aria-hidden="true">2</span><span>Забронюйте за 3 короткі кроки</span></li>
+              <li><span class="join-steps__number" aria-hidden="true">3</span><span>Приходьте – це безкоштовно</span></li>
+            </ol>
+            <a class="btn join-card__btn" href="../podii/">Найближчі події</a>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">

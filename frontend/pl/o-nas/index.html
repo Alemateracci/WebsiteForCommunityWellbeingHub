@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   About page (Polish version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: explains what the Hub does, its aim, who it is for and what it can and cannot help with (not emergencies).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + about.css.
 -->
 <html lang="pl" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>O Hubie – Community Wellbeing Hub</title>
-    <meta name="description" content="O Hubie – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Czym zajmuje się Community Wellbeing Hub we Wrocławiu, dla kogo jest i w czym może, a w czym nie może pomóc.">
     <link rel="alternate" hreflang="en" href="../../en/about/">
     <link rel="alternate" hreflang="pl" href="../../pl/o-nas/">
     <link rel="alternate" hreflang="uk" href="../../uk/pro-nas/">
@@ -25,6 +24,7 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/about.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
   </head>
@@ -77,18 +77,157 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
-          <ol>
-            <li><a href="../">Strona główna</a></li>
-            <li><span aria-current="page">O Hubie</span></li>
-          </ol>
-        </nav>
-        <h1>O Hubie</h1>
-        <p>Ta strona jest w budowie. Nagłówek, menu i stopka już działają, więc możesz sprawdzić linki.</p>
+      <!-- Page heading: what the Hub is, with a wide photo underneath -->
+      <div class="page-head">
+        <div class="container">
+          <div class="about-head">
+            <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+            <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+              <ol>
+                <li><a href="../">Strona główna</a></li>
+                <li><span aria-current="page">O Hubie</span></li>
+              </ol>
+            </nav>
+            <h1>O Community Wellbeing Hub</h1>
+            <p class="page-head__intro">Jesteśmy bezpłatnym centrum społecznym we Wrocławiu. Pomagamy ludziom lepiej się czuć, być aktywnymi i poznawać innych – przez przyjazne grupy, zajęcia i badania zdrowia.</p>
+          </div>
+          <img class="about-photo" src="../../assets/images/about/group.webp" alt="Duża grupa uśmiechniętych ludzi w różnym wieku macha do aparatu w parku pod drzewami" width="1600" height="606">
+        </div>
       </div>
+      <!-- Our aim and three things that make the Hub easy to use -->
+      <section class="section" aria-labelledby="aim-title">
+        <div class="container">
+          <div class="about-aim">
+            <h2 id="aim-title">Nasz cel</h2>
+            <p>Nikt w naszym mieście nie powinien czuć się samotny ani nie wiedzieć, gdzie szukać pomocy. Hub to miejsce, do którego każdy może przyjść, wziąć udział w zajęciach i dowiedzieć się, gdzie znaleźć odpowiednią pomoc – bez formularzy, opłat i list oczekujących.</p>
+          </div>
+          <ul class="values">
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/users.svg" alt="" width="32" height="32">
+              <h3>Bezpłatnie i dla każdego</h3>
+              <p>Wszystkie usługi i wydarzenia są bezpłatne. Nie potrzebujesz konta ani skierowania.</p>
+            </li>
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/support.svg" alt="" width="32" height="32">
+              <h3>W Twoim języku</h3>
+              <p>Nasz zespół i ta strona mówią po polsku, angielsku i ukraińsku.</p>
+            </li>
+            <li class="value">
+              <img class="value__icon" src="../../assets/images/icons/accessible.svg" alt="" width="32" height="32">
+              <h3>Łatwy dostęp</h3>
+              <p>Wejście bez schodów, pętla indukcyjna i proste, jasne informacje.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- What we do: the six service areas -->
+      <section class="section section--sand" aria-labelledby="what-title">
+        <div class="container">
+          <h2 id="what-title">Czym się zajmujemy</h2>
+          <p class="section-lead">Nasze usługi dzielą się na sześć obszarów. Część to stałe grupy, do których możesz dołączyć w każdym tygodniu, a część to jednorazowe wydarzenia.</p>
+          <ul class="areas">
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/wellbeing.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Zdrowie psychiczne</h3>
+                <p>Małe grupy wsparcia przy stresie, zmartwieniach i obniżonym nastroju, prowadzone przez przeszkolony zespół.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/active.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Aktywność fizyczna</h3>
+                <p>Łagodne ćwiczenia na każdym poziomie, np. joga na krzesłach i grupy spacerowe.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/family.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Rodzina</h3>
+                <p>Spokojne weekendowe zajęcia dla rodziców, opiekunów i dzieci razem.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/learning.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Nauka i język</h3>
+                <p>Kluby konwersacji po polsku i praktyczne zajęcia, np. zdrowe gotowanie.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/health.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Badania zdrowia</h3>
+                <p>Bezpłatny pomiar ciśnienia i proste badania z pielęgniarką.</p>
+              </div>
+            </li>
+            <li class="area">
+              <img class="area__photo" src="../../assets/images/about/social.webp" alt="" width="960" height="540" loading="lazy">
+              <div class="area__body">
+                <h3>Spotkania</h3>
+                <p>Spotkania przy kawie i rozmowy – przyjazne miejsce, by poznać sąsiadów.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="about-more"><a class="btn btn--secondary" href="../uslugi/">Zobacz wszystkie usługi</a></p>
+        </div>
+      </section>
+      <!-- Who the Hub is for, and what it can and cannot help with (NFR10) -->
+      <section class="section" aria-labelledby="who-title">
+        <div class="container about-columns">
+          <div>
+            <h2 id="who-title">Dla kogo jest Hub</h2>
+            <p>Zapraszamy wszystkich mieszkańców Wrocławia. Wiele osób, które nas odwiedzają, to:</p>
+            <ul class="about-list">
+              <li>osób starszych, które chcą być aktywne i poznawać innych</li>
+              <li>rodziców i opiekunów szukających zajęć z dziećmi</li>
+              <li>osób, które niedawno przyjechały do Polski i uczą się polskiego</li>
+              <li>wszystkich, którzy czują stres, samotność lub przygnębienie</li>
+              <li>członków rodziny i opiekunów, którzy rezerwują miejsce dla kogoś innego</li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="can-title">W czym możemy, a w czym nie możemy pomóc</h2>
+            <div class="can-grid">
+              <div class="can-box can-box--yes">
+                <h3>Możemy</h3>
+                <ul>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>zaoferować bezpłatne grupy, zajęcia i badania</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>wysłuchać i wskazać odpowiednią usługę</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>pomóc zarezerwować miejsce dla Ciebie lub kogoś innego</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/success.svg" alt="" width="20" height="20"><span>udzielić informacji po polsku, angielsku lub ukraińsku</span></li>
+                </ul>
+              </div>
+              <div class="can-box can-box--no">
+                <h3>Nie możemy</h3>
+                <ul>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>pomóc w nagłym wypadku ani w kryzysie</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>diagnozować chorób, leczyć ani przepisywać leków</span></li>
+                  <li><img class="icon" src="../../assets/images/icons/cross.svg" alt="" width="20" height="20"><span>zastąpić lekarza ani usług zdrowia psychicznego</span></li>
+                </ul>
+                <p class="can-box__note">Jesteś w niebezpieczeństwie? Zadzwoń pod 112 lub zobacz <a href="../pilna-pomoc/">Pilna pomoc</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Next step: a clear banner to find a session (contact is in the footer box below) -->
+      <section class="about-join-section" aria-labelledby="join-title">
+        <div class="container">
+          <div class="join-card">
+            <div class="join-card__text">
+              <h2 id="join-title">Dołącz do nas</h2>
+              <p>Znajdź zajęcia dla siebie w tym tygodniu.</p>
+            </div>
+            <ol class="join-steps">
+              <li><span class="join-steps__number" aria-hidden="true">1</span><span>Wybierz zajęcia</span></li>
+              <li><span class="join-steps__number" aria-hidden="true">2</span><span>Zarezerwuj w 3 krótkich krokach</span></li>
+              <li><span class="join-steps__number" aria-hidden="true">3</span><span>Przyjdź – to nic nie kosztuje</span></li>
+            </ol>
+            <a class="btn join-card__btn" href="../wydarzenia/">Zobacz nadchodzące wydarzenia</a>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">

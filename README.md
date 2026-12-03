@@ -18,7 +18,7 @@ frontend/
 │   ├── css/               global.css, layout.css, fonts.css + one CSS file per page (document.css for text pages)
 │   ├── js/                layout.js, format.js (dates) + one script per page (if needed)
 │   ├── fonts/             lora/ and nunito/ (self-hosted)
-│   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), services/ (service photos)
+│   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), about/ (About page photos), services/ (service photos)
 ├── en/                    English pages
 │   ├── index.html         home page
 │   ├── error.html         error page
@@ -65,6 +65,13 @@ Then open `http://localhost:8000`. Press `Ctrl+C` to stop.
 - Icons: Font Awesome Free 7.3.1 (https://fontawesome.com), CC BY 4.0
 - Photos: Pexels (https://www.pexels.com), free to use under the Pexels Licence. Cropped, resized and converted to WebP:
   - home/hero.webp: airamdphoto
+  - about/group.webp: Bertelli Fotografia
+  - about/learning.webp: cottonbro studio
+  - about/social.webp: Edmond Dantès
+  - about/active.webp: Olly
+  - about/family.webp: Kampus Production
+  - about/health.webp: Anthony Shkraba
+  - about/wellbeing.webp: Vlada Karpovich
   - services/wellbeing.webp, services/learning.webp: RDNE Stock project
   - services/active.webp: Centre for Ageing Better
   - services/family.webp: Andy Barbour
