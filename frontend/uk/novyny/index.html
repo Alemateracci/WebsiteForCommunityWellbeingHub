@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   News page (Ukrainian version)
-  Purpose: news, wellbeing tips, events and success stories, with filters, sorting and pages (opening a story is added later).
+  Purpose: news, wellbeing tips, events and success stories, with filters, sorting, pages and a window that shows the full story.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + news.css.
@@ -137,71 +137,140 @@
           <p>Спробуйте іншу категорію або ширший проміжок дат.</p>
           <button class="btn btn--secondary" type="button" data-clear-empty>Очистити фільтри</button>
         </div>
-        <!-- The stories (opening a story will be added later) -->
+        <!-- The stories: each title button opens the full story in a window -->
         <ul class="news-grid" data-news-list>
           <li class="news-card" data-news-item data-category="events" data-date="2026-11-28">
             <img class="news-card__photo" src="../../assets/images/news/family-crafts.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--events">Події</p>
-              <h2 class="news-card__title">Суботні ранки творчості для сімей повертаються</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Суботні ранки творчості для сімей повертаються</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-28">28 листопада 2026</time></p>
               <p>Приходьте з дітьми малювати й гратися щосуботи о 10:00. Усі матеріали надаємо, участь безкоштовна.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Наші улюблені ранки творчості для сімей повертаються після осінньої перерви. Щосуботи ми готуємо столи з папером, фарбами, клеєм і матеріалами для повторного використання, а діти створюють щось, що можна забрати додому.</p>
+                <p>Заняття для дітей віком від 3 до 10 років разом із батьками чи опікунами. Нічого приносити не потрібно, і можна залишитися на всі дві години або лише ненадовго. Спільна зала на першому поверсі, без сходів.</p>
+                <p>Кількість місць обмежена – 20 сімей, тож бронюйте заздалегідь.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="stories" data-date="2026-11-20">
             <img class="news-card__photo" src="../../assets/images/news/coffee-story.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--stories">Історії успіху</p>
-              <h2 class="news-card__title">Історія Марії: від тихих зим до кави по середах</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Історія Марії: від тихих зим до кави по середах</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-20">20 листопада 2026</time></p>
               <p>Після переїзду до Вроцлава Марія почувалася самотньою. Сусідка привела її на нашу зустріч за кавою, а тепер Марія сама вітає новеньких.</p>
               <p class="news-card__consent">Опубліковано з дозволу</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Коли Марія два роки тому переїхала до Вроцлава, вона нікого в місті не знала. «Більшу частину першої зими я провела вдома, – розповідає вона. – Були дні, коли я ні з ким не розмовляла».</p>
+                <p>Сусідка запросила її на нашу зустріч за кавою в середу. Спершу Марія лише слухала, але за кілька тижнів почала допомагати розставляти столи. Тепер вона вітає новеньких і допомагає їм почуватися як удома – українською, польською чи англійською.</p>
+                <p>«Завдяки цьому мій тиждень має ритм, – каже Марія. – Якщо вам самотньо, просто прийдіть хоча б раз. Ніхто не змушуватиме вас говорити, доки ви не будете готові».</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="tips" data-date="2026-11-12">
             <img class="news-card__photo" src="../../assets/images/news/winter-mood.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--tips">Поради</p>
-              <h2 class="news-card__title">П’ять простих способів підтримати настрій узимку</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>П’ять простих способів підтримати настрій узимку</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-12">12 листопада 2026</time></p>
               <p>Денне світло, коротка прогулянка, сталий час сну, розмова з кимось і один маленький план на тиждень справді допомагають.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Коротші дні багатьом із нас приносять втому чи пригнічений настрій. Ці п’ять простих звичок легко почати, і вони справді допомагають:</p>
+                <ul>
+                  <li>Вийдіть надвір при денному світлі, хоча б на десять хвилин.</li>
+                  <li>Прогуляйтеся – самі або з нашою вівторковою групою ходьби.</li>
+                  <li>Лягайте спати й прокидайтеся щодня приблизно в той самий час.</li>
+                  <li>Поговоріть із кимось: із другом, сусідом чи людьми на зустрічі за кавою.</li>
+                  <li>Щотижня плануйте одну маленьку приємну річ, на яку чекатимете.</li>
+                </ul>
+                <p>Якщо пригнічений настрій триває понад два тижні, зверніться до лікаря. Якщо вам зараз загрожує небезпека, перегляньте сторінку <a href="../terminova-dopomoha/">Термінова допомога</a>.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="hub" data-date="2026-11-05">
             <img class="news-card__photo" src="../../assets/images/news/polish-club.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--hub">Новини Hub</p>
-              <h2 class="news-card__title">Новий розмовний клуб польської мови в понеділок увечері</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Новий розмовний клуб польської мови в понеділок увечері</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-05">5 листопада 2026</time></p>
               <p>Практикуйте повсякденну польську в невимушеній групі щопонеділка о 18:00. Запрошуємо всіх, навіть тих, хто тільки починає.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Вивчати польську легше, коли можна практикуватися без тиску. Наш новий розмовний клуб збирається щопонеділка з 18:00 до 19:30 у Hub.</p>
+                <p>Вчителька-волонтерка проводить короткі розмови на щоденні теми: покупки, візит до лікаря чи спілкування із сусідами. Запрошуємо всіх, навіть тих, хто тільки починає, і долучитися можна будь-якого тижня.</p>
+                <p>Чай і кава безкоштовні. Візьміть зошит, якщо любите записувати нові слова.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="events" data-date="2026-10-24">
             <img class="news-card__photo" src="../../assets/images/news/health-checks.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--events">Події</p>
-              <h2 class="news-card__title">Безкоштовні перевірки здоров’я щопонеділка зранку</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Безкоштовні перевірки здоров’я щопонеділка зранку</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-24">24 жовтня 2026</time></p>
               <p>З 10:00 наша медсестра вимірює тиск і рівень цукру в крові та дає прості поради. Це триває близько 15 хвилин, направлення не потрібне.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Щопонеділка з 10:00 до 12:00 наша медсестра проводить безкоштовні швидкі перевірки здоров’я. Вона вимірює тиск і рівень цукру в крові та простими словами пояснює результати.</p>
+                <p>Це триває близько 15 хвилин, направлення не потрібне, і нічого приносити не треба. Якщо результат потребує уваги, медсестра порадить звернутися до сімейного лікаря.</p>
+                <p>Перевірка не замінює візиту до лікаря, а Hub не надає лікування й не виписує рецептів.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="stories" data-date="2026-10-10">
             <img class="news-card__photo" src="../../assets/images/news/walking-100.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--stories">Історії успіху</p>
-              <h2 class="news-card__title">Вівторкова група ходьби відзначає соту прогулянку</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Вівторкова група ходьби відзначає соту прогулянку</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-10">10 жовтня 2026</time></p>
               <p>Усе почалося з трьох сусідів, а тепер у групі двадцять людей. Учасники кажуть, що після прогулянок краще сплять і почуваються менш самотніми.</p>
               <p class="news-card__consent">Опубліковано з дозволу</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Два роки тому троє сусідів вирішили щовівторка зранку разом гуляти. Минулого тижня група, у якій тепер близько двадцяти людей, відсвяткувала соту прогулянку з тортом і повітряними кульками.</p>
+                <p>Прогулянки спокійні, тривають близько 45 хвилин, і ніхто не відстає. «Я краще сплю і маю з ким поговорити», – каже одна з учасниць.</p>
+                <p>Нові учасники завжди бажані. Збираємося біля входу до Hub щовівторка о 9:30.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="hub" data-date="2026-09-30">
             <img class="news-card__photo" src="../../assets/images/about/group.webp" alt="" width="1600" height="606" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--hub">Новини Hub</p>
-              <h2 class="news-card__title">Наш сайт тепер доступний українською, польською та англійською</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Наш сайт тепер доступний українською, польською та англійською</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-09-30">30 вересня 2026</time></p>
               <p>Тепер кожну сторінку можна читати й бронювати місце своєю мовою. Скористайтеся кнопками мови вгорі будь-якої сторінки.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Наш новий сайт доступний українською, польською та англійською. Кожну сторінку можна прочитати, знайти події та забронювати місце мовою, якою вам найзручніше.</p>
+                <p>Ми створювали сайт разом із людьми, які відвідують Hub. На ньому більший текст, бронювання у три короткі кроки, і ніколи не потрібні обліковий запис чи пароль.</p>
+                <p>Якщо щось не працює, повідомте нас – ми читаємо кожне повідомлення.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Читати повністю<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
         </ul>
@@ -211,6 +280,25 @@
           <ol class="pagination__pages" data-pages></ol>
           <button class="btn btn--secondary" type="button" data-next>Наступна</button>
         </nav>
+        <!-- Window with the full story (opened by news.js) -->
+        <dialog class="news-dialog" aria-labelledby="news-dialog-title" data-story-dialog>
+          <button class="news-dialog__close" type="button" data-close-story>
+            <img class="icon" src="../../assets/images/icons/close.svg" alt="" width="24" height="24">
+            <span class="visually-hidden">Закрити</span>
+          </button>
+          <img class="news-dialog__photo" src="../../assets/images/news/family-crafts.webp" alt="" width="960" height="540" data-dialog-photo>
+          <div class="news-dialog__body">
+            <p class="news-card__category" data-dialog-category></p>
+            <h2 class="news-dialog__title" id="news-dialog-title" data-dialog-title>Суботні ранки творчості для сімей повертаються</h2>
+            <p class="news-card__date" data-dialog-date></p>
+            <div class="news-dialog__text" data-dialog-text></div>
+            <p class="news-card__consent" hidden data-dialog-consent>Опубліковано з дозволу</p>
+            <div class="news-dialog__actions">
+              <a class="btn btn--primary" href="../podii/" hidden data-dialog-book>Дати та бронювання</a>
+              <button class="btn btn--secondary" type="button" data-close-story>Закрити</button>
+            </div>
+          </div>
+        </dialog>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

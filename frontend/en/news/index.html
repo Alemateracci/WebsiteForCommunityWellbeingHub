@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   News page (English version)
-  Purpose: news, wellbeing tips, events and success stories, with filters, sorting and pages (opening a story is added later).
+  Purpose: news, wellbeing tips, events and success stories, with filters, sorting, pages and a window that shows the full story.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + news.css.
@@ -137,71 +137,140 @@
           <p>Try another category or a wider date range.</p>
           <button class="btn btn--secondary" type="button" data-clear-empty>Clear filters</button>
         </div>
-        <!-- The stories (opening a story will be added later) -->
+        <!-- The stories: each title button opens the full story in a window -->
         <ul class="news-grid" data-news-list>
           <li class="news-card" data-news-item data-category="events" data-date="2026-11-28">
             <img class="news-card__photo" src="../../assets/images/news/family-crafts.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--events">Events</p>
-              <h2 class="news-card__title">Family craft mornings are back on Saturdays</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Family craft mornings are back on Saturdays</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-28">28 November 2026</time></p>
               <p>Bring the children for paper, paint and play every Saturday at 10:00. Everything is provided and it is free.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Our popular family craft mornings are back after the autumn break. Every Saturday we set up tables with paper, paint, glue and recycled materials, and children make something to take home.</p>
+                <p>The mornings are for children aged 3 to 10 with a parent or carer. You do not need to bring anything, and you can stay for the whole two hours or just a short time. The Community Hall is on the ground floor with step-free access.</p>
+                <p>Places are limited to 20 families, so please book ahead.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="stories" data-date="2026-11-20">
             <img class="news-card__photo" src="../../assets/images/news/coffee-story.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--stories">Success stories</p>
-              <h2 class="news-card__title">Maria’s story: from quiet winters to Wednesday coffee</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Maria’s story: from quiet winters to Wednesday coffee</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-20">20 November 2026</time></p>
               <p>After moving to Wrocław, Maria felt alone. A neighbour brought her to our coffee chat, and now she helps welcome new people.</p>
               <p class="news-card__consent">Shared with their permission</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>When Maria moved to Wrocław two years ago, she did not know anyone in the city. “I spent most of the first winter at home,” she says. “Some days I did not speak to anyone at all.”</p>
+                <p>A neighbour invited her to our Wednesday coffee chat. At first she only listened, but after a few weeks she started helping to set up the tables. Today she welcomes new visitors and helps them feel at home, in Ukrainian, Polish or English.</p>
+                <p>“Coming here gave my week a shape,” Maria says. “If you feel alone, just come once. Nobody will ask you to talk until you are ready.”</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="tips" data-date="2026-11-12">
             <img class="news-card__photo" src="../../assets/images/news/winter-mood.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--tips">Wellbeing tips</p>
-              <h2 class="news-card__title">Five small ways to look after your mood this winter</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Five small ways to look after your mood this winter</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-12">12 November 2026</time></p>
               <p>Daylight, a short walk, a regular bedtime, a chat with someone and one small plan for the week can make a real difference.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Shorter days can make many of us feel tired or low. These five small habits are easy to start and can really help:</p>
+                <ul>
+                  <li>Go outside in daylight, even for ten minutes.</li>
+                  <li>Take a short walk – on your own or with our Tuesday walking group.</li>
+                  <li>Go to bed and get up at about the same time every day.</li>
+                  <li>Talk to someone: a friend, a neighbour or people at our coffee chat.</li>
+                  <li>Plan one small thing to look forward to each week.</li>
+                </ul>
+                <p>If you have felt low for more than two weeks, talk to your doctor. If you are in danger now, see our <a href="../emergency/">urgent help page</a>.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="hub" data-date="2026-11-05">
             <img class="news-card__photo" src="../../assets/images/news/polish-club.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--hub">Hub news</p>
-              <h2 class="news-card__title">New Polish conversation club on Monday evenings</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>New Polish conversation club on Monday evenings</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-05">5 November 2026</time></p>
               <p>Practise everyday Polish in a relaxed group every Monday at 18:00. All levels are welcome, including complete beginners.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Learning Polish is easier when you can practise without pressure. Our new conversation club meets every Monday from 18:00 to 19:30 at the Hub.</p>
+                <p>A volunteer teacher leads short, everyday topics such as shopping, visiting the doctor or talking to neighbours. All levels are welcome, including complete beginners, and you can join in any week.</p>
+                <p>Tea and coffee are free. Bring a notebook if you like to write new words down.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="events" data-date="2026-10-24">
             <img class="news-card__photo" src="../../assets/images/news/health-checks.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--events">Events</p>
-              <h2 class="news-card__title">Free health checks every Monday morning</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Free health checks every Monday morning</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-24">24 October 2026</time></p>
               <p>From 10:00 our nurse checks your blood pressure and blood sugar and gives simple advice. It takes about 15 minutes and you do not need a referral.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Every Monday from 10:00 to 12:00, our nurse offers free, quick health checks. She measures your blood pressure and blood sugar and explains the results in plain words.</p>
+                <p>It takes about 15 minutes, you do not need a referral and you do not need to bring anything. If a result needs attention, the nurse will suggest seeing your family doctor.</p>
+                <p>The check does not replace your doctor, and the Hub cannot give treatment or prescriptions.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="stories" data-date="2026-10-10">
             <img class="news-card__photo" src="../../assets/images/news/walking-100.webp" alt="" width="960" height="540" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--stories">Success stories</p>
-              <h2 class="news-card__title">The Tuesday walking group celebrates its 100th walk</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>The Tuesday walking group celebrates its 100th walk</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-10">10 October 2026</time></p>
               <p>What started with three neighbours is now a group of twenty. Members say the walks help them sleep better and feel less alone.</p>
               <p class="news-card__consent">Shared with their permission</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Two years ago, three neighbours decided to meet for a walk every Tuesday morning. Last week the group, now about twenty people, celebrated its 100th walk with cake and balloons.</p>
+                <p>The walks are gentle and about 45 minutes long, and nobody is left behind. “I sleep better and I have friends to talk to,” says one of the members.</p>
+                <p>New walkers are always welcome. We meet at the Hub entrance every Tuesday at 9:30.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
           <li class="news-card" data-news-item data-category="hub" data-date="2026-09-30">
             <img class="news-card__photo" src="../../assets/images/about/group.webp" alt="" width="1600" height="606" loading="lazy">
             <div class="news-card__body">
               <p class="news-card__category news-card__category--hub">Hub news</p>
-              <h2 class="news-card__title">Our website is now in English, Polish and Ukrainian</h2>
+              <h2 class="news-card__title">
+                <button class="news-card__open" type="button" aria-haspopup="dialog" data-open-story>Our website is now in English, Polish and Ukrainian</button>
+              </h2>
               <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-09-30">30 September 2026</time></p>
               <p>You can now read every page and book a place in your own language. Use the language buttons at the top of any page.</p>
+              <!-- Full story: shown in the window (or here, without JavaScript) -->
+              <div class="news-card__full" data-story-full>
+                <p>Our new website is now available in English, Polish and Ukrainian. You can read every page, find events and book a place in the language you are most comfortable with.</p>
+                <p>We designed the website with people who use the Hub. It has larger text, booking in three short steps, and you never need an account or a password.</p>
+                <p>If something does not work for you, please tell us – we read every message.</p>
+              </div>
+              <p class="news-card__more" aria-hidden="true" hidden data-more>Read the full story<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
             </div>
           </li>
         </ul>
@@ -211,6 +280,25 @@
           <ol class="pagination__pages" data-pages></ol>
           <button class="btn btn--secondary" type="button" data-next>Next</button>
         </nav>
+        <!-- Window with the full story (opened by news.js) -->
+        <dialog class="news-dialog" aria-labelledby="news-dialog-title" data-story-dialog>
+          <button class="news-dialog__close" type="button" data-close-story>
+            <img class="icon" src="../../assets/images/icons/close.svg" alt="" width="24" height="24">
+            <span class="visually-hidden">Close</span>
+          </button>
+          <img class="news-dialog__photo" src="../../assets/images/news/family-crafts.webp" alt="" width="960" height="540" data-dialog-photo>
+          <div class="news-dialog__body">
+            <p class="news-card__category" data-dialog-category></p>
+            <h2 class="news-dialog__title" id="news-dialog-title" data-dialog-title>Family craft mornings are back on Saturdays</h2>
+            <p class="news-card__date" data-dialog-date></p>
+            <div class="news-dialog__text" data-dialog-text></div>
+            <p class="news-card__consent" hidden data-dialog-consent>Shared with their permission</p>
+            <div class="news-dialog__actions">
+              <a class="btn btn--primary" href="../events/" hidden data-dialog-book>See dates and book</a>
+              <button class="btn btn--secondary" type="button" data-close-story>Close</button>
+            </div>
+          </div>
+        </dialog>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
