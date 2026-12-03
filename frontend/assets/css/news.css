@@ -1,0 +1,233 @@
+/* =========================================================
+   news.css – News page
+   Filter bar, story cards, no-results message and page buttons.
+   ========================================================= */
+
+.news-layout {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+/* Filter bar: category, dates, sort and clear */
+
+.news-filters__toggle {
+  display: none;
+}
+
+.news-filters__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-2);
+
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.news-filters__panel .field {
+  gap: .4rem;
+}
+
+/* Drop-downs and date boxes are the same height, so their tops line up */
+
+.news-filters .input {
+  height: 3.25rem;
+}
+
+.news-filters__clear {
+  height: 3.25rem;
+}
+
+/* Number of stories shown */
+
+.news-status {
+  min-height: 1.5em;
+  margin-block: var(--space-3) var(--space-2);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* No stories found */
+
+.news-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+.news-empty h2 {
+  font-size: var(--text-h3);
+}
+
+/* Story cards */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.news-card__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.news-card__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.news-card__category {
+  justify-self: start;
+
+  padding: .15rem .6rem;
+
+  font-size: var(--text-small);
+  font-weight: 800;
+
+  color: var(--teal-800);
+  background: var(--teal-50);
+  border-radius: 999px;
+}
+
+.news-card__category--stories {
+  color: var(--ink);
+  background: var(--sand);
+}
+
+.news-card__title {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.news-card__date {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+
+  font-size: var(--text-small);
+  font-weight: 700;
+
+  color: var(--muted);
+}
+
+.news-card__consent {
+  font-size: var(--text-small);
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Page buttons */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  margin-top: var(--space-5);
+}
+
+.pagination__pages {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__page {
+  min-width: var(--target);
+  min-height: var(--target);
+
+  font-weight: 800;
+
+  color: var(--teal-800);
+  background: var(--white);
+  border: 2px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+
+  cursor: pointer;
+}
+
+.pagination__page:hover {
+  background: var(--teal-50);
+}
+
+.pagination__page[aria-current="page"] {
+  color: var(--white);
+  background: var(--teal-700);
+}
+
+.pagination .btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Smaller screens */
+
+@media (max-width: 74rem) {
+  .news-filters__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .news-filters__clear {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 60rem) {
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  /* Phones: one Filters button that opens the box */
+  .news-filters__toggle {
+    display: inline-flex;
+    gap: .5rem;
+    width: 100%;
+  }
+  .news-filters__panel {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+  }
+  .news-filters__panel:not(.is-open) {
+    display: none;
+  }
+  .news-filters__clear {
+    width: 100%;
+  }
+  .news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

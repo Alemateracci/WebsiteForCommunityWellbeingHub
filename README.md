@@ -18,7 +18,7 @@ frontend/
 │   ├── css/               global.css, layout.css, fonts.css + one CSS file per page (document.css for text pages)
 │   ├── js/                layout.js, format.js (dates) + one script per page (if needed)
 │   ├── fonts/             lora/ and nunito/ (self-hosted)
-│   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), about/ (About page photos), services/ (service photos)
+│   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), about/ (About page photos), news/ (News photos), services/ (service photos)
 ├── en/                    English pages
 │   ├── index.html         home page
 │   ├── error.html         error page
@@ -72,6 +72,12 @@ Then open `http://localhost:8000`. Press `Ctrl+C` to stop.
   - about/family.webp: Kampus Production
   - about/health.webp: Anthony Shkraba
   - about/wellbeing.webp: Vlada Karpovich
+  - news/family-crafts.webp: Karola G
+  - news/polish-club.webp: Julia Khalimova
+  - news/walking-100.webp: Kampus Production
+  - news/health-checks.webp: Mehmet Balci
+  - news/winter-mood.webp: Yunus Emre Şahinoğlu
+  - news/coffee-story.webp: Sandi Photography
   - services/wellbeing.webp, services/learning.webp: RDNE Stock project
   - services/active.webp: Centre for Ageing Better
   - services/family.webp: Andy Barbour

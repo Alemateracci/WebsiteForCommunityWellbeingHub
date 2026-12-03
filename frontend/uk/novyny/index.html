@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   News page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: news, wellbeing tips, events and success stories, with filters, sorting and pages (opening a story is added later).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + news.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Новини – Community Wellbeing Hub</title>
-    <meta name="description" content="Новини – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Новини Community Wellbeing Hub: нові групи, поради, події та історії людей, які приходять до Hub.">
     <link rel="alternate" hreflang="en" href="../../en/news/">
     <link rel="alternate" hreflang="pl" href="../../pl/aktualnosci/">
     <link rel="alternate" hreflang="uk" href="../../uk/novyny/">
@@ -25,8 +24,10 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/news.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/news.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +78,139 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Новини</span></li>
-          </ol>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Новини</span></li>
+            </ol>
+          </nav>
+          <h1>Новини та історії</h1>
+          <p class="page-head__intro">Що нового в Hub, прості поради для гарного самопочуття та історії людей, які до нас приходять.</p>
+        </div>
+      </div>
+      <div class="container news-layout">
+        <!-- Filters: category, date range and sort (need JavaScript, so hidden until the script runs) -->
+        <div class="news-filters" role="search" aria-label="Фільтр новин" hidden data-news-filters data-showing="Новини {from}–{to} з {total}" data-page-label="Сторінка">
+          <!-- On phones the filters are folded away behind this button -->
+          <button class="btn btn--secondary news-filters__toggle" type="button" aria-expanded="false" aria-controls="news-filter-panel" data-filter-toggle>
+            <img class="icon" src="../../assets/images/icons/filter.svg" alt="" width="20" height="20">
+            <span>Фільтри<span data-filter-count></span></span>
+          </button>
+          <div class="news-filters__panel" id="news-filter-panel" data-filter-panel>
+            <div class="field">
+              <label class="field__label" for="news-category">Категорія</label>
+              <select class="input" id="news-category" data-filter-category>
+                <option value="">Усі категорії</option>
+                <option value="hub">Новини Hub</option>
+                <option value="tips">Поради</option>
+                <option value="stories">Історії успіху</option>
+                <option value="events">Події</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="news-from">Від</label>
+              <input class="input" id="news-from" type="date" data-filter-from>
+            </div>
+            <div class="field">
+              <label class="field__label" for="news-to">До</label>
+              <input class="input" id="news-to" type="date" data-filter-to>
+            </div>
+            <div class="field">
+              <label class="field__label" for="news-sort">Сортувати</label>
+              <select class="input" id="news-sort" data-sort>
+                <option value="newest">Спочатку нові</option>
+                <option value="oldest">Спочатку старі</option>
+              </select>
+            </div>
+            <button class="btn btn--secondary news-filters__clear" type="button" data-clear>Очистити фільтри</button>
+          </div>
+        </div>
+        <!-- Number of stories shown, read out by screen readers when it changes -->
+        <p class="news-status" role="status" aria-live="polite" data-news-status></p>
+        <!-- Shown when no story matches the filters -->
+        <div class="news-empty" hidden data-news-empty>
+          <h2>Новин не знайдено</h2>
+          <p>Спробуйте іншу категорію або ширший проміжок дат.</p>
+          <button class="btn btn--secondary" type="button" data-clear-empty>Очистити фільтри</button>
+        </div>
+        <!-- The stories (opening a story will be added later) -->
+        <ul class="news-grid" data-news-list>
+          <li class="news-card" data-news-item data-category="events" data-date="2026-11-28">
+            <img class="news-card__photo" src="../../assets/images/news/family-crafts.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--events">Події</p>
+              <h2 class="news-card__title">Суботні ранки творчості для сімей повертаються</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-28">28 листопада 2026</time></p>
+              <p>Приходьте з дітьми малювати й гратися щосуботи о 10:00. Усі матеріали надаємо, участь безкоштовна.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="stories" data-date="2026-11-20">
+            <img class="news-card__photo" src="../../assets/images/news/coffee-story.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--stories">Історії успіху</p>
+              <h2 class="news-card__title">Історія Марії: від тихих зим до кави по середах</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-20">20 листопада 2026</time></p>
+              <p>Після переїзду до Вроцлава Марія почувалася самотньою. Сусідка привела її на нашу зустріч за кавою, а тепер Марія сама вітає новеньких.</p>
+              <p class="news-card__consent">Опубліковано з дозволу</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="tips" data-date="2026-11-12">
+            <img class="news-card__photo" src="../../assets/images/news/winter-mood.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--tips">Поради</p>
+              <h2 class="news-card__title">П’ять простих способів підтримати настрій узимку</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-12">12 листопада 2026</time></p>
+              <p>Денне світло, коротка прогулянка, сталий час сну, розмова з кимось і один маленький план на тиждень справді допомагають.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="hub" data-date="2026-11-05">
+            <img class="news-card__photo" src="../../assets/images/news/polish-club.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--hub">Новини Hub</p>
+              <h2 class="news-card__title">Новий розмовний клуб польської мови в понеділок увечері</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-05">5 листопада 2026</time></p>
+              <p>Практикуйте повсякденну польську в невимушеній групі щопонеділка о 18:00. Запрошуємо всіх, навіть тих, хто тільки починає.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="events" data-date="2026-10-24">
+            <img class="news-card__photo" src="../../assets/images/news/health-checks.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--events">Події</p>
+              <h2 class="news-card__title">Безкоштовні перевірки здоров’я щопонеділка зранку</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-24">24 жовтня 2026</time></p>
+              <p>З 10:00 наша медсестра вимірює тиск і рівень цукру в крові та дає прості поради. Це триває близько 15 хвилин, направлення не потрібне.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="stories" data-date="2026-10-10">
+            <img class="news-card__photo" src="../../assets/images/news/walking-100.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--stories">Історії успіху</p>
+              <h2 class="news-card__title">Вівторкова група ходьби відзначає соту прогулянку</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-10">10 жовтня 2026</time></p>
+              <p>Усе почалося з трьох сусідів, а тепер у групі двадцять людей. Учасники кажуть, що після прогулянок краще сплять і почуваються менш самотніми.</p>
+              <p class="news-card__consent">Опубліковано з дозволу</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="hub" data-date="2026-09-30">
+            <img class="news-card__photo" src="../../assets/images/about/group.webp" alt="" width="1600" height="606" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--hub">Новини Hub</p>
+              <h2 class="news-card__title">Наш сайт тепер доступний українською, польською та англійською</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-09-30">30 вересня 2026</time></p>
+              <p>Тепер кожну сторінку можна читати й бронювати місце своєю мовою. Скористайтеся кнопками мови вгорі будь-якої сторінки.</p>
+            </div>
+          </li>
+        </ul>
+        <!-- Pages: shown when there are more stories than fit on one page -->
+        <nav class="pagination" aria-label="Сторінки новин" hidden data-pagination>
+          <button class="btn btn--secondary" type="button" data-prev>Попередня</button>
+          <ol class="pagination__pages" data-pages></ol>
+          <button class="btn btn--secondary" type="button" data-next>Наступна</button>
         </nav>
-        <h1>Новини</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

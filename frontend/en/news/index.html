@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   News page (English version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: news, wellbeing tips, events and success stories, with filters, sorting and pages (opening a story is added later).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + news.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>News – Community Wellbeing Hub</title>
-    <meta name="description" content="News – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="News from the Community Wellbeing Hub: new groups, wellbeing tips, events and stories from people who come to the Hub.">
     <link rel="alternate" hreflang="en" href="../../en/news/">
     <link rel="alternate" hreflang="pl" href="../../pl/aktualnosci/">
     <link rel="alternate" hreflang="uk" href="../../uk/novyny/">
@@ -25,8 +24,10 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/news.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/news.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +78,139 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../">Home</a></li>
-            <li><span aria-current="page">News</span></li>
-          </ol>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><span aria-current="page">News</span></li>
+            </ol>
+          </nav>
+          <h1>News and stories</h1>
+          <p class="page-head__intro">What is new at the Hub, simple tips for feeling well, and stories from people who come here.</p>
+        </div>
+      </div>
+      <div class="container news-layout">
+        <!-- Filters: category, date range and sort (need JavaScript, so hidden until the script runs) -->
+        <div class="news-filters" role="search" aria-label="Filter stories" hidden data-news-filters data-showing="Showing {from}–{to} of {total} stories" data-page-label="Page">
+          <!-- On phones the filters are folded away behind this button -->
+          <button class="btn btn--secondary news-filters__toggle" type="button" aria-expanded="false" aria-controls="news-filter-panel" data-filter-toggle>
+            <img class="icon" src="../../assets/images/icons/filter.svg" alt="" width="20" height="20">
+            <span>Filters<span data-filter-count></span></span>
+          </button>
+          <div class="news-filters__panel" id="news-filter-panel" data-filter-panel>
+            <div class="field">
+              <label class="field__label" for="news-category">Category</label>
+              <select class="input" id="news-category" data-filter-category>
+                <option value="">All categories</option>
+                <option value="hub">Hub news</option>
+                <option value="tips">Wellbeing tips</option>
+                <option value="stories">Success stories</option>
+                <option value="events">Events</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="news-from">From</label>
+              <input class="input" id="news-from" type="date" data-filter-from>
+            </div>
+            <div class="field">
+              <label class="field__label" for="news-to">To</label>
+              <input class="input" id="news-to" type="date" data-filter-to>
+            </div>
+            <div class="field">
+              <label class="field__label" for="news-sort">Sort by</label>
+              <select class="input" id="news-sort" data-sort>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </div>
+            <button class="btn btn--secondary news-filters__clear" type="button" data-clear>Clear filters</button>
+          </div>
+        </div>
+        <!-- Number of stories shown, read out by screen readers when it changes -->
+        <p class="news-status" role="status" aria-live="polite" data-news-status></p>
+        <!-- Shown when no story matches the filters -->
+        <div class="news-empty" hidden data-news-empty>
+          <h2>No stories found</h2>
+          <p>Try another category or a wider date range.</p>
+          <button class="btn btn--secondary" type="button" data-clear-empty>Clear filters</button>
+        </div>
+        <!-- The stories (opening a story will be added later) -->
+        <ul class="news-grid" data-news-list>
+          <li class="news-card" data-news-item data-category="events" data-date="2026-11-28">
+            <img class="news-card__photo" src="../../assets/images/news/family-crafts.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--events">Events</p>
+              <h2 class="news-card__title">Family craft mornings are back on Saturdays</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-28">28 November 2026</time></p>
+              <p>Bring the children for paper, paint and play every Saturday at 10:00. Everything is provided and it is free.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="stories" data-date="2026-11-20">
+            <img class="news-card__photo" src="../../assets/images/news/coffee-story.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--stories">Success stories</p>
+              <h2 class="news-card__title">Maria’s story: from quiet winters to Wednesday coffee</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-20">20 November 2026</time></p>
+              <p>After moving to Wrocław, Maria felt alone. A neighbour brought her to our coffee chat, and now she helps welcome new people.</p>
+              <p class="news-card__consent">Shared with their permission</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="tips" data-date="2026-11-12">
+            <img class="news-card__photo" src="../../assets/images/news/winter-mood.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--tips">Wellbeing tips</p>
+              <h2 class="news-card__title">Five small ways to look after your mood this winter</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-12">12 November 2026</time></p>
+              <p>Daylight, a short walk, a regular bedtime, a chat with someone and one small plan for the week can make a real difference.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="hub" data-date="2026-11-05">
+            <img class="news-card__photo" src="../../assets/images/news/polish-club.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--hub">Hub news</p>
+              <h2 class="news-card__title">New Polish conversation club on Monday evenings</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-11-05">5 November 2026</time></p>
+              <p>Practise everyday Polish in a relaxed group every Monday at 18:00. All levels are welcome, including complete beginners.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="events" data-date="2026-10-24">
+            <img class="news-card__photo" src="../../assets/images/news/health-checks.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--events">Events</p>
+              <h2 class="news-card__title">Free health checks every Monday morning</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-24">24 October 2026</time></p>
+              <p>From 10:00 our nurse checks your blood pressure and blood sugar and gives simple advice. It takes about 15 minutes and you do not need a referral.</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="stories" data-date="2026-10-10">
+            <img class="news-card__photo" src="../../assets/images/news/walking-100.webp" alt="" width="960" height="540" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--stories">Success stories</p>
+              <h2 class="news-card__title">The Tuesday walking group celebrates its 100th walk</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-10-10">10 October 2026</time></p>
+              <p>What started with three neighbours is now a group of twenty. Members say the walks help them sleep better and feel less alone.</p>
+              <p class="news-card__consent">Shared with their permission</p>
+            </div>
+          </li>
+          <li class="news-card" data-news-item data-category="hub" data-date="2026-09-30">
+            <img class="news-card__photo" src="../../assets/images/about/group.webp" alt="" width="1600" height="606" loading="lazy">
+            <div class="news-card__body">
+              <p class="news-card__category news-card__category--hub">Hub news</p>
+              <h2 class="news-card__title">Our website is now in English, Polish and Ukrainian</h2>
+              <p class="news-card__date"><img class="icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><time datetime="2026-09-30">30 September 2026</time></p>
+              <p>You can now read every page and book a place in your own language. Use the language buttons at the top of any page.</p>
+            </div>
+          </li>
+        </ul>
+        <!-- Pages: shown when there are more stories than fit on one page -->
+        <nav class="pagination" aria-label="Story pages" hidden data-pagination>
+          <button class="btn btn--secondary" type="button" data-prev>Previous</button>
+          <ol class="pagination__pages" data-pages></ol>
+          <button class="btn btn--secondary" type="button" data-next>Next</button>
         </nav>
-        <h1>News</h1>
-        <p>This page is being built. The header, menu and footer already work, so you can test the links.</p>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
