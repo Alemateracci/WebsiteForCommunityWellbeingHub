@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--
+  Privacy policy page (Polish version)
+  Purpose: explains in plain words what personal data the Hub collects, why, for how long and the visitor’s rights.
+  Structure: skip link → header → urgent help banner → main content → footer.
+  The same page exists in English (en), Polish (pl) and Ukrainian (uk);
+  the language switch links between them. Styles: global.css + layout.css + document.css.
+-->
+<html lang="pl" class="no-js">
+  <head>
+    <!-- Page title, description and links to the other language versions -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Polityka prywatności – Community Wellbeing Hub</title>
+    <meta name="description" content="Jakie dane osobowe zbiera Community Wellbeing Hub, dlaczego ich potrzebujemy, jak długo je przechowujemy i jakie masz prawa.">
+    <link rel="alternate" hreflang="en" href="../../en/privacy/">
+    <link rel="alternate" hreflang="pl" href="../../pl/polityka-prywatnosci/">
+    <link rel="alternate" hreflang="uk" href="../../uk/polityka-konfidentsiinosti/">
+    <!-- Favicon: the Hub logo in the browser tab, bookmarks and search results -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/document.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <script src="../../assets/js/layout.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
+    <a class="skip-link" href="#main">Przejdź do treści głównej</a>
+    <!-- ===== HEADER (same on every page) ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <!-- Logo: links to the home page -->
+        <a class="brand" href="../" aria-label="Community Wellbeing Hub – strona główna"><img class="brand__mark" src="../../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
+        <!-- Book now (main action) and the menu button shown on smaller screens -->
+        <div class="header-actions">
+          <a class="btn btn--primary header-book" href="../rezerwacja/">Zarezerwuj</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Menu" data-close-label="Zamknij">
+            <img class="icon icon--open" src="../../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Menu</span>
+          </button>
+        </div>
+        <!-- Menu panel: always visible on wide screens, opened by the menu button on small screens -->
+        <div class="nav-panel" id="nav-panel">
+          <!-- Main menu: the current page is marked with aria-current -->
+          <nav class="main-nav" aria-label="Menu główne">
+            <ul class="main-nav__list">
+              <li><a class="main-nav__link" href="../">Strona główna</a></li>
+              <li><a class="main-nav__link" href="../uslugi/">Usługi</a></li>
+              <li><a class="main-nav__link" href="../wydarzenia/">Wydarzenia</a></li>
+              <li><a class="main-nav__link" href="../aktualnosci/">Aktualności</a></li>
+              <li><a class="main-nav__link" href="../o-nas/">O nas</a></li>
+              <li><a class="main-nav__link" href="../pomoc/">Pomoc</a></li>
+              <li><a class="main-nav__link" href="../kontakt/">Kontakt</a></li>
+            </ul>
+          </nav>
+          <!-- Tools: language switch (keeps you on the same page) and larger text button -->
+          <div class="header-tools">
+            <nav aria-label="Wybierz język" class="lang-nav">
+              <ul class="lang-switch">
+                <li><a href="../../en/privacy/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+                <li><a href="../../pl/polityka-prywatnosci/" lang="pl" hreflang="pl" aria-current="true"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+                <li><a href="../../uk/polityka-konfidentsiinosti/" lang="uk" hreflang="uk"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+              </ul>
+            </nav>
+            <button class="text-size-btn" type="button" aria-pressed="false" data-text-size><img class="icon" src="../../assets/images/icons/text-size.svg" alt="" width="20" height="20"><span>Większy tekst</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
+    <section class="urgent-banner" aria-label="Pilna pomoc">
+      <div class="container urgent-banner__inner"><img class="icon" src="../../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Ta strona nie służy do zgłaszania nagłych sytuacji. Jesteś w niebezpieczeństwie? Zadzwoń pod 112.</span><a href="../pilna-pomoc/">Pilna pomoc</a></div>
+    </section>
+    <!-- ===== MAIN CONTENT (different on every page) ===== -->
+    <main id="main" tabindex="-1">
+      <!-- Page heading: breadcrumbs, title, short introduction and date -->
+      <div class="doc-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+            <ol>
+              <li><a href="../">Strona główna</a></li>
+              <li><span aria-current="page">Polityka prywatności</span></li>
+            </ol>
+          </nav>
+          <h1>Polityka prywatności</h1>
+          <p class="doc-head__intro">Ta strona wyjaśnia, jakie dane osobowe zbieramy, dlaczego ich potrzebujemy i o co możesz nas poprosić. Jeśli coś jest niejasne, skontaktuj się z nami.</p>
+          <p class="doc-head__date">Ostatnia aktualizacja: <time datetime="2026-12-03">3 grudnia 2026</time></p>
+        </div>
+      </div>
+      <!-- Page content: list of sections on the left, text on the right -->
+      <div class="container doc-layout">
+        <!-- "On this page": links to each section -->
+        <nav class="doc-toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">Na tej stronie</h2>
+          <ol>
+            <li><a href="#who">Kto odpowiada za Twoje dane</a></li>
+            <li><a href="#what">Jakie dane zbieramy</a></li>
+            <li><a href="#why">Na jakiej podstawie z nich korzystamy</a></li>
+            <li><a href="#how-long">Jak długo przechowujemy dane</a></li>
+            <li><a href="#sharing">Kto ma dostęp do danych</a></li>
+            <li><a href="#cookies">Pliki cookie i Twoja przeglądarka</a></li>
+            <li><a href="#rights">Twoje prawa</a></li>
+            <li><a href="#changes">Zmiany w tej polityce</a></li>
+          </ol>
+        </nav>
+        <div class="doc-content">
+          <!-- "In short": the most important points first (NFR6) -->
+          <section class="doc-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">W skrócie</h2>
+            <ul>
+              <li>Prosimy tylko o dane potrzebne do rezerwacji miejsca lub odpowiedzi na wiadomość.</li>
+              <li>Nigdy nie pytamy o zdrowie, numer PESEL ani adres zamieszkania.</li>
+              <li>Nie używamy plików cookie, reklam ani śledzenia.</li>
+              <li>W każdej chwili możesz zobaczyć, poprawić lub usunąć swoje dane.</li>
+            </ul>
+          </section>
+          <!-- Who looks after your information -->
+          <section class="doc-section" id="who" aria-labelledby="who-title">
+            <h2 id="who-title">Kto odpowiada za Twoje dane</h2>
+            <p>Za Twoje dane osobowe odpowiada Community Wellbeing Hub, ul. Przykładowa 12, 50-001 Wrocław. W przepisach nazywa się to „administratorem danych”.</p>
+            <p>O swoje dane możesz zapytać e-mailem: <a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a> lub telefonicznie: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+          </section>
+          <!-- What information we collect -->
+          <section class="doc-section" id="what" aria-labelledby="what-title">
+            <h2 id="what-title">Jakie dane zbieramy</h2>
+            <table class="doc-table">
+              <caption class="visually-hidden">Dane, które zbieramy w poszczególnych sytuacjach</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Kiedy</th>
+                  <th scope="col">O co prosimy</th>
+                  <th scope="col">Po co</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-label="Kiedy">Rezerwujesz miejsce dla siebie</th>
+                  <td data-label="O co prosimy">Imię i nazwisko, adres e-mail i liczba osób. Numer telefonu jest opcjonalny.</td>
+                  <td data-label="Po co">Aby zarezerwować miejsce i wysłać potwierdzenie z linkiem do anulowania.</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-label="Kiedy">Rezerwujesz miejsce dla innej osoby</th>
+                  <td data-label="O co prosimy">Jej imię i nazwisko oraz liczba osób, a od Ciebie tylko adres e-mail.</td>
+                  <td data-label="Po co">Aby zarezerwować jej miejsce i wysłać potwierdzenie do was obojga.</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-label="Kiedy">Wysyłasz nam wiadomość</th>
+                  <td data-label="O co prosimy">Imię i nazwisko, adres e-mail i treść wiadomości. Numer telefonu jest opcjonalny.</td>
+                  <td data-label="Po co">Aby odpowiedzieć na Twoje pytanie.</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-label="Kiedy">Zaznaczasz „Wysyłaj mi aktualności”</th>
+                  <td data-label="O co prosimy">Adres e-mail.</td>
+                  <td data-label="Po co">Aby wysyłać informacje o wydarzeniach, mniej więcej raz w miesiącu.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>Nie pytamy o stan zdrowia, powód rezerwacji, adres zamieszkania ani numer PESEL. Prosimy nie wpisywać informacji o zdrowiu w wiadomości, chyba że chcesz, abyśmy je znali.</p>
+          </section>
+          <!-- Why we are allowed to use it -->
+          <section class="doc-section" id="why" aria-labelledby="why-title">
+            <h2 id="why-title">Na jakiej podstawie z nich korzystamy</h2>
+            <p>Ogólne rozporządzenie o ochronie danych (RODO) pozwala nam korzystać z Twoich danych tylko w jasno określonym celu:</p>
+            <ul>
+              <li><strong>Rezerwacje:</strong> dane są potrzebne, aby zrobić to, o co prosisz (art. 6 ust. 1 lit. b RODO).</li>
+              <li><strong>Wiadomości:</strong> mamy uzasadnioną potrzebę, aby Ci odpowiedzieć (art. 6 ust. 1 lit. f RODO).</li>
+              <li><strong>Aktualności e-mailem:</strong> tylko za Twoją zgodą (art. 6 ust. 1 lit. a RODO). Pole nigdy nie jest zaznaczone za Ciebie i możesz zarezerwować miejsce bez niego.</li>
+            </ul>
+          </section>
+          <!-- How long we keep it -->
+          <section class="doc-section" id="how-long" aria-labelledby="how-long-title">
+            <h2 id="how-long-title">Jak długo przechowujemy dane</h2>
+            <ul>
+              <li><strong>Rezerwacje:</strong> usuwamy 30 dni po zajęciach.</li>
+              <li><strong>Wiadomości:</strong> usuwamy 12 miesięcy po naszej odpowiedzi.</li>
+              <li><strong>Aktualności e-mailem:</strong> do czasu wypisania się.</li>
+            </ul>
+          </section>
+          <!-- Who can see it -->
+          <section class="doc-section" id="sharing" aria-labelledby="sharing-title">
+            <h2 id="sharing-title">Kto ma dostęp do danych</h2>
+            <p>Twoje dane widzą tylko pracownicy Hubu, którzy prowadzą zajęcia lub odpowiadają na wiadomość. Firmy, które utrzymują tę stronę i wysyłają nasze e-maile, działają na nasze zlecenie w Unii Europejskiej i mogą używać danych tylko do tej usługi.</p>
+            <p>Nigdy nie sprzedajemy Twoich danych ani nie udostępniamy ich w celach reklamowych.</p>
+          </section>
+          <!-- Cookies and your browser -->
+          <section class="doc-section" id="cookies" aria-labelledby="cookies-title">
+            <h2 id="cookies-title">Pliki cookie i Twoja przeglądarka</h2>
+            <p>Nie używamy plików cookie, reklam ani śledzenia, dlatego nie zobaczysz banera o plikach cookie.</p>
+            <ul>
+              <li>Podczas rezerwacji Twoje odpowiedzi i ustawienie „Większy tekst” są zapisywane tylko w Twojej przeglądarce. Znikają po zamknięciu karty.</li>
+              <li>Czcionki są zapisane na naszej stronie, więc otwarcie strony nie łączy się z Google ani innymi firmami.</li>
+              <li>Mapa na stronie Kontakt wczytuje się dopiero po naciśnięciu „Pokaż mapę”. Wtedy Google może zapisać własne pliki cookie. Przeczytaj <a href="https://policies.google.com/privacy">politykę prywatności Google</a>.</li>
+            </ul>
+          </section>
+          <!-- Your rights -->
+          <section class="doc-section" id="rights" aria-labelledby="rights-title">
+            <h2 id="rights-title">Twoje prawa</h2>
+            <p>Możesz nas poprosić, abyśmy:</p>
+            <ul>
+              <li>pokazali, jakie dane o Tobie mamy</li>
+              <li>poprawili je, jeśli są błędne</li>
+              <li>je usunęli</li>
+              <li>przestali z nich korzystać lub ograniczyli ich użycie</li>
+              <li>przekazali Ci ich kopię, aby przenieść je gdzie indziej</li>
+            </ul>
+            <p>Wycofanie zgody jest tak samo proste jak jej wyrażenie. Aby przestać otrzymywać aktualności, użyj linku na dole dowolnej wiadomości. Aby anulować rezerwację, użyj linku w e-mailu z potwierdzeniem lub zadzwoń do nas.</p>
+            <p>Odpowiadamy w ciągu miesiąca. Jeśli nie zgadzasz się z tym, jak korzystamy z Twoich danych, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (UODO), ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>.</p>
+          </section>
+          <!-- Changes to this policy -->
+          <section class="doc-section" id="changes" aria-labelledby="changes-title">
+            <h2 id="changes-title">Zmiany w tej polityce</h2>
+            <p>Jeśli zmienimy tę politykę, zaktualizujemy datę na górze tej strony.</p>
+          </section>
+          <!-- Contact box: who to ask about this page -->
+          <section class="doc-contact" aria-labelledby="doc-contact-title">
+            <h2 id="doc-contact-title">Pytania o Twoje dane?</h2>
+            <p>Skontaktuj się z nami, a pomożemy.</p>
+            <ul class="doc-contact__list">
+              <li><img class="icon" src="../../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">E-mail: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></li>
+              <li><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Telefon: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></li>
+              <li><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Adres: </span>ul. Przykładowa 12, 50-001 Wrocław</span></li>
+            </ul>
+            <a class="btn btn--primary" href="../kontakt/">Skontaktuj się z nami</a>
+          </section>
+        </div>
+      </div>
+    </main>
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <!-- "Still need help?" box with a link to the Contact page -->
+        <div class="help-box">
+          <div>
+            <h2>Nadal potrzebujesz pomocy?</h2>
+            <p>Nie możesz znaleźć tego, czego szukasz? Nasz zespół chętnie pomoże.</p>
+          </div>
+          <a class="btn btn--primary" href="../kontakt/">Skontaktuj się z nami</a>
+        </div>
+        <!-- Four footer columns -->
+        <div class="footer-grid">
+          <!-- 1. Contact details: address, phone, email, opening hours -->
+          <section aria-labelledby="f-contact">
+            <h2 id="f-contact">Dane kontaktowe</h2>
+            <address class="footer-contact">
+              <p><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Adres: </span>ul. Przykładowa 12, 50-001 Wrocław</span></p>
+              <p><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Telefon: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">E-mail: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Godziny otwarcia: </span>pon.–pt. 9:00–18:00, sob. 10:00–14:00</span></p>
+            </address>
+          </section>
+          <!-- 2. Links to all main pages (sitemap) -->
+          <nav aria-labelledby="f-pages">
+            <h2 id="f-pages">Strony</h2>
+            <ul class="footer-list">
+              <li><a href="../">Strona główna</a></li>
+              <li><a href="../uslugi/">Usługi</a></li>
+              <li><a href="../wydarzenia/">Wydarzenia</a></li>
+              <li><a href="../aktualnosci/">Aktualności</a></li>
+              <li><a href="../o-nas/">O nas</a></li>
+              <li><a href="../pomoc/">Pomoc</a></li>
+              <li><a href="../kontakt/">Kontakt</a></li>
+            </ul>
+          </nav>
+          <!-- 3. Short description of the Hub -->
+          <section aria-labelledby="f-about">
+            <h2 id="f-about">O Hubie</h2>
+            <p>Bezpłatne lokalne miejsce wspierające zdrowie i dobre samopoczucie wszystkich mieszkańców Wrocławia.</p>
+            <p class="footer-more"><a href="../o-nas/">Więcej o nas</a></p>
+          </section>
+          <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
+          <nav aria-labelledby="f-help">
+            <h2 id="f-help">Pomoc i informacje</h2>
+            <ul class="footer-list">
+              <li><a href="../pomoc/">Pomoc i FAQ</a></li>
+              <li><a href="../anulowanie/">Anuluj rezerwację</a></li>
+              <li><a href="../polityka-prywatnosci/">Polityka prywatności</a></li>
+              <li><a href="../deklaracja-dostepnosci/">Deklaracja dostępności</a></li>
+              <li><a class="footer-urgent" href="../pilna-pomoc/">Pilna pomoc</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Bottom row: copyright and language switch -->
+        <div class="footer-bottom">
+          <p>© 2026 Community Wellbeing Hub. Prototyp przygotowany na potrzeby projektu uczelnianego.</p>
+          <div class="footer-lang"><span class="visually-hidden">Wybierz język:</span>
+            <ul class="lang-switch">
+              <li><a href="../../en/privacy/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+              <li><a href="../../pl/polityka-prywatnosci/" lang="pl" hreflang="pl" aria-current="true"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+              <li><a href="../../uk/polityka-konfidentsiinosti/" lang="uk" hreflang="uk"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

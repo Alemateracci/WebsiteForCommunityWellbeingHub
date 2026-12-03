@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--
+  Accessibility statement page (Ukrainian version)
+  Purpose: accessibility statement – how accessible the website and the building are, known issues and how to report a problem.
+  Structure: skip link → header → urgent help banner → main content → footer.
+  The same page exists in English (en), Polish (pl) and Ukrainian (uk);
+  the language switch links between them. Styles: global.css + layout.css + document.css.
+-->
+<html lang="uk" class="no-js">
+  <head>
+    <!-- Page title, description and links to the other language versions -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заява про доступність – Community Wellbeing Hub</title>
+    <meta name="description" content="Наскільки доступні сайт і будівля Community Wellbeing Hub, відомі проблеми та як повідомити про проблему.">
+    <link rel="alternate" hreflang="en" href="../../en/accessibility/">
+    <link rel="alternate" hreflang="pl" href="../../pl/deklaracja-dostepnosci/">
+    <link rel="alternate" hreflang="uk" href="../../uk/zaiava-pro-dostupnist/">
+    <!-- Favicon: the Hub logo in the browser tab, bookmarks and search results -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/document.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <script src="../../assets/js/layout.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
+    <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+    <!-- ===== HEADER (same on every page) ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <!-- Logo: links to the home page -->
+        <a class="brand" href="../" aria-label="Community Wellbeing Hub – головна сторінка"><img class="brand__mark" src="../../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
+        <!-- Book now (main action) and the menu button shown on smaller screens -->
+        <div class="header-actions">
+          <a class="btn btn--primary header-book" href="../broniuvannia/">Забронювати</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Меню" data-close-label="Закрити">
+            <img class="icon icon--open" src="../../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Меню</span>
+          </button>
+        </div>
+        <!-- Menu panel: always visible on wide screens, opened by the menu button on small screens -->
+        <div class="nav-panel" id="nav-panel">
+          <!-- Main menu: the current page is marked with aria-current -->
+          <nav class="main-nav" aria-label="Головне меню">
+            <ul class="main-nav__list">
+              <li><a class="main-nav__link" href="../">Головна</a></li>
+              <li><a class="main-nav__link" href="../posluhy/">Послуги</a></li>
+              <li><a class="main-nav__link" href="../podii/">Події</a></li>
+              <li><a class="main-nav__link" href="../novyny/">Новини</a></li>
+              <li><a class="main-nav__link" href="../pro-nas/">Про нас</a></li>
+              <li><a class="main-nav__link" href="../dovidka/">Довідка</a></li>
+              <li><a class="main-nav__link" href="../kontakty/">Контакти</a></li>
+            </ul>
+          </nav>
+          <!-- Tools: language switch (keeps you on the same page) and larger text button -->
+          <div class="header-tools">
+            <nav aria-label="Оберіть мову" class="lang-nav">
+              <ul class="lang-switch">
+                <li><a href="../../en/accessibility/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+                <li><a href="../../pl/deklaracja-dostepnosci/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+                <li><a href="../../uk/zaiava-pro-dostupnist/" lang="uk" hreflang="uk" aria-current="true"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+              </ul>
+            </nav>
+            <button class="text-size-btn" type="button" aria-pressed="false" data-text-size><img class="icon" src="../../assets/images/icons/text-size.svg" alt="" width="20" height="20"><span>Більший текст</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
+    <section class="urgent-banner" aria-label="Термінова допомога">
+      <div class="container urgent-banner__inner"><img class="icon" src="../../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Цей сайт не призначений для екстрених випадків. Вам загрожує небезпека? Телефонуйте 112.</span><a href="../terminova-dopomoha/">Термінова допомога</a></div>
+    </section>
+    <!-- ===== MAIN CONTENT (different on every page) ===== -->
+    <main id="main" tabindex="-1">
+      <!-- Page heading: breadcrumbs, title, short introduction and date -->
+      <div class="doc-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Заява про доступність</span></li>
+            </ol>
+          </nav>
+          <h1>Заява про доступність</h1>
+          <p class="doc-head__intro">Ми хочемо, щоб цим сайтом міг користуватися кожен, зокрема люди, які використовують зчитувач екрана, клавіатуру чи більший текст. Ця заява пояснює, наскільки сайт доступний і як повідомити про проблему.</p>
+          <p class="doc-head__date">Останнє оновлення: <time datetime="2026-12-03">3 грудня 2026</time></p>
+        </div>
+      </div>
+      <!-- Page content: list of sections on the left, text on the right -->
+      <div class="container doc-layout">
+        <!-- "On this page": links to each section -->
+        <nav class="doc-toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">На цій сторінці</h2>
+          <ol>
+            <li><a href="#status">Наскільки доступний сайт</a></li>
+            <li><a href="#features">Що можна робити на цьому сайті</a></li>
+            <li><a href="#issues">Що не повністю доступне</a></li>
+            <li><a href="#testing">Як ми тестували сайт</a></li>
+            <li><a href="#feedback">Повідомте про проблему</a></li>
+            <li><a href="#complaints">Якщо вас не влаштовує наша відповідь</a></li>
+            <li><a href="#building">Відвідування Hub</a></li>
+          </ol>
+        </nav>
+        <div class="doc-content">
+          <!-- "In short": the most important points first (NFR6) -->
+          <section class="doc-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Коротко</h2>
+            <ul>
+              <li>Сайт має відповідати вимогам WCAG 2.2 рівня AA.</li>
+              <li>Ним можна користуватися за допомогою клавіатури, зчитувача екрана або збільшення до 400%.</li>
+              <li>Якщо щось не працює, повідомте нас, і ми допоможемо.</li>
+            </ul>
+          </section>
+          <!-- How accessible this website is -->
+          <section class="doc-section" id="status" aria-labelledby="status-title">
+            <h2 id="status-title">Наскільки доступний сайт</h2>
+            <p>Ця заява стосується сайту Community Wellbeing Hub. Сайт має відповідати Настановам з доступності вебвмісту (WCAG) 2.2 рівня AA відповідно до Директиви (ЄС) 2016/2102 та польського Закону від 4 квітня 2019 року про цифрову доступність.</p>
+            <p>Сайт <strong>частково відповідає</strong> вимогам через проблему, описану в розділі «Що не повністю доступне».</p>
+          </section>
+          <!-- What you can do on this website -->
+          <section class="doc-section" id="features" aria-labelledby="features-title">
+            <h2 id="features-title">Що можна робити на цьому сайті</h2>
+            <ul>
+              <li>Збільшити текст кнопкою «Більший текст» угорі кожної сторінки.</li>
+              <li>Збільшити сторінку до 400% без прокручування вбік.</li>
+              <li>Користуватися лише клавіатурою – чітка рамка показує, де ви.</li>
+              <li>Користуватися зчитувачем екрана. Ми тестували сайт із VoiceOver.</li>
+              <li>Читати кожну сторінку англійською, польською чи українською.</li>
+              <li>Діяти у власному темпі: немає обмежень часу, і ніщо не рухається саме.</li>
+              <li>Зв’язатися з нами електронною поштою чи через форму, не телефонуючи.</li>
+            </ul>
+          </section>
+          <!-- What is not fully accessible -->
+          <section class="doc-section" id="issues" aria-labelledby="issues-title">
+            <h2 id="issues-title">Що не повністю доступне</h2>
+            <p>Карта на сторінці «Контакти» – це Google Карти, і вона може погано працювати зі зчитувачем екрана чи клавіатурою. Адреса й посилання на маршрут завжди подані поруч як текст.</p>
+            <p>Якщо ви помітите іншу проблему, повідомте нас.</p>
+          </section>
+          <!-- How we tested this website -->
+          <section class="doc-section" id="testing" aria-labelledby="testing-title">
+            <h2 id="testing-title">Як ми тестували сайт</h2>
+            <p>Наша команда протестувала сайт у грудні 2026 року:</p>
+            <ul>
+              <li>автоматично, інструментами axe і WAVE</li>
+              <li>користуючись лише клавіатурою</li>
+              <li>зі зчитувачем екрана VoiceOver</li>
+              <li>за збільшення 200% і 400%, на екранах від телефонів до комп’ютерів</li>
+              <li>перевіряючи контраст кольорів і симулюючи дальтонізм</li>
+            </ul>
+          </section>
+          <!-- Tell us about a problem -->
+          <section class="doc-section" id="feedback" aria-labelledby="feedback-title">
+            <h2 id="feedback-title">Повідомте про проблему</h2>
+            <p>Якщо щось не працює або вам потрібна інформація в іншому форматі, наприклад великим шрифтом, зв’яжіться з нами – контакти внизу цієї сторінки. Вкажіть сторінку та опишіть проблему.</p>
+            <p>Ми відповімо протягом 7 днів. Якщо знадобиться більше часу, ми пояснимо чому й коли відповімо, але не пізніше ніж за 2 місяці.</p>
+          </section>
+          <!-- If you are not happy with our reply -->
+          <section class="doc-section" id="complaints" aria-labelledby="complaints-title">
+            <h2 id="complaints-title">Якщо вас не влаштовує наша відповідь</h2>
+            <p>Ви можете подати скаргу до Hub. Якщо вас і далі не влаштовує відповідь, зверніться до Уповноваженого з прав людини Польщі (Rzecznik Praw Obywatelskich), <a href="https://bip.brpo.gov.pl">bip.brpo.gov.pl</a>.</p>
+          </section>
+          <!-- Visiting the Hub in person -->
+          <section class="doc-section" id="building" aria-labelledby="building-title">
+            <h2 id="building-title">Відвідування Hub</h2>
+            <ul>
+              <li>Головний вхід без сходів, з автоматичними дверима.</li>
+              <li>Спільна зала, кухня й доступний туалет розташовані на першому поверсі.</li>
+              <li>Кімната 2 на другому поверсі, туди можна піднятися лише сходами. Для кожної події вказано, чи є доступ без сходів.</li>
+              <li>На рецепції є індукційна петля.</li>
+              <li>Собаки-помічники – ласкаво просимо.</li>
+              <li>Безкоштовного перекладача польської жестової мови (PJM) можна замовити щонайменше за 3 робочі дні до візиту.</li>
+            </ul>
+          </section>
+          <!-- Contact box: who to ask about this page -->
+          <section class="doc-contact" aria-labelledby="doc-contact-title">
+            <h2 id="doc-contact-title">Зв’язок щодо доступності</h2>
+            <p>Оберіть будь-який спосіб і напишіть, що вам потрібно.</p>
+            <ul class="doc-contact__list">
+              <li><img class="icon" src="../../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Ел. пошта: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></li>
+              <li><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Телефон: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></li>
+              <li><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Адреса: </span>ul. Przykładowa 12, 50-001 Wrocław</span></li>
+            </ul>
+            <a class="btn btn--primary" href="../kontakty/">Зв’язатися з нами</a>
+          </section>
+        </div>
+      </div>
+    </main>
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <!-- "Still need help?" box with a link to the Contact page -->
+        <div class="help-box">
+          <div>
+            <h2>Досі потрібна допомога?</h2>
+            <p>Не можете знайти потрібне? Наша команда охоче допоможе.</p>
+          </div>
+          <a class="btn btn--primary" href="../kontakty/">Зв’язатися з нами</a>
+        </div>
+        <!-- Four footer columns -->
+        <div class="footer-grid">
+          <!-- 1. Contact details: address, phone, email, opening hours -->
+          <section aria-labelledby="f-contact">
+            <h2 id="f-contact">Контактні дані</h2>
+            <address class="footer-contact">
+              <p><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Адреса: </span>ul. Przykładowa 12, 50-001 Wrocław</span></p>
+              <p><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Телефон: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Ел. пошта: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Години роботи: </span>пн–пт 9:00–18:00, сб 10:00–14:00</span></p>
+            </address>
+          </section>
+          <!-- 2. Links to all main pages (sitemap) -->
+          <nav aria-labelledby="f-pages">
+            <h2 id="f-pages">Сторінки</h2>
+            <ul class="footer-list">
+              <li><a href="../">Головна</a></li>
+              <li><a href="../posluhy/">Послуги</a></li>
+              <li><a href="../podii/">Події</a></li>
+              <li><a href="../novyny/">Новини</a></li>
+              <li><a href="../pro-nas/">Про нас</a></li>
+              <li><a href="../dovidka/">Довідка</a></li>
+              <li><a href="../kontakty/">Контакти</a></li>
+            </ul>
+          </nav>
+          <!-- 3. Short description of the Hub -->
+          <section aria-labelledby="f-about">
+            <h2 id="f-about">Про Hub</h2>
+            <p>Безкоштовний місцевий центр, що підтримує здоров’я та добробут усіх мешканців Вроцлава.</p>
+            <p class="footer-more"><a href="../pro-nas/">Більше про нас</a></p>
+          </section>
+          <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
+          <nav aria-labelledby="f-help">
+            <h2 id="f-help">Допомога та інформація</h2>
+            <ul class="footer-list">
+              <li><a href="../dovidka/">Довідка та FAQ</a></li>
+              <li><a href="../skasuvannia/">Скасувати бронювання</a></li>
+              <li><a href="../polityka-konfidentsiinosti/">Політика конфіденційності</a></li>
+              <li><a href="../zaiava-pro-dostupnist/">Заява про доступність</a></li>
+              <li><a class="footer-urgent" href="../terminova-dopomoha/">Термінова допомога</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Bottom row: copyright and language switch -->
+        <div class="footer-bottom">
+          <p>© 2026 Community Wellbeing Hub. Прототип, створений для університетського проєкту.</p>
+          <div class="footer-lang"><span class="visually-hidden">Оберіть мову:</span>
+            <ul class="lang-switch">
+              <li><a href="../../en/accessibility/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+              <li><a href="../../pl/deklaracja-dostepnosci/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+              <li><a href="../../uk/zaiava-pro-dostupnist/" lang="uk" hreflang="uk" aria-current="true"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

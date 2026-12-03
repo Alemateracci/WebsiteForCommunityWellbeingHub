@@ -525,3 +525,37 @@ main:focus {
 .footer-more {
   margin-top: .5rem;
 }
+
+/* ---------- Breadcrumbs (every page except home) ---------- */
+
+.breadcrumbs {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  color: var(--muted);
+}
+
+.breadcrumbs [aria-current="page"] {
+  font-weight: 700;
+  color: var(--ink);
+}

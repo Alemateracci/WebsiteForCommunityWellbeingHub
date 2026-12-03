@@ -1,0 +1,217 @@
+/* =========================================================
+   document.css – text pages (privacy policy, accessibility statement)
+   Heading area, "On this page" list, "In short" box, sections,
+   table and contact box. Shared because both pages use the same layout.
+   ========================================================= */
+
+/* Heading area: breadcrumbs, title, introduction, date */
+
+.doc-head {
+  padding-block: var(--space-4) var(--space-5);
+  background: var(--teal-50);
+}
+
+.doc-head h1 {
+  margin-bottom: var(--space-2);
+}
+
+.doc-head__intro {
+  font-size: var(--text-h3);
+}
+
+.doc-head__date {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* Two columns: "On this page" list and the text */
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+
+  padding-block: var(--space-5) var(--space-6);
+}
+
+/* "On this page" list – stays in view while scrolling on large screens */
+
+.doc-toc {
+  position: sticky;
+  top: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.doc-toc h2 {
+  margin-bottom: var(--space-1);
+
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+
+  color: var(--muted);
+}
+
+.doc-toc ol {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: 1.25rem;
+}
+
+.doc-toc li {
+  font-size: var(--text-small);
+}
+
+/* "In short" box */
+
+.doc-summary {
+  padding: var(--space-3);
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+.doc-summary h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+}
+
+.doc-summary ul {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: 1.25rem;
+}
+
+/* Sections of text */
+
+.doc-section {
+  margin-top: var(--space-5);
+  scroll-margin-top: var(--space-3);
+}
+
+.doc-section h2 {
+  margin-bottom: var(--space-2);
+}
+
+.doc-section > * + * {
+  margin-top: var(--space-2);
+}
+
+.doc-section ul {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: 1.25rem;
+}
+
+/* Table: what information is collected and why */
+
+.doc-table {
+  width: 100%;
+
+  font-size: var(--text-small);
+
+  background: var(--white);
+  border-collapse: collapse;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+.doc-table th, .doc-table td {
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--field-border);
+}
+
+.doc-table thead th {
+  font-weight: 800;
+  background: var(--teal-50);
+}
+
+.doc-table tbody th {
+  font-weight: 700;
+}
+
+.doc-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Contact box at the end */
+
+.doc-contact {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.doc-contact__list {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.doc-contact__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Smaller screens: list above the text */
+
+@media (max-width: 60rem) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .doc-toc {
+    position: static;
+  }
+}
+
+/* Phones: each table row becomes a small card with labels */
+
+@media (max-width: 36rem) {
+  .doc-table thead {
+    display: none;
+  }
+  .doc-table, .doc-table tbody, .doc-table tr, .doc-table th, .doc-table td {
+    display: block;
+  }
+  .doc-table tr {
+    padding-block: var(--space-1);
+    border-bottom: 1px solid var(--field-border);
+  }
+  .doc-table th, .doc-table td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 0;
+  }
+  .doc-table td::before {
+    display: block;
+    content: attr(data-label);
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .doc-contact {
+    padding: var(--space-3);
+  }
+  .doc-contact .btn {
+    width: 100%;
+  }
+}
