@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Contact page (English version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: contact details, opening hours, a contact form (empty-field check only for now) and a map that loads on request.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + contact.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact – Community Wellbeing Hub</title>
-    <meta name="description" content="Contact – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Phone, email, address and opening hours of the Community Wellbeing Hub in Wrocław, and a form to send us a message.">
     <link rel="alternate" hreflang="en" href="../../en/contact/">
     <link rel="alternate" hreflang="pl" href="../../pl/kontakt/">
     <link rel="alternate" hreflang="uk" href="../../uk/kontakty/">
@@ -25,8 +24,11 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/contact.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/contact-form.js" defer></script>
+    <script src="../../assets/js/contact.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,18 +79,144 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../">Home</a></li>
-            <li><span aria-current="page">Contact</span></li>
-          </ol>
-        </nav>
-        <h1>Contact</h1>
-        <p>This page is being built. The header, menu and footer already work, so you can test the links.</p>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><span aria-current="page">Contact</span></li>
+            </ol>
+          </nav>
+          <h1>Contact us</h1>
+          <p class="page-head__intro">Call, email or send us a message. We are happy to help in English, Polish or Ukrainian.</p>
+        </div>
       </div>
+      <!-- Contact details on the left, contact form on the right -->
+      <div class="container contact-layout">
+        <!-- Contact details: phone, email, address, opening hours -->
+        <section class="contact-details" aria-labelledby="details-title">
+          <h2 id="details-title">How to reach us</h2>
+          <ul class="contact-list">
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/phone.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Phone</p>
+                <p class="contact-list__value"><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></p>
+                <p class="contact-list__note">During opening hours</p>
+              </div>
+            </li>
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/email.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Email</p>
+                <p class="contact-list__value"><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></p>
+                <p class="contact-list__note">We reply within 2 working days</p>
+              </div>
+            </li>
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/location.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Address</p>
+                <address class="contact-list__value">Community Wellbeing Hub<br>ul. Przykładowa 12, 50-001 Wrocław</address>
+              </div>
+            </li>
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/clock.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Opening hours</p>
+                <dl class="hours">
+                  <div>
+                    <dt>Monday – Friday</dt>
+                    <dd>9:00 – 18:00</dd>
+                  </div>
+                  <div>
+                    <dt>Saturday</dt>
+                    <dd>10:00 – 14:00</dd>
+                  </div>
+                  <div>
+                    <dt>Sunday</dt>
+                    <dd>Closed</dd>
+                  </div>
+                </dl>
+              </div>
+            </li>
+          </ul>
+          <!-- Reminder that this is not an emergency service (NFR10) -->
+          <p class="contact-urgent"><img class="icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="20" height="20"><span>Do not use this form in an emergency. In danger now? <a href="../emergency/">Get urgent help</a></span></p>
+        </section>
+        <!-- Contact form: a way to get in touch without a phone call (AR5) -->
+        <section class="contact-form-card" aria-labelledby="form-title">
+          <h2 id="form-title">Send us a message</h2>
+          <p>You do not need to call. Write to us and we will reply by email.</p>
+          <form class="contact-form" id="contact-form" action="#" method="post" novalidate data-contact-form>
+            <!-- Error summary: shown after Send when fields are empty, links to each field -->
+            <div class="alert alert--error" id="contact-summary" tabindex="-1" hidden data-error-summary>
+              <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+              <div>
+                <h2 class="alert__title">Please check the form</h2>
+                <p>Fill in these fields:</p>
+                <ul data-error-list></ul>
+              </div>
+            </div>
+            <!-- Success message: shown after a successful send -->
+            <div class="alert alert--success" id="contact-success" tabindex="-1" hidden data-success>
+              <img class="icon" src="../../assets/images/icons/success.svg" alt="" width="24" height="24">
+              <div>
+                <h2 class="alert__title">Thank you – your message has been sent</h2>
+                <p>We will reply within 2 working days, usually by email.</p>
+              </div>
+            </div>
+            <!-- Your name -->
+            <div class="field">
+              <label class="field__label" for="contact-name">Your name<span class="field__tag">(required)</span></label>
+              <input class="input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anna Kowalska" required data-error="Enter your name">
+              <p class="field__error" id="contact-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- Email address -->
+            <div class="field">
+              <label class="field__label" for="contact-email">Email address<span class="field__tag">(required)</span></label>
+              <p class="field__hint" id="contact-email-hint">We will send our reply here.</p>
+              <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="e.g. anna@example.com" aria-describedby="contact-email-hint" required data-error="Enter your email address">
+              <p class="field__error" id="contact-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- Phone number -->
+            <div class="field">
+              <label class="field__label" for="contact-phone">Phone number<span class="field__tag">(optional)</span></label>
+              <p class="field__hint" id="contact-phone-hint">Only if you would like us to call you back.</p>
+              <input class="input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +48 600 123 456" aria-describedby="contact-phone-hint">
+            </div>
+            <!-- Your message -->
+            <div class="field">
+              <label class="field__label" for="contact-message">Your message<span class="field__tag">(required)</span></label>
+              <textarea class="input" id="contact-message" name="message" rows="6" placeholder="e.g. What time does chair yoga start?" required data-error="Write your message"></textarea>
+              <p class="field__error" id="contact-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- Short privacy note next to the form (PR2) -->
+            <p class="form-privacy">We only use your details to answer your message. We delete them 12 months after we reply. Read our <a href="../privacy/">privacy policy</a>.</p>
+            <button class="btn btn--primary" type="submit">Send message</button>
+          </form>
+        </section>
+      </div>
+      <!-- Map: only loaded from Google when the visitor asks for it (PR6) -->
+      <section class="section section--sand" aria-labelledby="map-title">
+        <div class="container map-layout">
+          <div class="map-text">
+            <h2 id="map-title">Find us</h2>
+            <p class="map-text__address">Community Wellbeing Hub<br>ul. Przykładowa 12, 50-001 Wrocław</p>
+            <p>The main entrance is step-free. The Community Hall and the kitchen are on the ground floor.</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Wroc%C5%82aw" target="_blank" rel="noopener">Open in Google Maps<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <div class="map" tabindex="-1" data-map data-map-src="https://maps.google.com/maps?q=Wroc%C5%82aw&amp;hl=en&amp;z=11&amp;output=embed" data-map-title="Map of Wrocław">
+            <div class="map__consent" data-map-consent>
+              <img class="map__icon" src="../../assets/images/icons/map.svg" alt="" width="48" height="48">
+              <p>The map is provided by Google Maps. When you show it, Google may set its own cookies.</p>
+              <button class="btn btn--primary" type="button" hidden data-map-button>Show map</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">

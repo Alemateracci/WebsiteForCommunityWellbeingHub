@@ -559,3 +559,18 @@ main:focus {
   font-weight: 700;
   color: var(--ink);
 }
+
+/* ---------- Page heading (breadcrumbs, title, introduction) ---------- */
+
+.page-head {
+  padding-block: var(--space-4) var(--space-5);
+  background: var(--teal-50);
+}
+
+.page-head h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page-head__intro {
+  font-size: var(--text-h3);
+}

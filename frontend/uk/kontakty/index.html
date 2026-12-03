@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Contact page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: contact details, opening hours, a contact form (empty-field check only for now) and a map that loads on request.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + contact.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Контакти – Community Wellbeing Hub</title>
-    <meta name="description" content="Контакти – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Телефон, ел. пошта, адреса та години роботи Community Wellbeing Hub у Вроцлаві, а також форма для повідомлення.">
     <link rel="alternate" hreflang="en" href="../../en/contact/">
     <link rel="alternate" hreflang="pl" href="../../pl/kontakt/">
     <link rel="alternate" hreflang="uk" href="../../uk/kontakty/">
@@ -25,8 +24,11 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/contact.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/contact-form.js" defer></script>
+    <script src="../../assets/js/contact.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,18 +79,144 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Контакти</span></li>
-          </ol>
-        </nav>
-        <h1>Контакти</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Контакти</span></li>
+            </ol>
+          </nav>
+          <h1>Зв’яжіться з нами</h1>
+          <p class="page-head__intro">Зателефонуйте, напишіть листа або надішліть повідомлення. Охоче допоможемо українською, польською чи англійською.</p>
+        </div>
       </div>
+      <!-- Contact details on the left, contact form on the right -->
+      <div class="container contact-layout">
+        <!-- Contact details: phone, email, address, opening hours -->
+        <section class="contact-details" aria-labelledby="details-title">
+          <h2 id="details-title">Як з нами зв’язатися</h2>
+          <ul class="contact-list">
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/phone.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Телефон</p>
+                <p class="contact-list__value"><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></p>
+                <p class="contact-list__note">У години роботи</p>
+              </div>
+            </li>
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/email.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Ел. пошта</p>
+                <p class="contact-list__value"><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></p>
+                <p class="contact-list__note">Відповідаємо протягом 2 робочих днів</p>
+              </div>
+            </li>
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/location.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Адреса</p>
+                <address class="contact-list__value">Community Wellbeing Hub<br>ul. Przykładowa 12, 50-001 Wrocław</address>
+              </div>
+            </li>
+            <li>
+              <img class="contact-list__icon" src="../../assets/images/icons/clock.svg" alt="" width="28" height="28">
+              <div>
+                <p class="contact-list__label">Години роботи</p>
+                <dl class="hours">
+                  <div>
+                    <dt>Понеділок – п’ятниця</dt>
+                    <dd>9:00 – 18:00</dd>
+                  </div>
+                  <div>
+                    <dt>Субота</dt>
+                    <dd>10:00 – 14:00</dd>
+                  </div>
+                  <div>
+                    <dt>Неділя</dt>
+                    <dd>Зачинено</dd>
+                  </div>
+                </dl>
+              </div>
+            </li>
+          </ul>
+          <!-- Reminder that this is not an emergency service (NFR10) -->
+          <p class="contact-urgent"><img class="icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="20" height="20"><span>Не використовуйте форму в екстрених випадках. Вам загрожує небезпека? <a href="../terminova-dopomoha/">Термінова допомога</a></span></p>
+        </section>
+        <!-- Contact form: a way to get in touch without a phone call (AR5) -->
+        <section class="contact-form-card" aria-labelledby="form-title">
+          <h2 id="form-title">Надішліть нам повідомлення</h2>
+          <p>Не обов’язково телефонувати. Напишіть нам, і ми відповімо електронною поштою.</p>
+          <form class="contact-form" id="contact-form" action="#" method="post" novalidate data-contact-form>
+            <!-- Error summary: shown after Send when fields are empty, links to each field -->
+            <div class="alert alert--error" id="contact-summary" tabindex="-1" hidden data-error-summary>
+              <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+              <div>
+                <h2 class="alert__title">Перевірте форму</h2>
+                <p>Заповніть ці поля:</p>
+                <ul data-error-list></ul>
+              </div>
+            </div>
+            <!-- Success message: shown after a successful send -->
+            <div class="alert alert--success" id="contact-success" tabindex="-1" hidden data-success>
+              <img class="icon" src="../../assets/images/icons/success.svg" alt="" width="24" height="24">
+              <div>
+                <h2 class="alert__title">Дякуємо – повідомлення надіслано</h2>
+                <p>Ми відповімо протягом 2 робочих днів, зазвичай електронною поштою.</p>
+              </div>
+            </div>
+            <!-- Your name -->
+            <div class="field">
+              <label class="field__label" for="contact-name">Ім’я та прізвище<span class="field__tag">(обов’язково)</span></label>
+              <input class="input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище">
+              <p class="field__error" id="contact-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- Email address -->
+            <div class="field">
+              <label class="field__label" for="contact-email">Адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
+              <p class="field__hint" id="contact-email-hint">Сюди ми надішлемо відповідь.</p>
+              <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="contact-email-hint" required data-error="Введіть адресу ел. пошти">
+              <p class="field__error" id="contact-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- Phone number -->
+            <div class="field">
+              <label class="field__label" for="contact-phone">Номер телефону<span class="field__tag">(за бажанням)</span></label>
+              <p class="field__hint" id="contact-phone-hint">Лише якщо хочете, щоб ми вам передзвонили.</p>
+              <input class="input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="contact-phone-hint">
+            </div>
+            <!-- Your message -->
+            <div class="field">
+              <label class="field__label" for="contact-message">Ваше повідомлення<span class="field__tag">(обов’язково)</span></label>
+              <textarea class="input" id="contact-message" name="message" rows="6" placeholder="напр. О котрій починається йога на стільцях?" required data-error="Напишіть повідомлення"></textarea>
+              <p class="field__error" id="contact-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- Short privacy note next to the form (PR2) -->
+            <p class="form-privacy">Ми використаємо ваші дані лише для відповіді на повідомлення. Ми видалимо їх через 12 місяців після відповіді. Прочитайте нашу <a href="../polityka-konfidentsiinosti/">політику конфіденційності</a>.</p>
+            <button class="btn btn--primary" type="submit">Надіслати повідомлення</button>
+          </form>
+        </section>
+      </div>
+      <!-- Map: only loaded from Google when the visitor asks for it (PR6) -->
+      <section class="section section--sand" aria-labelledby="map-title">
+        <div class="container map-layout">
+          <div class="map-text">
+            <h2 id="map-title">Як нас знайти</h2>
+            <p class="map-text__address">Community Wellbeing Hub<br>ul. Przykładowa 12, 50-001 Wrocław</p>
+            <p>Головний вхід без сходів. Спільна зала й кухня на першому поверсі.</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Wroc%C5%82aw" target="_blank" rel="noopener">Відкрити в Google Картах<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></p>
+          </div>
+          <div class="map" tabindex="-1" data-map data-map-src="https://maps.google.com/maps?q=Wroc%C5%82aw&amp;hl=uk&amp;z=11&amp;output=embed" data-map-title="Карта Вроцлава">
+            <div class="map__consent" data-map-consent>
+              <img class="map__icon" src="../../assets/images/icons/map.svg" alt="" width="48" height="48">
+              <p>Карту надає Google Карти. Коли ви її покажете, Google може зберегти власні файли cookie.</p>
+              <button class="btn btn--primary" type="button" hidden data-map-button>Показати карту</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">
