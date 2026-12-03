@@ -8,6 +8,36 @@ The Community Wellbeing Hub website gives local residents one place to find well
 
 **Status:** the front end is in development. The back end (Node.js, Express, SQLite) is not connected yet, so content comes from sample data and bookings are only simulated in the browser.
 
+## How the website is structured
+
+```
+index.html                 language choice page (entry point)
+frontend/
+├── assets/                shared files used by every page
+│   ├── css/               global.css, layout.css, fonts.css + one CSS file per page
+│   ├── js/                layout.js + one script per page (if needed)
+│   ├── fonts/             lora/ and nunito/ (self-hosted)
+│   └── images/            logo.svg and icons/ (Font Awesome SVG files)
+├── en/                    English pages
+│   ├── index.html         home page
+│   ├── error.html         error page
+│   └── services/index.html, events/index.html, …   one folder per page
+├── pl/                    Polish pages (same structure)
+└── uk/                    Ukrainian pages (same structure)
+```
+
+**Languages.** Each language has its own folder and URL (`/frontend/en/`, `/frontend/pl/`, `/frontend/uk/`). Every page exists in all three languages, and the language switch opens the same page in the other language. The `index.html` in the project root sends visitors to the home page in their browser language (Polish, Ukrainian, otherwise English) and shows three language buttons if JavaScript is off.
+
+**Clean URLs.** Each page has its own folder with an `index.html` inside, so addresses look like `/frontend/en/services/` instead of `/frontend/en/services.html`. Links point to the folder. A server (Live Server, GitHub Pages or the back end) opens `index.html` automatically. When the site is opened straight from the files, `layout.js` adds `index.html` to these links so they still work. The home page and the error page are the only files directly in the language folder.
+
+**Assets.** All shared files are in `frontend/assets/`, so every language uses the same styles, scripts, fonts and images:
+- `global.css` – global variables (colours, fonts, sizes, spacing), base styles and shared components such as buttons, form fields and cards
+- `layout.css` – the header, urgent help banner and footer
+- one extra CSS (and JS) file per page, e.g. `error.css` and `error.js`
+- fonts and icons are stored in the project instead of being loaded from Google or a CDN, so no visitor data is sent to third parties and the site works offline
+
+**Header and footer.** The header (logo, menu, Book now, language switch, larger text button), the urgent help banner and the footer (help box, contact details, page links, about, help and legal links) are written directly into every HTML file. This means every page works and is readable even without JavaScript, which is better for screen readers and search engines. `layout.js` only adds behaviour: the mobile menu, the larger text button and the clean link fix.
+
 ## How to run the front end
 
 No installation is needed.
@@ -27,3 +57,8 @@ Run this in the project folder:
 python3 -m http.server 8000
 ```
 Then open `http://localhost:8000`. Press `Ctrl+C` to stop.
+
+## Credits
+
+- Fonts: Lora and Nunito (via Fontsource), SIL Open Font License
+- Icons: Font Awesome Free 7.3.1 (https://fontawesome.com), CC BY 4.0
