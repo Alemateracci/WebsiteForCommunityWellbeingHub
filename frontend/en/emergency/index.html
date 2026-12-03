@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  Emergency help page (English version)
+  Purpose: urgent help – says the Hub is not an emergency service, with a large Call 112 button, other emergency numbers and free helplines.
+  Structure: skip link → header → urgent help banner → main content → footer.
+  The same page exists in English (en), Polish (pl) and Ukrainian (uk);
+  the language switch links between them. Styles: global.css + layout.css + emergency.css.
+-->
+<html lang="en" class="no-js">
+  <head>
+    <!-- Page title, description and links to the other language versions -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get urgent help – Community Wellbeing Hub</title>
+    <meta name="description" content="The Hub is not an emergency service. Emergency numbers and free helplines in Poland, available 24 hours a day.">
+    <link rel="alternate" hreflang="en" href="../../en/emergency/">
+    <link rel="alternate" hreflang="pl" href="../../pl/pilna-pomoc/">
+    <link rel="alternate" hreflang="uk" href="../../uk/terminova-dopomoha/">
+    <!-- Favicon: the Hub logo in the browser tab, bookmarks and search results -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/emergency.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <script src="../../assets/js/layout.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <!-- ===== HEADER (same on every page) ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <!-- Logo: links to the home page -->
+        <a class="brand" href="../" aria-label="Community Wellbeing Hub – home page"><img class="brand__mark" src="../../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
+        <!-- Book now (main action) and the menu button shown on smaller screens -->
+        <div class="header-actions">
+          <a class="btn btn--primary header-book" href="../booking/">Book now</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Menu" data-close-label="Close">
+            <img class="icon icon--open" src="../../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Menu</span>
+          </button>
+        </div>
+        <!-- Menu panel: always visible on wide screens, opened by the menu button on small screens -->
+        <div class="nav-panel" id="nav-panel">
+          <!-- Main menu: the current page is marked with aria-current -->
+          <nav class="main-nav" aria-label="Main menu">
+            <ul class="main-nav__list">
+              <li><a class="main-nav__link" href="../">Home</a></li>
+              <li><a class="main-nav__link" href="../services/">Services</a></li>
+              <li><a class="main-nav__link" href="../events/">Events</a></li>
+              <li><a class="main-nav__link" href="../news/">News</a></li>
+              <li><a class="main-nav__link" href="../about/">About</a></li>
+              <li><a class="main-nav__link" href="../support/">Support</a></li>
+              <li><a class="main-nav__link" href="../contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <!-- Tools: language switch (keeps you on the same page) and larger text button -->
+          <div class="header-tools">
+            <nav aria-label="Choose language" class="lang-nav">
+              <ul class="lang-switch">
+                <li><a href="../../en/emergency/" lang="en" hreflang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+                <li><a href="../../pl/pilna-pomoc/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+                <li><a href="../../uk/terminova-dopomoha/" lang="uk" hreflang="uk"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+              </ul>
+            </nav>
+            <button class="text-size-btn" type="button" aria-pressed="false" data-text-size><img class="icon" src="../../assets/images/icons/text-size.svg" alt="" width="20" height="20"><span>Larger text</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
+    <section class="urgent-banner" aria-label="Urgent help">
+      <div class="container urgent-banner__inner"><img class="icon" src="../../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>This website is not for emergencies. In danger now? Call 112.</span><a href="../emergency/">Get urgent help</a></div>
+    </section>
+    <!-- ===== MAIN CONTENT (different on every page) ===== -->
+    <main id="main" tabindex="-1">
+      <!-- Urgent message first: not an emergency service, call 112 (NFR10) -->
+      <div class="urgent-hero">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><span aria-current="page">Get urgent help</span></li>
+            </ol>
+          </nav>
+          <div class="urgent-hero__box">
+            <img class="urgent-hero__icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="48" height="48">
+            <div class="urgent-hero__text">
+              <h1 id="urgent-title">Get urgent help</h1>
+              <p class="urgent-hero__not">The Hub is not an emergency service.</p>
+              <p class="urgent-hero__lead">If you or someone else is in danger, badly hurt or seriously ill right now, call 112.</p>
+              <!-- Main action: one large button that starts a call on phones -->
+              <a class="btn btn--urgent urgent-hero__call" href="tel:112"><img class="icon" src="../../assets/images/icons/phone-white.svg" alt="" width="24" height="24">Call&nbsp;112</a>
+              <p class="urgent-hero__free">Free from any phone, 24 hours a day.</p>
+              <ul class="urgent-hero__notes">
+                <li>Deaf or unable to speak? Contact emergency services in writing with the Alarm112 app (register in the app first).</li>
+                <li>At the Hub? Tell any member of staff.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- When to call 112 and the other emergency numbers -->
+      <section class="section" aria-labelledby="when-title">
+        <div class="container urgent-columns">
+          <div>
+            <h2 id="when-title">Call 112 when</h2>
+            <ul class="urgent-list">
+              <li>someone is not breathing or is unconscious</li>
+              <li>someone has chest pain or signs of a stroke</li>
+              <li>someone is bleeding heavily or is badly injured</li>
+              <li>there is a fire, a gas leak or a crime happening</li>
+              <li>someone may harm themselves or another person right now</li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="other-title">Other emergency numbers</h2>
+            <p>112 connects you to all of these services. You can also call them directly.</p>
+            <ul class="service-grid" aria-labelledby="other-title">
+              <li class="service-card">
+                <p class="service-card__name">Ambulance</p>
+                <p class="service-card__number">999</p>
+                <a class="btn btn--secondary" href="tel:999"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;999</a>
+              </li>
+              <li class="service-card">
+                <p class="service-card__name">Police</p>
+                <p class="service-card__number">997</p>
+                <a class="btn btn--secondary" href="tel:997"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;997</a>
+              </li>
+              <li class="service-card">
+                <p class="service-card__name">Fire service</p>
+                <p class="service-card__number">998</p>
+                <a class="btn btn--secondary" href="tel:998"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;998</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- Free helplines run by other organisations -->
+      <section class="section section--sand" aria-labelledby="talk-title">
+        <div class="container">
+          <h2 id="talk-title">Talk to someone now</h2>
+          <p class="section-intro">If you are struggling, these free helplines will listen. They are run by other organisations, not by the Hub.</p>
+          <ul class="help-lines">
+            <li class="help-line">
+              <h3>Adults in emotional crisis</h3>
+              <p class="help-line__number">116&nbsp;123</p>
+              <p>Kryzysowy Telefon Zaufania. You can also chat online.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">24 hours, every day · Free</p>
+              <a class="btn btn--secondary" href="tel:116123"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;116&nbsp;123</a>
+              <p class="help-line__web">Website: <a href="https://116sos.pl" target="_blank" rel="noopener">116sos.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="help-line">
+              <h3>Adults in mental health crisis</h3>
+              <p class="help-line__number">800&nbsp;70&nbsp;2222</p>
+              <p>Centrum Wsparcia. Psychologists answer every call; you can also chat or email.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">24 hours, every day · Free</p>
+              <a class="btn btn--secondary" href="tel:800702222"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;800&nbsp;70&nbsp;2222</a>
+              <p class="help-line__web">Website: <a href="https://centrumwsparcia.pl" target="_blank" rel="noopener">centrumwsparcia.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="help-line">
+              <h3>Children and young people</h3>
+              <p class="help-line__number">116&nbsp;111</p>
+              <p>Telefon Zaufania dla Dzieci i Młodzieży. You can also write online.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">24 hours, every day · Free</p>
+              <a class="btn btn--secondary" href="tel:116111"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;116&nbsp;111</a>
+              <p class="help-line__web">Website: <a href="https://116111.pl" target="_blank" rel="noopener">116111.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="help-line">
+              <h3>Children and young people (Children’s Ombudsman)</h3>
+              <p class="help-line__number">800&nbsp;12&nbsp;12&nbsp;12</p>
+              <p>Dziecięcy Telefon Zaufania Rzecznika Praw Dziecka.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">24 hours, every day · Free</p>
+              <a class="btn btn--secondary" href="tel:800121212"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;800&nbsp;12&nbsp;12&nbsp;12</a>
+            </li>
+            <li class="help-line">
+              <h3>Violence at home</h3>
+              <p class="help-line__number">800&nbsp;120&nbsp;002</p>
+              <p>Niebieska Linia. For people experiencing or witnessing violence.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">24 hours, every day · Free</p>
+              <a class="btn btn--secondary" href="tel:800120002"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;800&nbsp;120&nbsp;002</a>
+              <p class="help-line__web">Website: <a href="https://www.niebieskalinia.pl" target="_blank" rel="noopener">niebieskalinia.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Not an emergency: night and holiday doctor, and the Hub itself -->
+      <section class="section" aria-labelledby="doctor-title">
+        <div class="container urgent-columns">
+          <div class="info-box">
+            <h2 id="doctor-title">Need a doctor, but it is not an emergency?</h2>
+            <p>At night, at weekends and on public holidays you can see a doctor at a night and holiday clinic. To find the nearest one, call the free Patient Information Line, open 24 hours.</p>
+            <a class="btn btn--secondary" href="tel:800190590"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Call&nbsp;800&nbsp;190&nbsp;590</a>
+          </div>
+          <div class="info-box">
+            <h2 id="hub-title">Not urgent? We can help</h2>
+            <p>For everyday questions, find answers on our Support page or contact the Hub team during opening hours.</p>
+            <div class="info-box__actions">
+              <a class="btn btn--primary" href="../support/">Support and FAQ</a>
+              <a class="btn btn--secondary" href="../contact/">Contact us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <!-- "Still need help?" box with a link to the Contact page -->
+        <div class="help-box">
+          <div>
+            <h2>Still need help?</h2>
+            <p>Can’t find what you need? Our team is happy to help.</p>
+          </div>
+          <a class="btn btn--primary" href="../contact/">Contact us</a>
+        </div>
+        <!-- Four footer columns -->
+        <div class="footer-grid">
+          <!-- 1. Contact details: address, phone, email, opening hours -->
+          <section aria-labelledby="f-contact">
+            <h2 id="f-contact">Contact details</h2>
+            <address class="footer-contact">
+              <p><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Address: </span>ul. Przykładowa 12, 50-001 Wrocław</span></p>
+              <p><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Phone: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Email: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Opening hours: </span>Mon–Fri 9:00–18:00, Sat 10:00–14:00</span></p>
+            </address>
+          </section>
+          <!-- 2. Links to all main pages (sitemap) -->
+          <nav aria-labelledby="f-pages">
+            <h2 id="f-pages">Pages</h2>
+            <ul class="footer-list">
+              <li><a href="../">Home</a></li>
+              <li><a href="../services/">Services</a></li>
+              <li><a href="../events/">Events</a></li>
+              <li><a href="../news/">News</a></li>
+              <li><a href="../about/">About</a></li>
+              <li><a href="../support/">Support</a></li>
+              <li><a href="../contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <!-- 3. Short description of the Hub -->
+          <section aria-labelledby="f-about">
+            <h2 id="f-about">About the Hub</h2>
+            <p>A free local service supporting the health and wellbeing of everyone living in Wrocław.</p>
+            <p class="footer-more"><a href="../about/">More about us</a></p>
+          </section>
+          <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
+          <nav aria-labelledby="f-help">
+            <h2 id="f-help">Help and information</h2>
+            <ul class="footer-list">
+              <li><a href="../support/">Support and FAQ</a></li>
+              <li><a href="../cancel/">Cancel a booking</a></li>
+              <li><a href="../privacy/">Privacy policy</a></li>
+              <li><a href="../accessibility/">Accessibility statement</a></li>
+              <li><a class="footer-urgent" href="../emergency/">Get urgent help</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Bottom row: copyright and language switch -->
+        <div class="footer-bottom">
+          <p>© 2026 Community Wellbeing Hub. Prototype created for a university project.</p>
+          <div class="footer-lang"><span class="visually-hidden">Choose language:</span>
+            <ul class="lang-switch">
+              <li><a href="../../en/emergency/" lang="en" hreflang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+              <li><a href="../../pl/pilna-pomoc/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+              <li><a href="../../uk/terminova-dopomoha/" lang="uk" hreflang="uk"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

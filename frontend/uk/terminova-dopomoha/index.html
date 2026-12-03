@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  Emergency help page (Ukrainian version)
+  Purpose: urgent help – says the Hub is not an emergency service, with a large Call 112 button, other emergency numbers and free helplines.
+  Structure: skip link → header → urgent help banner → main content → footer.
+  The same page exists in English (en), Polish (pl) and Ukrainian (uk);
+  the language switch links between them. Styles: global.css + layout.css + emergency.css.
+-->
+<html lang="uk" class="no-js">
+  <head>
+    <!-- Page title, description and links to the other language versions -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Термінова допомога – Community Wellbeing Hub</title>
+    <meta name="description" content="Hub не є екстреною службою. Екстрені номери та безкоштовні лінії підтримки в Польщі, що працюють цілодобово.">
+    <link rel="alternate" hreflang="en" href="../../en/emergency/">
+    <link rel="alternate" hreflang="pl" href="../../pl/pilna-pomoc/">
+    <link rel="alternate" hreflang="uk" href="../../uk/terminova-dopomoha/">
+    <!-- Favicon: the Hub logo in the browser tab, bookmarks and search results -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/emergency.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <script src="../../assets/js/layout.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
+    <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+    <!-- ===== HEADER (same on every page) ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <!-- Logo: links to the home page -->
+        <a class="brand" href="../" aria-label="Community Wellbeing Hub – головна сторінка"><img class="brand__mark" src="../../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
+        <!-- Book now (main action) and the menu button shown on smaller screens -->
+        <div class="header-actions">
+          <a class="btn btn--primary header-book" href="../broniuvannia/">Забронювати</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Меню" data-close-label="Закрити">
+            <img class="icon icon--open" src="../../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Меню</span>
+          </button>
+        </div>
+        <!-- Menu panel: always visible on wide screens, opened by the menu button on small screens -->
+        <div class="nav-panel" id="nav-panel">
+          <!-- Main menu: the current page is marked with aria-current -->
+          <nav class="main-nav" aria-label="Головне меню">
+            <ul class="main-nav__list">
+              <li><a class="main-nav__link" href="../">Головна</a></li>
+              <li><a class="main-nav__link" href="../posluhy/">Послуги</a></li>
+              <li><a class="main-nav__link" href="../podii/">Події</a></li>
+              <li><a class="main-nav__link" href="../novyny/">Новини</a></li>
+              <li><a class="main-nav__link" href="../pro-nas/">Про нас</a></li>
+              <li><a class="main-nav__link" href="../dovidka/">Довідка</a></li>
+              <li><a class="main-nav__link" href="../kontakty/">Контакти</a></li>
+            </ul>
+          </nav>
+          <!-- Tools: language switch (keeps you on the same page) and larger text button -->
+          <div class="header-tools">
+            <nav aria-label="Оберіть мову" class="lang-nav">
+              <ul class="lang-switch">
+                <li><a href="../../en/emergency/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+                <li><a href="../../pl/pilna-pomoc/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+                <li><a href="../../uk/terminova-dopomoha/" lang="uk" hreflang="uk" aria-current="true"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+              </ul>
+            </nav>
+            <button class="text-size-btn" type="button" aria-pressed="false" data-text-size><img class="icon" src="../../assets/images/icons/text-size.svg" alt="" width="20" height="20"><span>Більший текст</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
+    <section class="urgent-banner" aria-label="Термінова допомога">
+      <div class="container urgent-banner__inner"><img class="icon" src="../../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Цей сайт не призначений для екстрених випадків. Вам загрожує небезпека? Телефонуйте 112.</span><a href="../terminova-dopomoha/">Термінова допомога</a></div>
+    </section>
+    <!-- ===== MAIN CONTENT (different on every page) ===== -->
+    <main id="main" tabindex="-1">
+      <!-- Urgent message first: not an emergency service, call 112 (NFR10) -->
+      <div class="urgent-hero">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Термінова допомога</span></li>
+            </ol>
+          </nav>
+          <div class="urgent-hero__box">
+            <img class="urgent-hero__icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="48" height="48">
+            <div class="urgent-hero__text">
+              <h1 id="urgent-title">Термінова допомога</h1>
+              <p class="urgent-hero__not">Hub не є екстреною службою.</p>
+              <p class="urgent-hero__lead">Якщо вам або комусь іншому зараз загрожує небезпека, є серйозна травма чи тяжкий стан, телефонуйте 112.</p>
+              <!-- Main action: one large button that starts a call on phones -->
+              <a class="btn btn--urgent urgent-hero__call" href="tel:112"><img class="icon" src="../../assets/images/icons/phone-white.svg" alt="" width="24" height="24">Дзвонити&nbsp;112</a>
+              <p class="urgent-hero__free">Безкоштовно з будь-якого телефону, цілодобово.</p>
+              <ul class="urgent-hero__notes">
+                <li>Не чуєте або не можете говорити? Зверніться до служб письмово через застосунок Alarm112 (спершу зареєструйтеся в ньому).</li>
+                <li>Ви в Hub? Скажіть будь-якому працівникові.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- When to call 112 and the other emergency numbers -->
+      <section class="section" aria-labelledby="when-title">
+        <div class="container urgent-columns">
+          <div>
+            <h2 id="when-title">Телефонуйте 112, коли</h2>
+            <ul class="urgent-list">
+              <li>людина не дихає або непритомна</li>
+              <li>у людини біль у грудях або ознаки інсульту</li>
+              <li>людина сильно кровоточить або тяжко травмована</li>
+              <li>сталася пожежа, витік газу чи скоюється злочин</li>
+              <li>людина може просто зараз завдати шкоди собі чи іншим</li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="other-title">Інші екстрені номери</h2>
+            <p>Номер 112 з’єднує з усіма цими службами. Також можна телефонувати їм напряму.</p>
+            <ul class="service-grid" aria-labelledby="other-title">
+              <li class="service-card">
+                <p class="service-card__name">Швидка допомога</p>
+                <p class="service-card__number">999</p>
+                <a class="btn btn--secondary" href="tel:999"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;999</a>
+              </li>
+              <li class="service-card">
+                <p class="service-card__name">Поліція</p>
+                <p class="service-card__number">997</p>
+                <a class="btn btn--secondary" href="tel:997"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;997</a>
+              </li>
+              <li class="service-card">
+                <p class="service-card__name">Пожежна служба</p>
+                <p class="service-card__number">998</p>
+                <a class="btn btn--secondary" href="tel:998"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;998</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- Free helplines run by other organisations -->
+      <section class="section section--sand" aria-labelledby="talk-title">
+        <div class="container">
+          <h2 id="talk-title">Поговоріть із кимось зараз</h2>
+          <p class="section-intro">Якщо вам важко, ці безкоштовні лінії підтримки вислухають вас. Їх ведуть інші організації, а не Hub.</p>
+          <ul class="help-lines">
+            <li class="help-line">
+              <h3>Дорослі в емоційній кризі</h3>
+              <p class="help-line__number">116&nbsp;123</p>
+              <p>Kryzysowy Telefon Zaufania. Можна також написати в чаті.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">Цілодобово, щодня · Безкоштовно</p>
+              <a class="btn btn--secondary" href="tel:116123"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;116&nbsp;123</a>
+              <p class="help-line__web">Сайт: <a href="https://116sos.pl" target="_blank" rel="noopener">116sos.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></p>
+            </li>
+            <li class="help-line">
+              <h3>Дорослі в психічній кризі</h3>
+              <p class="help-line__number">800&nbsp;70&nbsp;2222</p>
+              <p>Centrum Wsparcia. Відповідають психологи; можна також написати в чаті чи на ел. пошту.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">Цілодобово, щодня · Безкоштовно</p>
+              <a class="btn btn--secondary" href="tel:800702222"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;800&nbsp;70&nbsp;2222</a>
+              <p class="help-line__web">Сайт: <a href="https://centrumwsparcia.pl" target="_blank" rel="noopener">centrumwsparcia.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></p>
+            </li>
+            <li class="help-line">
+              <h3>Діти та молодь</h3>
+              <p class="help-line__number">116&nbsp;111</p>
+              <p>Telefon Zaufania dla Dzieci i Młodzieży. Можна також написати онлайн.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">Цілодобово, щодня · Безкоштовно</p>
+              <a class="btn btn--secondary" href="tel:116111"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;116&nbsp;111</a>
+              <p class="help-line__web">Сайт: <a href="https://116111.pl" target="_blank" rel="noopener">116111.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></p>
+            </li>
+            <li class="help-line">
+              <h3>Діти та молодь (Уповноважений з прав дитини)</h3>
+              <p class="help-line__number">800&nbsp;12&nbsp;12&nbsp;12</p>
+              <p>Dziecięcy Telefon Zaufania Rzecznika Praw Dziecka.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">Цілодобово, щодня · Безкоштовно</p>
+              <a class="btn btn--secondary" href="tel:800121212"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;800&nbsp;12&nbsp;12&nbsp;12</a>
+            </li>
+            <li class="help-line">
+              <h3>Домашнє насильство</h3>
+              <p class="help-line__number">800&nbsp;120&nbsp;002</p>
+              <p>Niebieska Linia. Для тих, хто зазнає насильства або є його свідком.</p>
+              <p class="help-line__meta"><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">Цілодобово, щодня · Безкоштовно</p>
+              <a class="btn btn--secondary" href="tel:800120002"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;800&nbsp;120&nbsp;002</a>
+              <p class="help-line__web">Сайт: <a href="https://www.niebieskalinia.pl" target="_blank" rel="noopener">niebieskalinia.pl<img class="icon icon--external" src="../../assets/images/icons/external.svg" alt="" width="14" height="14"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Not an emergency: night and holiday doctor, and the Hub itself -->
+      <section class="section" aria-labelledby="doctor-title">
+        <div class="container urgent-columns">
+          <div class="info-box">
+            <h2 id="doctor-title">Потрібен лікар, але це не екстрений випадок?</h2>
+            <p>Уночі, у вихідні та святкові дні можна звернутися до лікаря нічної та святкової допомоги. Щоб знайти найближчу клініку, зателефонуйте на безкоштовну лінію інформації для пацієнтів, що працює цілодобово.</p>
+            <a class="btn btn--secondary" href="tel:800190590"><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20">Дзвонити:&nbsp;800&nbsp;190&nbsp;590</a>
+          </div>
+          <div class="info-box">
+            <h2 id="hub-title">Не терміново? Ми допоможемо</h2>
+            <p>Відповіді на щоденні запитання є на сторінці «Довідка», або зв’яжіться з командою Hub у години роботи.</p>
+            <div class="info-box__actions">
+              <a class="btn btn--primary" href="../dovidka/">Довідка та FAQ</a>
+              <a class="btn btn--secondary" href="../kontakty/">Зв’язатися з нами</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <!-- "Still need help?" box with a link to the Contact page -->
+        <div class="help-box">
+          <div>
+            <h2>Досі потрібна допомога?</h2>
+            <p>Не можете знайти потрібне? Наша команда охоче допоможе.</p>
+          </div>
+          <a class="btn btn--primary" href="../kontakty/">Зв’язатися з нами</a>
+        </div>
+        <!-- Four footer columns -->
+        <div class="footer-grid">
+          <!-- 1. Contact details: address, phone, email, opening hours -->
+          <section aria-labelledby="f-contact">
+            <h2 id="f-contact">Контактні дані</h2>
+            <address class="footer-contact">
+              <p><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Адреса: </span>ul. Przykładowa 12, 50-001 Wrocław</span></p>
+              <p><img class="icon" src="../../assets/images/icons/phone.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Телефон: </span><a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/email.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Ел. пошта: </span><a href="mailto:hello@wellbeinghub.example">hello@wellbeinghub.example</a></span></p>
+              <p><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20"><span><span class="visually-hidden">Години роботи: </span>пн–пт 9:00–18:00, сб 10:00–14:00</span></p>
+            </address>
+          </section>
+          <!-- 2. Links to all main pages (sitemap) -->
+          <nav aria-labelledby="f-pages">
+            <h2 id="f-pages">Сторінки</h2>
+            <ul class="footer-list">
+              <li><a href="../">Головна</a></li>
+              <li><a href="../posluhy/">Послуги</a></li>
+              <li><a href="../podii/">Події</a></li>
+              <li><a href="../novyny/">Новини</a></li>
+              <li><a href="../pro-nas/">Про нас</a></li>
+              <li><a href="../dovidka/">Довідка</a></li>
+              <li><a href="../kontakty/">Контакти</a></li>
+            </ul>
+          </nav>
+          <!-- 3. Short description of the Hub -->
+          <section aria-labelledby="f-about">
+            <h2 id="f-about">Про Hub</h2>
+            <p>Безкоштовний місцевий центр, що підтримує здоров’я та добробут усіх мешканців Вроцлава.</p>
+            <p class="footer-more"><a href="../pro-nas/">Більше про нас</a></p>
+          </section>
+          <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
+          <nav aria-labelledby="f-help">
+            <h2 id="f-help">Допомога та інформація</h2>
+            <ul class="footer-list">
+              <li><a href="../dovidka/">Довідка та FAQ</a></li>
+              <li><a href="../skasuvannia/">Скасувати бронювання</a></li>
+              <li><a href="../polityka-konfidentsiinosti/">Політика конфіденційності</a></li>
+              <li><a href="../zaiava-pro-dostupnist/">Заява про доступність</a></li>
+              <li><a class="footer-urgent" href="../terminova-dopomoha/">Термінова допомога</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Bottom row: copyright and language switch -->
+        <div class="footer-bottom">
+          <p>© 2026 Community Wellbeing Hub. Прототип, створений для університетського проєкту.</p>
+          <div class="footer-lang"><span class="visually-hidden">Оберіть мову:</span>
+            <ul class="lang-switch">
+              <li><a href="../../en/emergency/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a></li>
+              <li><a href="../../pl/pilna-pomoc/" lang="pl" hreflang="pl"><span aria-hidden="true">PL</span><span class="visually-hidden">Polski</span></a></li>
+              <li><a href="../../uk/terminova-dopomoha/" lang="uk" hreflang="uk" aria-current="true"><span aria-hidden="true">UK</span><span class="visually-hidden">Українська</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
