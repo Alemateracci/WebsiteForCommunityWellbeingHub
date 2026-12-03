@@ -6,7 +6,7 @@ A fully functional, accessible Community Wellbeing Hub website with service dire
 
 The Community Wellbeing Hub website gives local residents one place to find wellbeing services and community events, book a place, contact the Hub and find urgent help. It is designed for people of all ages and levels of digital confidence, is available in English, Polish and Ukrainian, and aims to meet WCAG 2.2 AA.
 
-**Status:** the front end is in development. The back end (Node.js, Express, SQLite) is not connected yet, so content comes from sample data and bookings are only simulated in the browser.
+**Status:** the front end is in development. The back end (Node.js, Express, SQLite) is not connected yet, so content comes from sample data in `backend/mock-data.js` and bookings are only simulated in the browser. Everything temporary is kept in `backend/`, so it can be replaced without changing the front end folder.
 
 ## How the website is structured
 
@@ -15,15 +15,17 @@ index.html                 entry point – opens the home page in the browser la
 frontend/
 ├── assets/                shared files used by every page
 │   ├── css/               global.css, layout.css, fonts.css + one CSS file per page
-│   ├── js/                layout.js + one script per page (if needed)
+│   ├── js/                layout.js, format.js (dates) + one script per page (if needed)
 │   ├── fonts/             lora/ and nunito/ (self-hosted)
-│   └── images/            logo.svg and icons/ (Font Awesome SVG files)
+│   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), services/ (service photos)
 ├── en/                    English pages
 │   ├── index.html         home page
 │   ├── error.html         error page
 │   └── services/index.html, events/index.html, …   one folder per page
 ├── pl/                    Polish pages (same structure)
 └── uk/                    Ukrainian pages (same structure)
+backend/                   back end (Node.js, Express, SQLite) – for now only temporary files
+└── mock-data.js           sample services and events used until the back end is built
 ```
 
 **Clean URLs.** Each page has its own folder with an `index.html` inside, so addresses look like `/frontend/en/services/` instead of `/frontend/en/services.html`. Links point to the folder. A server (Live Server, GitHub Pages or the back end) opens `index.html` automatically. When the site is opened straight from the files, `layout.js` adds `index.html` to these links so they still work. The home page and the error page are the only files directly in the language folder.
@@ -60,3 +62,10 @@ Then open `http://localhost:8000`. Press `Ctrl+C` to stop.
 
 - Fonts: Lora and Nunito (via Fontsource), SIL Open Font License
 - Icons: Font Awesome Free 7.3.1 (https://fontawesome.com), CC BY 4.0
+- Photos: Pexels (https://www.pexels.com), free to use under the Pexels Licence. Cropped, resized and converted to WebP:
+  - home/hero.webp: airamdphoto
+  - services/wellbeing.webp, services/learning.webp: RDNE Stock project
+  - services/active.webp: Centre for Ageing Better
+  - services/family.webp: Andy Barbour
+  - services/health.webp: Anthony Shkraba
+  - services/social.webp: silverkblack

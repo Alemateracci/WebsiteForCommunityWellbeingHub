@@ -342,9 +342,9 @@ a:hover {
 }
 
 .input:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--teal-700);
   outline-offset: 2px;
-  border-color: var(--ink);
+  border-color: var(--teal-800);
 }
 
 .input[aria-invalid="true"] {
@@ -403,7 +403,7 @@ a:hover {
 }
 
 .choice:has(input:focus-visible) {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--teal-700);
   outline-offset: 2px;
 }
 
@@ -462,6 +462,7 @@ a:hover {
 .card__media {
   aspect-ratio: 16 / 9;
   width: 100%;
+  height: auto;
   background: var(--teal-50);
   object-fit: cover;
 }

@@ -4,7 +4,7 @@
   Purpose: home page – explains what the Hub is and links to the main tasks.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + home.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,7 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Home – Community Wellbeing Hub</title>
-    <meta name="description" content="Free local health and wellbeing services, events and support in Wrocław.">
+    <meta name="description" content="Free local health and wellbeing services, events and support in Wrocław, in English, Polish and Ukrainian.">
     <link rel="alternate" hreflang="en" href="../en/">
     <link rel="alternate" hreflang="pl" href="../pl/">
     <link rel="alternate" hreflang="uk" href="../uk/">
@@ -20,8 +20,12 @@
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/global.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../assets/css/home.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), temporary sample data from the back end folder and page scripts -->
     <script src="../assets/js/layout.js" defer></script>
+    <script src="../../backend/mock-data.js" defer></script>
+    <script src="../assets/js/format.js" defer></script>
+    <script src="../assets/js/home.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -72,10 +76,126 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <div class="container page-placeholder">
-        <h1>Home</h1>
-        <p>This page is being built.</p>
-      </div>
+      <!-- Hero: what the Hub is, a photo, and the two main actions -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div>
+            <p class="hero__eyebrow">Free · Local · For everyone</p>
+            <h1 id="hero-title">Welcome to the Community Wellbeing Hub</h1>
+            <p class="hero__text">We are a free local centre where anyone living in Wrocław can get support, join activities and find advice – in English, Polish or Ukrainian.</p>
+            <p class="hero__note"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="20" height="20">We help with everyday wellbeing. We are not an emergency service.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="./booking/">Book a place</a>
+              <a class="btn btn--secondary" href="./contact/">Contact us</a>
+            </div>
+          </div>
+          <img class="hero__image" src="../assets/images/home/hero.webp" alt="A large, smiling group of people of different ages and backgrounds at an outdoor community event" width="1200" height="900">
+        </div>
+      </section>
+      <!-- Search: searches services (results are shown on the Services page) -->
+      <section class="home-search" aria-label="Search">
+        <div class="container">
+          <form class="search-form" action="./services/" method="get" role="search">
+            <label for="home-search">What are you looking for?</label>
+            <input class="input" id="home-search" name="q" type="search" placeholder="e.g. yoga, counselling, family">
+            <button class="btn btn--primary" type="submit"><img class="icon" src="../assets/images/icons/search-white.svg" alt="" width="20" height="20">Search</button>
+          </form>
+        </div>
+      </section>
+      <!-- What do you need today? Four cards for the most common tasks -->
+      <section class="section" aria-labelledby="tasks-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="tasks-title">What do you need today?</h2>
+          </div>
+          <ul class="task-grid">
+            <li>
+              <a class="task-card" href="./services/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28"></span>
+                <h3>Find support</h3>
+                <p>Talk to someone, get advice or join a support group.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./events/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28"></span>
+                <h3>Join an event</h3>
+                <p>Classes, workshops and groups on set dates.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./support/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="28" height="28"></span>
+                <h3>Ask a question</h3>
+                <p>Find quick answers or send us a message.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./news/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/news.svg" alt="" width="28" height="28"></span>
+                <h3>Read stories</h3>
+                <p>News from the Hub and stories from people we have helped.</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Services and events: explains the difference -->
+      <section class="section section--sand" aria-labelledby="compare-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="compare-title">Services and events – what is the difference?</h2>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28">Services</h3>
+              <p>Ongoing support you can use when you need it, such as counselling, advice or health checks. You book a time that suits you.</p>
+              <a class="link-arrow" href="./services/">See services<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            </div>
+            <div class="compare-card">
+              <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28">Events</h3>
+              <p>Group activities on set dates, such as chair yoga, walks or workshops. You book a place on a date.</p>
+              <a class="link-arrow" href="./events/">See events<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- How booking works: three steps -->
+      <section class="section section--tint" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="how-title">How booking works</h2>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <h3>Choose</h3>
+              <p>Pick a service or event and a date that suits you.</p>
+            </li>
+            <li>
+              <h3>Tell us who is coming</h3>
+              <p>For yourself or someone else. We only ask for what we need.</p>
+            </li>
+            <li>
+              <h3>Check and confirm</h3>
+              <p>You get a booking reference and a confirmation email.</p>
+            </li>
+          </ol>
+          <div class="booking-note">
+            <p>No account or password needed.</p>
+            <a class="btn btn--primary" href="./booking/">Book a place</a>
+          </div>
+        </div>
+      </section>
+      <!-- Coming up this week: filled by home.js from data.js -->
+      <section class="section" aria-labelledby="week-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="week-title">Coming up this week</h2>
+            <a class="link-arrow" href="./events/">See all events<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+          </div>
+          <ul class="event-grid" data-upcoming></ul>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">

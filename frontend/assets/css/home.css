@@ -1,0 +1,372 @@
+/* =========================================================
+   home.css – Home page
+   ========================================================= */
+
+/* Hero: what the Hub is, with a photo and the two main buttons */
+
+.hero {
+  padding-block: var(--space-5) var(--space-6);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.hero__eyebrow {
+  font-weight: 800;
+  font-size: var(--text-small);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+
+  color: var(--teal-700);
+}
+
+.hero h1 {
+  margin-top: var(--space-1);
+}
+
+.hero__text {
+  margin-top: var(--space-2);
+  font-size: 1.25rem;
+}
+
+.hero__note {
+  display: flex;
+  gap: .5rem;
+  align-items: flex-start;
+
+  margin-top: var(--space-2);
+
+  color: var(--muted);
+}
+
+.hero__note .icon {
+  margin-top: .2em;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.hero__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+/* Search bar */
+
+.home-search {
+  padding-block: var(--space-4);
+  background: var(--teal-50);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem var(--space-2);
+  align-items: end;
+
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.search-form label {
+  grid-column: 1 / -1;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-h3);
+}
+
+.search-form .btn .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Section headings */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+
+  margin-bottom: var(--space-4);
+}
+
+.section-head p {
+  color: var(--muted);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+}
+
+.link-arrow .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* "What do you need today?" – four task cards */
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+.task-grid li {
+  max-width: none;
+}
+
+.task-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+
+  height: 100%;
+  padding: var(--space-4) var(--space-3);
+
+  text-decoration: none;
+
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+
+  transition: border-color .15s, transform .15s;
+}
+
+.task-card:hover {
+  color: var(--ink);
+  border-color: var(--teal-700);
+  transform: translateY(-2px);
+}
+
+.task-card__icon {
+  display: grid;
+  place-items: center;
+
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-1);
+
+  background: var(--teal-50);
+  border-radius: 50%;
+}
+
+.task-card__icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.task-card h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  color: var(--teal-700);
+}
+
+.task-card p {
+  color: var(--muted);
+}
+
+/* Services vs events */
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.compare-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+
+  padding: var(--space-4);
+
+  background: var(--white);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.compare-card__title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.compare-card__title .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.compare-card .link-arrow {
+  margin-top: var(--space-1);
+}
+
+/* How booking works – three numbered steps */
+
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+
+  padding: 0;
+
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps-list li {
+  position: relative;
+
+  max-width: none;
+  padding: var(--space-3);
+  padding-top: calc(var(--space-3) + 8px);
+
+  counter-increment: step;
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.steps-list li::before {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-2);
+
+  content: counter(step);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+
+  color: var(--white);
+  background: var(--teal-700);
+  border-radius: 50%;
+}
+
+.steps-list h3 {
+  margin-bottom: .25rem;
+}
+
+.booking-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+
+  margin-top: var(--space-4);
+}
+
+.booking-note p {
+  font-weight: 700;
+}
+
+/* Coming up this week – event cards */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+.event-grid li {
+  max-width: none;
+}
+
+.event-card {
+  height: 100%;
+}
+
+.event-card__category {
+  font-weight: 800;
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+
+  color: var(--teal-700);
+}
+
+.event-card__places {
+  margin-top: .25rem;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--success);
+}
+
+.event-card__places.is-full {
+  color: var(--error);
+}
+
+/* Tablets */
+
+@media (max-width: 60rem) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .hero__image {
+    max-width: 36rem;
+  }
+  .task-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .event-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones */
+
+@media (max-width: 36rem) {
+  .hero {
+    padding-block: var(--space-4);
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+  .task-grid, .compare-grid, .event-grid {
+    grid-template-columns: 1fr;
+  }
+  .booking-note .btn {
+    width: 100%;
+  }
+}

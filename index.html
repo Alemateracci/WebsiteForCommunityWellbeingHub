@@ -13,17 +13,27 @@
     <!-- Redirect to the home page in the browser language, English by default -->
     <script>
       (function () {
-        var langs = navigator.languages || [navigator.language || 'en'];
-        var target = 'en';
-        for (var i = 0; i < langs.length; i++) {
-          var code = String(langs[i]).toLowerCase().slice(0, 2);
-          if (code === 'pl' || code === 'uk' || code === 'en') {
+        const supported = ['en', 'pl', 'uk'];
+        const browserLanguages = navigator.languages || [navigator.language || 'en'];
+        let target = 'en';
+
+        // First language in the browser list that the site has
+        for (let i = 0; i < browserLanguages.length; i++) {
+          const code = String(browserLanguages[i]).toLowerCase().slice(0, 2);
+
+          if (supported.includes(code)) {
             target = code;
             break;
           }
         }
+
         // Clean folder link on a server, index.html when opened straight from files
-        var file = window.location.protocol === 'file:' ? 'index.html' : '';
+        let file = '';
+
+        if (window.location.protocol === 'file:') {
+          file = 'index.html';
+        }
+
         window.location.replace('frontend/' + target + '/' + file);
       })();
     </script>

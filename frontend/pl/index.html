@@ -4,7 +4,7 @@
   Purpose: home page – explains what the Hub is and links to the main tasks.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + home.css.
 -->
 <html lang="pl" class="no-js">
   <head>
@@ -12,7 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Strona główna – Community Wellbeing Hub</title>
-    <meta name="description" content="Bezpłatne lokalne usługi, wydarzenia i wsparcie w zakresie zdrowia i dobrego samopoczucia we Wrocławiu.">
+    <meta name="description" content="Bezpłatne lokalne usługi, wydarzenia i wsparcie dla zdrowia i dobrego samopoczucia we Wrocławiu – po polsku, angielsku i ukraińsku.">
     <link rel="alternate" hreflang="en" href="../en/">
     <link rel="alternate" hreflang="pl" href="../pl/">
     <link rel="alternate" hreflang="uk" href="../uk/">
@@ -20,8 +20,12 @@
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/global.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../assets/css/home.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), temporary sample data from the back end folder and page scripts -->
     <script src="../assets/js/layout.js" defer></script>
+    <script src="../../backend/mock-data.js" defer></script>
+    <script src="../assets/js/format.js" defer></script>
+    <script src="../assets/js/home.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -72,10 +76,126 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <div class="container page-placeholder">
-        <h1>Strona główna</h1>
-        <p>Ta strona jest w przygotowaniu.</p>
-      </div>
+      <!-- Hero: what the Hub is, a photo, and the two main actions -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div>
+            <p class="hero__eyebrow">Bezpłatnie · Lokalnie · Dla każdego</p>
+            <h1 id="hero-title">Witamy w Community Wellbeing Hub</h1>
+            <p class="hero__text">Jesteśmy bezpłatnym lokalnym centrum, w którym każdy mieszkaniec Wrocławia może uzyskać wsparcie, wziąć udział w zajęciach i znaleźć poradę – po polsku, angielsku lub ukraińsku.</p>
+            <p class="hero__note"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="20" height="20">Pomagamy w codziennym dbaniu o dobre samopoczucie. Nie jesteśmy służbą ratunkową.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="./booking/">Zarezerwuj miejsce</a>
+              <a class="btn btn--secondary" href="./contact/">Skontaktuj się z nami</a>
+            </div>
+          </div>
+          <img class="hero__image" src="../assets/images/home/hero.webp" alt="Duża, uśmiechnięta grupa ludzi w różnym wieku i z różnych środowisk na plenerowym wydarzeniu społecznym" width="1200" height="900">
+        </div>
+      </section>
+      <!-- Search: searches services (results are shown on the Services page) -->
+      <section class="home-search" aria-label="Szukaj">
+        <div class="container">
+          <form class="search-form" action="./services/" method="get" role="search">
+            <label for="home-search">Czego szukasz?</label>
+            <input class="input" id="home-search" name="q" type="search" placeholder="np. joga, rozmowa ze specjalistą, rodzina">
+            <button class="btn btn--primary" type="submit"><img class="icon" src="../assets/images/icons/search-white.svg" alt="" width="20" height="20">Szukaj</button>
+          </form>
+        </div>
+      </section>
+      <!-- What do you need today? Four cards for the most common tasks -->
+      <section class="section" aria-labelledby="tasks-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="tasks-title">Czego dziś potrzebujesz?</h2>
+          </div>
+          <ul class="task-grid">
+            <li>
+              <a class="task-card" href="./services/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28"></span>
+                <h3>Znajdź wsparcie</h3>
+                <p>Porozmawiaj z kimś, uzyskaj poradę lub dołącz do grupy wsparcia.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./events/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28"></span>
+                <h3>Weź udział w wydarzeniu</h3>
+                <p>Zajęcia, warsztaty i grupy w wyznaczonych terminach.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./support/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="28" height="28"></span>
+                <h3>Zadaj pytanie</h3>
+                <p>Znajdź szybkie odpowiedzi lub wyślij nam wiadomość.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./news/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/news.svg" alt="" width="28" height="28"></span>
+                <h3>Przeczytaj historie</h3>
+                <p>Aktualności z Hubu i historie osób, którym pomogliśmy.</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Services and events: explains the difference -->
+      <section class="section section--sand" aria-labelledby="compare-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="compare-title">Usługi i wydarzenia – czym się różnią?</h2>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28">Usługi</h3>
+              <p>Stałe wsparcie, z którego możesz skorzystać, kiedy go potrzebujesz, np. rozmowa z psychologiem, porada lub badanie zdrowia. Rezerwujesz dogodny dla siebie termin.</p>
+              <a class="link-arrow" href="./services/">Zobacz usługi<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            </div>
+            <div class="compare-card">
+              <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28">Wydarzenia</h3>
+              <p>Zajęcia grupowe w wyznaczonych dniach, np. joga na krzesłach, spacery lub warsztaty. Rezerwujesz miejsce na wybrany dzień.</p>
+              <a class="link-arrow" href="./events/">Zobacz wydarzenia<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- How booking works: three steps -->
+      <section class="section section--tint" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="how-title">Jak działa rezerwacja</h2>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <h3>Wybierz</h3>
+              <p>Wybierz usługę lub wydarzenie i dogodny termin.</p>
+            </li>
+            <li>
+              <h3>Powiedz nam, kto przyjdzie</h3>
+              <p>Dla siebie lub dla kogoś innego. Prosimy tylko o niezbędne dane.</p>
+            </li>
+            <li>
+              <h3>Sprawdź i potwierdź</h3>
+              <p>Otrzymasz numer rezerwacji i e-mail z potwierdzeniem.</p>
+            </li>
+          </ol>
+          <div class="booking-note">
+            <p>Nie potrzebujesz konta ani hasła.</p>
+            <a class="btn btn--primary" href="./booking/">Zarezerwuj miejsce</a>
+          </div>
+        </div>
+      </section>
+      <!-- Coming up this week: filled by home.js from data.js -->
+      <section class="section" aria-labelledby="week-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="week-title">W tym tygodniu</h2>
+            <a class="link-arrow" href="./events/">Zobacz wszystkie wydarzenia<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+          </div>
+          <ul class="event-grid" data-upcoming></ul>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">

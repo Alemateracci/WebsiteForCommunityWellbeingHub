@@ -4,13 +4,19 @@
    the page when it is pressed, so a page that failed to load is retried.
    ========================================================= */
 (function () {
-  var item = document.querySelector('[data-retry]');
-  if (!item) return;
+  const retryItem = document.querySelector('[data-retry]');
 
-  // The button is hidden in the HTML, so people without JavaScript never see a button that does nothing
-  item.hidden = false;
+  if (!retryItem) {
+    return;
+  }
 
-  item.querySelector('button').addEventListener('click', function () {
+  // The button is hidden in the HTML, so people without JavaScript
+  // never see a button that does nothing
+  retryItem.hidden = false;
+
+  const retryButton = retryItem.querySelector('button');
+
+  retryButton.addEventListener('click', function () {
     window.location.reload();
   });
 })();

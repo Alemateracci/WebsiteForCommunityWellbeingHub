@@ -4,7 +4,7 @@
   Purpose: home page – explains what the Hub is and links to the main tasks.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + home.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,7 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Головна – Community Wellbeing Hub</title>
-    <meta name="description" content="Безкоштовні місцеві послуги, події та підтримка для здоров’я і добробуту у Вроцлаві.">
+    <meta name="description" content="Безкоштовні місцеві послуги, події та підтримка для здоров’я і добробуту у Вроцлаві – українською, польською та англійською.">
     <link rel="alternate" hreflang="en" href="../en/">
     <link rel="alternate" hreflang="pl" href="../pl/">
     <link rel="alternate" hreflang="uk" href="../uk/">
@@ -20,8 +20,12 @@
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/global.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../assets/css/home.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), temporary sample data from the back end folder and page scripts -->
     <script src="../assets/js/layout.js" defer></script>
+    <script src="../../backend/mock-data.js" defer></script>
+    <script src="../assets/js/format.js" defer></script>
+    <script src="../assets/js/home.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -72,10 +76,126 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <div class="container page-placeholder">
-        <h1>Головна</h1>
-        <p>Ця сторінка в розробці.</p>
-      </div>
+      <!-- Hero: what the Hub is, a photo, and the two main actions -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div>
+            <p class="hero__eyebrow">Безкоштовно · Поруч · Для всіх</p>
+            <h1 id="hero-title">Ласкаво просимо до Community Wellbeing Hub</h1>
+            <p class="hero__text">Ми — безкоштовний місцевий центр, де кожен мешканець Вроцлава може отримати підтримку, долучитися до занять і знайти пораду — українською, польською чи англійською.</p>
+            <p class="hero__note"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="20" height="20">Ми допомагаємо з повсякденним добробутом. Ми не є екстреною службою.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="./booking/">Забронювати місце</a>
+              <a class="btn btn--secondary" href="./contact/">Зв’язатися з нами</a>
+            </div>
+          </div>
+          <img class="hero__image" src="../assets/images/home/hero.webp" alt="Велика усміхнена група людей різного віку та походження на громадському заході просто неба" width="1200" height="900">
+        </div>
+      </section>
+      <!-- Search: searches services (results are shown on the Services page) -->
+      <section class="home-search" aria-label="Шукати">
+        <div class="container">
+          <form class="search-form" action="./services/" method="get" role="search">
+            <label for="home-search">Що ви шукаєте?</label>
+            <input class="input" id="home-search" name="q" type="search" placeholder="напр. йога, консультація, сім’я">
+            <button class="btn btn--primary" type="submit"><img class="icon" src="../assets/images/icons/search-white.svg" alt="" width="20" height="20">Шукати</button>
+          </form>
+        </div>
+      </section>
+      <!-- What do you need today? Four cards for the most common tasks -->
+      <section class="section" aria-labelledby="tasks-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="tasks-title">Що вам потрібно сьогодні?</h2>
+          </div>
+          <ul class="task-grid">
+            <li>
+              <a class="task-card" href="./services/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28"></span>
+                <h3>Знайти підтримку</h3>
+                <p>Поговоріть із фахівцем, отримайте пораду або приєднайтеся до групи підтримки.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./events/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28"></span>
+                <h3>Відвідати подію</h3>
+                <p>Заняття, майстер-класи та групи у визначені дні.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./support/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="28" height="28"></span>
+                <h3>Поставити запитання</h3>
+                <p>Знайдіть швидкі відповіді або надішліть нам повідомлення.</p>
+              </a>
+            </li>
+            <li>
+              <a class="task-card" href="./news/">
+                <span class="task-card__icon"><img class="icon" src="../assets/images/icons/news.svg" alt="" width="28" height="28"></span>
+                <h3>Читати історії</h3>
+                <p>Новини Hub та історії людей, яким ми допомогли.</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Services and events: explains the difference -->
+      <section class="section section--sand" aria-labelledby="compare-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="compare-title">Послуги та події — у чому різниця?</h2>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28">Послуги</h3>
+              <p>Постійна підтримка, якою можна скористатися, коли вона потрібна, наприклад консультація психолога, порада чи перевірка здоров’я. Ви бронюєте зручний для вас час.</p>
+              <a class="link-arrow" href="./services/">Переглянути послуги<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            </div>
+            <div class="compare-card">
+              <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28">Події</h3>
+              <p>Групові заняття у визначені дні, наприклад йога на стільцях, прогулянки чи майстер-класи. Ви бронюєте місце на конкретну дату.</p>
+              <a class="link-arrow" href="./events/">Переглянути події<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- How booking works: three steps -->
+      <section class="section section--tint" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="how-title">Як працює бронювання</h2>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <h3>Оберіть</h3>
+              <p>Оберіть послугу чи подію та зручну дату.</p>
+            </li>
+            <li>
+              <h3>Скажіть, хто прийде</h3>
+              <p>Для себе або для когось іншого. Ми просимо лише необхідне.</p>
+            </li>
+            <li>
+              <h3>Перевірте й підтвердіть</h3>
+              <p>Ви отримаєте номер бронювання та лист-підтвердження.</p>
+            </li>
+          </ol>
+          <div class="booking-note">
+            <p>Обліковий запис і пароль не потрібні.</p>
+            <a class="btn btn--primary" href="./booking/">Забронювати місце</a>
+          </div>
+        </div>
+      </section>
+      <!-- Coming up this week: filled by home.js from data.js -->
+      <section class="section" aria-labelledby="week-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="week-title">Цього тижня</h2>
+            <a class="link-arrow" href="./events/">Усі події<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+          </div>
+          <ul class="event-grid" data-upcoming></ul>
+        </div>
+      </section>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->
     <footer class="site-footer">
