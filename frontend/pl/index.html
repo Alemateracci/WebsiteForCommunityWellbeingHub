@@ -16,6 +16,10 @@
     <link rel="alternate" hreflang="en" href="../en/">
     <link rel="alternate" hreflang="pl" href="../pl/">
     <link rel="alternate" hreflang="uk" href="../uk/">
+    <!-- Favicon: the Hub logo in the browser tab, bookmarks and search results -->
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/global.css">
@@ -37,7 +41,7 @@
         <a class="brand" href="./" aria-label="Community Wellbeing Hub – strona główna"><img class="brand__mark" src="../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
         <!-- Book now (main action) and the menu button shown on smaller screens -->
         <div class="header-actions">
-          <a class="btn btn--primary header-book" href="./booking/">Zarezerwuj</a>
+          <a class="btn btn--primary header-book" href="./rezerwacja/">Zarezerwuj</a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Menu" data-close-label="Zamknij">
             <img class="icon icon--open" src="../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Menu</span>
           </button>
@@ -48,12 +52,12 @@
           <nav class="main-nav" aria-label="Menu główne">
             <ul class="main-nav__list">
               <li><a class="main-nav__link" href="./" aria-current="page">Strona główna</a></li>
-              <li><a class="main-nav__link" href="./services/">Usługi</a></li>
-              <li><a class="main-nav__link" href="./events/">Wydarzenia</a></li>
-              <li><a class="main-nav__link" href="./news/">Aktualności</a></li>
-              <li><a class="main-nav__link" href="./about/">O nas</a></li>
-              <li><a class="main-nav__link" href="./support/">Pomoc</a></li>
-              <li><a class="main-nav__link" href="./contact/">Kontakt</a></li>
+              <li><a class="main-nav__link" href="./uslugi/">Usługi</a></li>
+              <li><a class="main-nav__link" href="./wydarzenia/">Wydarzenia</a></li>
+              <li><a class="main-nav__link" href="./aktualnosci/">Aktualności</a></li>
+              <li><a class="main-nav__link" href="./o-nas/">O nas</a></li>
+              <li><a class="main-nav__link" href="./pomoc/">Pomoc</a></li>
+              <li><a class="main-nav__link" href="./kontakt/">Kontakt</a></li>
             </ul>
           </nav>
           <!-- Tools: language switch (keeps you on the same page) and larger text button -->
@@ -72,7 +76,7 @@
     </header>
     <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
     <section class="urgent-banner" aria-label="Pilna pomoc">
-      <div class="container urgent-banner__inner"><img class="icon" src="../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Ta strona nie służy do zgłaszania nagłych sytuacji. Jesteś w niebezpieczeństwie? Zadzwoń pod 112.</span><a href="./emergency/">Pilna pomoc</a></div>
+      <div class="container urgent-banner__inner"><img class="icon" src="../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Ta strona nie służy do zgłaszania nagłych sytuacji. Jesteś w niebezpieczeństwie? Zadzwoń pod 112.</span><a href="./pilna-pomoc/">Pilna pomoc</a></div>
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
@@ -85,8 +89,8 @@
             <p class="hero__text">Jesteśmy bezpłatnym lokalnym centrum, w którym każdy mieszkaniec Wrocławia może uzyskać wsparcie, wziąć udział w zajęciach i znaleźć poradę – po polsku, angielsku lub ukraińsku.</p>
             <p class="hero__note"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="20" height="20">Pomagamy w codziennym dbaniu o dobre samopoczucie. Nie jesteśmy służbą ratunkową.</p>
             <div class="hero__actions">
-              <a class="btn btn--primary" href="./booking/">Zarezerwuj miejsce</a>
-              <a class="btn btn--secondary" href="./contact/">Skontaktuj się z nami</a>
+              <a class="btn btn--primary" href="./rezerwacja/">Zarezerwuj miejsce</a>
+              <a class="btn btn--secondary" href="./kontakt/">Skontaktuj się z nami</a>
             </div>
           </div>
           <img class="hero__image" src="../assets/images/home/hero.webp" alt="Duża, uśmiechnięta grupa ludzi w różnym wieku i z różnych środowisk na plenerowym wydarzeniu społecznym" width="1200" height="900">
@@ -95,7 +99,7 @@
       <!-- Search: searches services (results are shown on the Services page) -->
       <section class="home-search" aria-label="Szukaj">
         <div class="container">
-          <form class="search-form" action="./services/" method="get" role="search">
+          <form class="search-form" action="./uslugi/" method="get" role="search">
             <label for="home-search">Czego szukasz?</label>
             <input class="input" id="home-search" name="q" type="search" placeholder="np. joga, rozmowa ze specjalistą, rodzina">
             <button class="btn btn--primary" type="submit"><img class="icon" src="../assets/images/icons/search-white.svg" alt="" width="20" height="20">Szukaj</button>
@@ -110,28 +114,28 @@
           </div>
           <ul class="task-grid">
             <li>
-              <a class="task-card" href="./services/">
+              <a class="task-card" href="./uslugi/">
                 <span class="task-card__icon"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28"></span>
                 <h3>Znajdź wsparcie</h3>
                 <p>Porozmawiaj z kimś, uzyskaj poradę lub dołącz do grupy wsparcia.</p>
               </a>
             </li>
             <li>
-              <a class="task-card" href="./events/">
+              <a class="task-card" href="./wydarzenia/">
                 <span class="task-card__icon"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28"></span>
                 <h3>Weź udział w wydarzeniu</h3>
                 <p>Zajęcia, warsztaty i grupy w wyznaczonych terminach.</p>
               </a>
             </li>
             <li>
-              <a class="task-card" href="./support/">
+              <a class="task-card" href="./pomoc/">
                 <span class="task-card__icon"><img class="icon" src="../assets/images/icons/question.svg" alt="" width="28" height="28"></span>
                 <h3>Zadaj pytanie</h3>
                 <p>Znajdź szybkie odpowiedzi lub wyślij nam wiadomość.</p>
               </a>
             </li>
             <li>
-              <a class="task-card" href="./news/">
+              <a class="task-card" href="./aktualnosci/">
                 <span class="task-card__icon"><img class="icon" src="../assets/images/icons/news.svg" alt="" width="28" height="28"></span>
                 <h3>Przeczytaj historie</h3>
                 <p>Aktualności z Hubu i historie osób, którym pomogliśmy.</p>
@@ -150,12 +154,12 @@
             <div class="compare-card">
               <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/support.svg" alt="" width="28" height="28">Usługi</h3>
               <p>Stałe wsparcie, z którego możesz skorzystać, kiedy go potrzebujesz, np. rozmowa z psychologiem, porada lub badanie zdrowia. Rezerwujesz dogodny dla siebie termin.</p>
-              <a class="link-arrow" href="./services/">Zobacz usługi<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+              <a class="link-arrow" href="./uslugi/">Zobacz usługi<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
             </div>
             <div class="compare-card">
               <h3 class="compare-card__title"><img class="icon" src="../assets/images/icons/calendar.svg" alt="" width="28" height="28">Wydarzenia</h3>
               <p>Zajęcia grupowe w wyznaczonych dniach, np. joga na krzesłach, spacery lub warsztaty. Rezerwujesz miejsce na wybrany dzień.</p>
-              <a class="link-arrow" href="./events/">Zobacz wydarzenia<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+              <a class="link-arrow" href="./wydarzenia/">Zobacz wydarzenia<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
             </div>
           </div>
         </div>
@@ -182,7 +186,7 @@
           </ol>
           <div class="booking-note">
             <p>Nie potrzebujesz konta ani hasła.</p>
-            <a class="btn btn--primary" href="./booking/">Zarezerwuj miejsce</a>
+            <a class="btn btn--primary" href="./rezerwacja/">Zarezerwuj miejsce</a>
           </div>
         </div>
       </section>
@@ -191,9 +195,9 @@
         <div class="container">
           <div class="section-head">
             <h2 id="week-title">W tym tygodniu</h2>
-            <a class="link-arrow" href="./events/">Zobacz wszystkie wydarzenia<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
+            <a class="link-arrow" href="./wydarzenia/">Zobacz wszystkie wydarzenia<img class="icon" src="../assets/images/icons/arrow.svg" alt="" width="16" height="16"></a>
           </div>
-          <ul class="event-grid" data-upcoming></ul>
+          <ul class="event-grid" data-upcoming data-booking-url="./rezerwacja/" data-events-url="./wydarzenia/"></ul>
         </div>
       </section>
     </main>
@@ -206,7 +210,7 @@
             <h2>Nadal potrzebujesz pomocy?</h2>
             <p>Nie możesz znaleźć tego, czego szukasz? Nasz zespół chętnie pomoże.</p>
           </div>
-          <a class="btn btn--primary" href="./contact/">Skontaktuj się z nami</a>
+          <a class="btn btn--primary" href="./kontakt/">Skontaktuj się z nami</a>
         </div>
         <!-- Four footer columns -->
         <div class="footer-grid">
@@ -225,29 +229,29 @@
             <h2 id="f-pages">Strony</h2>
             <ul class="footer-list">
               <li><a href="./">Strona główna</a></li>
-              <li><a href="./services/">Usługi</a></li>
-              <li><a href="./events/">Wydarzenia</a></li>
-              <li><a href="./news/">Aktualności</a></li>
-              <li><a href="./about/">O nas</a></li>
-              <li><a href="./support/">Pomoc</a></li>
-              <li><a href="./contact/">Kontakt</a></li>
+              <li><a href="./uslugi/">Usługi</a></li>
+              <li><a href="./wydarzenia/">Wydarzenia</a></li>
+              <li><a href="./aktualnosci/">Aktualności</a></li>
+              <li><a href="./o-nas/">O nas</a></li>
+              <li><a href="./pomoc/">Pomoc</a></li>
+              <li><a href="./kontakt/">Kontakt</a></li>
             </ul>
           </nav>
           <!-- 3. Short description of the Hub -->
           <section aria-labelledby="f-about">
             <h2 id="f-about">O Hubie</h2>
             <p>Bezpłatne lokalne miejsce wspierające zdrowie i dobre samopoczucie wszystkich mieszkańców Wrocławia.</p>
-            <p class="footer-more"><a href="./about/">Więcej o nas</a></p>
+            <p class="footer-more"><a href="./o-nas/">Więcej o nas</a></p>
           </section>
           <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
           <nav aria-labelledby="f-help">
             <h2 id="f-help">Pomoc i informacje</h2>
             <ul class="footer-list">
-              <li><a href="./support/">Pomoc i FAQ</a></li>
-              <li><a href="./cancel/">Anuluj rezerwację</a></li>
-              <li><a href="./privacy/">Polityka prywatności</a></li>
-              <li><a href="./accessibility/">Deklaracja dostępności</a></li>
-              <li><a class="footer-urgent" href="./emergency/">Pilna pomoc</a></li>
+              <li><a href="./pomoc/">Pomoc i FAQ</a></li>
+              <li><a href="./anulowanie/">Anuluj rezerwację</a></li>
+              <li><a href="./polityka-prywatnosci/">Polityka prywatności</a></li>
+              <li><a href="./deklaracja-dostepnosci/">Deklaracja dostępności</a></li>
+              <li><a class="footer-urgent" href="./pilna-pomoc/">Pilna pomoc</a></li>
             </ul>
           </nav>
         </div>

@@ -13,8 +13,9 @@ The Community Wellbeing Hub website gives local residents one place to find well
 ```
 index.html                 entry point – opens the home page in the browser language
 frontend/
+├── favicon.ico, favicon.svg, apple-touch-icon.png   site icon (Hub logo) for browser tabs and search results
 ├── assets/                shared files used by every page
-│   ├── css/               global.css, layout.css, fonts.css + one CSS file per page
+│   ├── css/               global.css, layout.css, fonts.css + one CSS file per page (document.css for text pages)
 │   ├── js/                layout.js, format.js (dates) + one script per page (if needed)
 │   ├── fonts/             lora/ and nunito/ (self-hosted)
 │   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), services/ (service photos)

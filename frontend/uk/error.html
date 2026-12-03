@@ -17,6 +17,10 @@
     <link rel="alternate" hreflang="en" href="../en/error.html">
     <link rel="alternate" hreflang="pl" href="../pl/error.html">
     <link rel="alternate" hreflang="uk" href="../uk/error.html">
+    <!-- Favicon: the Hub logo in the browser tab, bookmarks and search results -->
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <!-- Styles: fonts, global variables and components, shared layout, then page styles -->
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="../assets/css/global.css">
@@ -36,7 +40,7 @@
         <a class="brand" href="./" aria-label="Community Wellbeing Hub – головна сторінка"><img class="brand__mark" src="../assets/images/logo.svg" alt="" width="44" height="44"><span class="brand__name">Community Wellbeing Hub</span></a>
         <!-- Book now (main action) and the menu button shown on smaller screens -->
         <div class="header-actions">
-          <a class="btn btn--primary header-book" href="./booking/">Забронювати</a>
+          <a class="btn btn--primary header-book" href="./broniuvannia/">Забронювати</a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-button data-open-label="Меню" data-close-label="Закрити">
             <img class="icon icon--open" src="../assets/images/icons/menu.svg" alt="" width="20" height="20"><img class="icon icon--close" src="../assets/images/icons/close.svg" alt="" width="20" height="20"><span class="menu-btn__text">Меню</span>
           </button>
@@ -47,12 +51,12 @@
           <nav class="main-nav" aria-label="Головне меню">
             <ul class="main-nav__list">
               <li><a class="main-nav__link" href="./">Головна</a></li>
-              <li><a class="main-nav__link" href="./services/">Послуги</a></li>
-              <li><a class="main-nav__link" href="./events/">Події</a></li>
-              <li><a class="main-nav__link" href="./news/">Новини</a></li>
-              <li><a class="main-nav__link" href="./about/">Про нас</a></li>
-              <li><a class="main-nav__link" href="./support/">Довідка</a></li>
-              <li><a class="main-nav__link" href="./contact/">Контакти</a></li>
+              <li><a class="main-nav__link" href="./posluhy/">Послуги</a></li>
+              <li><a class="main-nav__link" href="./podii/">Події</a></li>
+              <li><a class="main-nav__link" href="./novyny/">Новини</a></li>
+              <li><a class="main-nav__link" href="./pro-nas/">Про нас</a></li>
+              <li><a class="main-nav__link" href="./dovidka/">Довідка</a></li>
+              <li><a class="main-nav__link" href="./kontakty/">Контакти</a></li>
             </ul>
           </nav>
           <!-- Tools: language switch (keeps you on the same page) and larger text button -->
@@ -71,7 +75,7 @@
     </header>
     <!-- ===== URGENT HELP BANNER (every page, red is used only here) ===== -->
     <section class="urgent-banner" aria-label="Термінова допомога">
-      <div class="container urgent-banner__inner"><img class="icon" src="../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Цей сайт не призначений для екстрених випадків. Вам загрожує небезпека? Телефонуйте 112.</span><a href="./emergency/">Термінова допомога</a></div>
+      <div class="container urgent-banner__inner"><img class="icon" src="../assets/images/icons/alert-white.svg" alt="" width="20" height="20"><span>Цей сайт не призначений для екстрених випадків. Вам загрожує небезпека? Телефонуйте 112.</span><a href="./terminova-dopomoha/">Термінова допомога</a></div>
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
@@ -87,7 +91,7 @@
           <ul class="error-actions">
             <li><a class="btn btn--primary" href="./">Перейти на головну</a></li>
             <li hidden data-retry><button class="btn btn--secondary" type="button">Спробувати ще раз</button></li>
-            <li><a class="btn btn--secondary" href="./support/">Отримати допомогу</a></li>
+            <li><a class="btn btn--secondary" href="./dovidka/">Отримати допомогу</a></li>
           </ul>
         </div>
       </section>
@@ -101,7 +105,7 @@
             <h2>Досі потрібна допомога?</h2>
             <p>Не можете знайти потрібне? Наша команда охоче допоможе.</p>
           </div>
-          <a class="btn btn--primary" href="./contact/">Зв’язатися з нами</a>
+          <a class="btn btn--primary" href="./kontakty/">Зв’язатися з нами</a>
         </div>
         <!-- Four footer columns -->
         <div class="footer-grid">
@@ -120,29 +124,29 @@
             <h2 id="f-pages">Сторінки</h2>
             <ul class="footer-list">
               <li><a href="./">Головна</a></li>
-              <li><a href="./services/">Послуги</a></li>
-              <li><a href="./events/">Події</a></li>
-              <li><a href="./news/">Новини</a></li>
-              <li><a href="./about/">Про нас</a></li>
-              <li><a href="./support/">Довідка</a></li>
-              <li><a href="./contact/">Контакти</a></li>
+              <li><a href="./posluhy/">Послуги</a></li>
+              <li><a href="./podii/">Події</a></li>
+              <li><a href="./novyny/">Новини</a></li>
+              <li><a href="./pro-nas/">Про нас</a></li>
+              <li><a href="./dovidka/">Довідка</a></li>
+              <li><a href="./kontakty/">Контакти</a></li>
             </ul>
           </nav>
           <!-- 3. Short description of the Hub -->
           <section aria-labelledby="f-about">
             <h2 id="f-about">Про Hub</h2>
             <p>Безкоштовний місцевий центр, що підтримує здоров’я та добробут усіх мешканців Вроцлава.</p>
-            <p class="footer-more"><a href="./about/">Більше про нас</a></p>
+            <p class="footer-more"><a href="./pro-nas/">Більше про нас</a></p>
           </section>
           <!-- 4. Help, cancellation, privacy, accessibility and urgent help links -->
           <nav aria-labelledby="f-help">
             <h2 id="f-help">Допомога та інформація</h2>
             <ul class="footer-list">
-              <li><a href="./support/">Довідка та FAQ</a></li>
-              <li><a href="./cancel/">Скасувати бронювання</a></li>
-              <li><a href="./privacy/">Політика конфіденційності</a></li>
-              <li><a href="./accessibility/">Заява про доступність</a></li>
-              <li><a class="footer-urgent" href="./emergency/">Термінова допомога</a></li>
+              <li><a href="./dovidka/">Довідка та FAQ</a></li>
+              <li><a href="./skasuvannia/">Скасувати бронювання</a></li>
+              <li><a href="./polityka-konfidentsiinosti/">Політика конфіденційності</a></li>
+              <li><a href="./zaiava-pro-dostupnist/">Заява про доступність</a></li>
+              <li><a class="footer-urgent" href="./terminova-dopomoha/">Термінова допомога</a></li>
             </ul>
           </nav>
         </div>

@@ -16,6 +16,10 @@
   const iconFolder = '../assets/images/icons/';
   const photoFolder = '../assets/images/services/';
 
+  // Page addresses come from the HTML, because folder names differ in each language
+  const bookingUrl = list.dataset.bookingUrl;
+  const eventsUrl = list.dataset.eventsUrl;
+
   /* ---------- Text in each language ---------- */
   const translations = {
     en: {
@@ -63,14 +67,14 @@
   function buildAction(event, session, isFull) {
     if (isFull) {
       return `
-        <a class="btn btn--secondary btn--block" href="events/?event=${event.id}">
+        <a class="btn btn--secondary btn--block" href="${eventsUrl}?event=${event.id}">
           ${text.otherDates}
         </a>`;
     }
 
     // The event and date are already chosen on the booking page
     return `
-      <a class="btn btn--primary btn--block" href="booking/?event=${event.id}&amp;date=${session.date}">
+      <a class="btn btn--primary btn--block" href="${bookingUrl}?event=${event.id}&amp;date=${session.date}">
         ${text.book}<span class="visually-hidden">: ${event.title[lang]}</span>
       </a>`;
   }
