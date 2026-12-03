@@ -195,6 +195,23 @@
             </div>
             <!-- Short privacy note next to the form (PR2) -->
             <p class="form-privacy">Twoje dane wykorzystamy tylko do odpowiedzi na wiadomość. Usuniemy je 12 miesięcy po odpowiedzi. Przeczytaj naszą <a href="../polityka-prywatnosci/">politykę prywatności</a>.</p>
+            <!-- Privacy policy and use of details: unticked by default (PR4) -->
+            <!-- I accept the privacy policy -->
+            <div class="field">
+              <label class="check">
+                <input id="contact-privacy-accept" name="privacy-accept" type="checkbox" required data-error="Zaakceptuj politykę prywatności">
+                <span>Akceptuję politykę prywatności<span class="field__tag">(wymagane)</span></span>
+              </label>
+              <p class="field__error" id="contact-privacy-accept-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
+            <!-- I agree that the Hub stores and uses my details to answer my message -->
+            <div class="field">
+              <label class="check">
+                <input id="contact-data-accept" name="data-accept" type="checkbox" required data-error="Wyraź zgodę na użycie danych do odpowiedzi">
+                <span>Zgadzam się, aby Hub przechowywał i wykorzystywał moje dane do odpowiedzi na wiadomość<span class="field__tag">(wymagane)</span></span>
+              </label>
+              <p class="field__error" id="contact-data-accept-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </div>
             <button class="btn btn--primary" type="submit">Wyślij wiadomość</button>
           </form>
         </section>

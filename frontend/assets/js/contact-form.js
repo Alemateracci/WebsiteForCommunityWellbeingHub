@@ -1,6 +1,7 @@
 /* =========================================================
    contact-form.js – contact form (Contact page and Support page)
-   Prototype: only checks that required fields are not empty.
+   Prototype: only checks that required fields are not empty and that
+   the privacy policy and data use boxes are ticked.
    - A field is checked when the visitor leaves it, not on every key (NFR13)
    - Errors appear under the field and in a summary at the top that
      links to each field (AR1)
@@ -19,7 +20,12 @@
 
     /* ---------- Helpers ---------- */
 
+    // A text field is empty when it has no text; a checkbox when it is not ticked
     function isEmpty(field) {
+      if (field.type === 'checkbox') {
+        return !field.checked;
+      }
+
       return field.value.trim() === '';
     }
 
@@ -80,16 +86,19 @@
     /* ---------- Check each field when the visitor leaves it ---------- */
 
     requiredFields.forEach(function (field) {
-      // Only check after the visitor has typed something, so moving
-      // through the form with Tab does not show errors straight away
-      field.addEventListener('input', function () {
+      // Only check after the visitor has typed something (or ticked a box),
+      // so moving through the form with Tab does not show errors straight away
+      function onChange() {
         field.dataset.touched = 'true';
 
-        // Remove the error as soon as the field is filled in
+        // Remove the error as soon as the field is filled in or ticked
         if (field.getAttribute('aria-invalid') === 'true' && !isEmpty(field)) {
           clearError(field);
         }
-      });
+      }
+
+      field.addEventListener('input', onChange);
+      field.addEventListener('change', onChange);
 
       field.addEventListener('blur', function () {
         if (field.dataset.touched === 'true') {

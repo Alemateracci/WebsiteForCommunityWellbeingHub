@@ -465,6 +465,58 @@ textarea.input {
   outline: none;
 }
 
+.choice:has(input[aria-invalid="true"]) {
+  background: var(--error-50);
+  border-color: var(--error);
+}
+
+/* Small checkbox with text (e.g. accepting the privacy policy) */
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+
+  font-size: var(--text-small);
+
+  cursor: pointer;
+}
+
+/* The box is drawn with CSS so its inside can change colour */
+
+.check input {
+  flex: none;
+
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: .15em;
+
+  background: var(--white) center / 80% no-repeat;
+  border: 2px solid var(--field-border);
+  border-radius: 4px;
+
+  appearance: none;
+  cursor: pointer;
+}
+
+.check input:checked {
+  background-color: var(--teal-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--teal-700);
+}
+
+.check input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Not ticked after pressing Send: light red inside with a red border */
+
+.check input[aria-invalid="true"] {
+  background-color: color-mix(in srgb, var(--error) 30%, var(--white));
+  border-color: var(--error);
+}
+
 /* ---- Chips (filters) ---- */
 
 .chip {
