@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Cancellation page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: cancel a booking from the link in the booking email – one question with Yes and No; Yes shows that the booking is cancelled, No goes to the home page. The booking details come from the link (later from the back end), so nothing has to be typed.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + cancel.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,7 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Скасувати бронювання – Community Wellbeing Hub</title>
-    <meta name="description" content="Скасувати бронювання – Community Wellbeing Hub">
+    <meta name="description" content="Скасуйте бронювання в Community Wellbeing Hub у Вроцлаві.">
     <meta name="robots" content="noindex">
     <link rel="alternate" hreflang="en" href="../../en/cancel/">
     <link rel="alternate" hreflang="pl" href="../../pl/anulowanie/">
@@ -25,8 +25,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/cancel.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
+    <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/cancel.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +81,60 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Скасувати бронювання</span></li>
-          </ol>
-        </nav>
-        <h1>Скасувати бронювання</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+      <!-- Page heading: breadcrumbs, title and where the visitor came from -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Скасування</span></li>
+            </ol>
+          </nav>
+          <h1>Скасувати бронювання</h1>
+          <p class="page-head__intro">Ви відкрили посилання для скасування з листа про бронювання.</p>
+        </div>
+      </div>
+      <div class="container cancel-layout" data-cancel data-lang="uk">
+        <noscript>
+          <p class="cancel-noscript">Для скасування бронювання потрібен JavaScript. Увімкніть його або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, і ми скасуємо його за вас.</p>
+        </noscript>
+        <!-- Step 1: one question with Yes and No (shown by cancel.js) -->
+        <section class="cancel-card" aria-labelledby="cancel-question" hidden data-cancel-question>
+          <img class="cancel-card__icon" src="../../assets/images/icons/calendar.svg" alt="" width="56" height="56">
+          <h2 id="cancel-question">Ви впевнені, що хочете скасувати це бронювання?</h2>
+          <!-- The booking: filled in from the link in the email (?event=…&date=…); hidden when the link has no details -->
+          <dl class="cancel-details" hidden data-cancel-details>
+            <div class="cancel-details__row">
+              <dt>Подія</dt>
+              <dd data-cancel-event></dd>
+            </div>
+            <div class="cancel-details__row">
+              <dt>Коли</dt>
+              <dd data-cancel-when></dd>
+            </div>
+            <div class="cancel-details__row">
+              <dt>Де</dt>
+              <dd data-cancel-place></dd>
+            </div>
+          </dl>
+          <p>Ваше місце буде передано іншій людині. Якщо передумаєте, зможете забронювати знову, якщо будуть вільні місця.</p>
+          <!-- Yes cancels; No keeps the booking and goes to the home page -->
+          <div class="cancel-card__actions">
+            <button class="btn btn--urgent" type="button" data-cancel-yes>Так, скасувати бронювання</button>
+            <a class="btn btn--secondary" href="../">Ні, залишити бронювання</a>
+          </div>
+        </section>
+        <!-- Step 2: shown after Yes -->
+        <section class="cancel-card cancel-card--done" aria-labelledby="cancel-done" hidden data-cancel-done>
+          <img class="cancel-card__icon" src="../../assets/images/icons/success.svg" alt="" width="56" height="56">
+          <h2 id="cancel-done" tabindex="-1">Бронювання скасовано</h2>
+          <p>Ми надішлемо вам лист із підтвердженням скасування. Більше нічого робити не потрібно.</p>
+          <div class="cancel-card__actions">
+            <a class="btn btn--primary" href="../">Перейти на головну</a>
+            <a class="btn btn--secondary" href="../podii/">Переглянути інші події</a>
+          </div>
+        </section>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

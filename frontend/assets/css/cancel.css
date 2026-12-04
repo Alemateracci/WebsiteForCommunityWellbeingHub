@@ -1,0 +1,129 @@
+/* =========================================================
+   cancel.css – Cancellation page
+   The question card with the booking details and the Yes / No
+   buttons, and the "booking cancelled" card.
+   ========================================================= */
+
+.cancel-layout {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.cancel-noscript {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+/* Question and confirmation cards */
+
+.cancel-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+
+  text-align: center;
+
+  background: var(--white);
+  border-top: 6px solid var(--urgent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.cancel-card[hidden] {
+  display: none;
+}
+
+.cancel-card--done {
+  border-top-color: var(--success);
+}
+
+.cancel-card h2 {
+  font-size: var(--text-h2);
+  line-height: 1.25;
+}
+
+.cancel-card h2:focus {
+  outline: none;
+}
+
+.cancel-card h2:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* The booking that will be cancelled */
+
+.cancel-details {
+  display: grid;
+  justify-self: stretch;
+
+  margin: 0;
+
+  text-align: left;
+
+  border-top: 1px solid var(--line);
+}
+
+.cancel-details[hidden] {
+  display: none;
+}
+
+.cancel-details__row {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: var(--space-2);
+
+  padding-block: .75rem;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.cancel-details dt {
+  font-weight: 800;
+}
+
+.cancel-details dd {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Yes and No buttons side by side, one under the other on phones */
+
+.cancel-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+
+  margin-top: var(--space-1);
+}
+
+/* Smaller screens */
+
+@media (max-width: 36rem) {
+  .cancel-card {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .cancel-details__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+
+  .cancel-card__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .cancel-card__actions .btn {
+    width: 100%;
+  }
+}
