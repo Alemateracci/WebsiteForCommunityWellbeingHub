@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Booking confirmation page (English version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the back end will send the real email later.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + confirmation.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,7 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Booking confirmation – Community Wellbeing Hub</title>
-    <meta name="description" content="Booking confirmation – Community Wellbeing Hub">
+    <meta name="description" content="Confirmation of your booking at the Community Wellbeing Hub in Wrocław.">
     <meta name="robots" content="noindex">
     <link rel="alternate" hreflang="en" href="../../en/confirmation/">
     <link rel="alternate" hreflang="pl" href="../../pl/potwierdzenie/">
@@ -25,8 +25,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/confirmation.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
+    <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/confirmation.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +81,89 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../">Home</a></li>
-            <li><span aria-current="page">Booking confirmation</span></li>
+      <!-- Page heading: breadcrumbs and title (neutral wording, PR8) -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><a href="../booking/">Booking</a></li>
+              <li><span aria-current="page">Confirmation</span></li>
+            </ol>
+          </nav>
+          <h1>Booking confirmation</h1>
+        </div>
+      </div>
+      <div class="container confirm-layout" data-confirmation data-lang="en" data-cancel-url="../cancel/">
+        <noscript>
+          <p class="confirm-noscript">This page needs JavaScript to show your booking. Your confirmation email has all the details, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+        </noscript>
+        <!-- The booking (shown by confirmation.js when the booking is found in this browser) -->
+        <section class="confirm-card" aria-labelledby="confirm-title" hidden data-confirm-found>
+          <div class="confirm-card__top">
+            <img class="confirm-card__icon" src="../../assets/images/icons/success.svg" alt="" width="64" height="64">
+            <h2 class="confirm-card__title" id="confirm-title" tabindex="-1">Your place is booked</h2>
+            <!-- Reference number: large, so it is easy to read out on the phone -->
+            <div class="confirm-ref">
+              <p class="confirm-ref__label">Your booking reference</p>
+              <p class="confirm-ref__number" data-confirm="reference"></p>
+              <p class="confirm-ref__hint">Keep this number. You may need it if you call us.</p>
+            </div>
+          </div>
+          <h3 class="confirm-card__subtitle">Booking details</h3>
+          <dl class="review">
+            <div class="review__row">
+              <dt>Event</dt>
+              <dd data-confirm="event"></dd>
+            </div>
+            <div class="review__row">
+              <dt>When</dt>
+              <dd data-confirm="when"></dd>
+            </div>
+            <div class="review__row">
+              <dt>Where</dt>
+              <dd data-confirm="place"></dd>
+            </div>
+            <div class="review__row">
+              <dt>Who is coming</dt>
+              <dd data-confirm="name"></dd>
+            </div>
+            <div class="review__row">
+              <dt>What to bring</dt>
+              <dd data-confirm="bring"></dd>
+            </div>
+          </dl>
+          <!-- Who the email went to: the attendee and, when booking for someone else, the booker (FR6) -->
+          <div class="confirm-email">
+            <img class="icon" src="../../assets/images/icons/email.svg" alt="" width="24" height="24">
+            <div>
+              <p>We have sent a confirmation email to:</p>
+              <ul class="confirm-email__list" data-confirm-emails></ul>
+              <p class="field__hint">If you cannot find it, check your spam folder.</p>
+            </div>
+          </div>
+          <h3 class="confirm-card__subtitle">What happens next</h3>
+          <ol class="confirm-next">
+            <li>Read the confirmation email. It has all the details and a link to cancel.</li>
+            <li>Come about 10 minutes before the start. Someone from the Hub will meet you.</li>
+            <li>Cannot come? Cancel with the link in the email, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, so someone else can have the place. <a href="../cancel/" data-cancel-link>Cancel this booking</a></li>
           </ol>
-        </nav>
-        <h1>Booking confirmation</h1>
-        <p>This page is being built. The header, menu and footer already work, so you can test the links.</p>
+          <div class="confirm-actions">
+            <a class="btn btn--primary" href="../">Go to the home page</a>
+            <a class="btn btn--secondary" href="../events/">Book another event</a>
+          </div>
+        </section>
+        <!-- Shown when there is no booking in this browser (for example the page was opened directly) -->
+        <section class="confirm-card confirm-card--missing" aria-labelledby="confirm-missing" hidden data-confirm-missing>
+          <img class="confirm-card__icon" src="../../assets/images/icons/question.svg" alt="" width="56" height="56">
+          <h2 class="confirm-card__title" id="confirm-missing">We cannot show this booking</h2>
+          <p>The booking details are only kept in this browser until it is closed. If you booked a place, your confirmation email has all the details.</p>
+          <div class="confirm-actions">
+            <a class="btn btn--primary" href="../booking/">Book a place</a>
+            <a class="btn btn--secondary" href="../events/">See all events</a>
+          </div>
+        </section>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

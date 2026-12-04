@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Booking page (English version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: three-step booking – 1 choose the event and date (filled in when coming from the Events page), 2 who is coming (me or someone else, PR7), 3 check and confirm with consent boxes. Prototype: only empty fields are checked; progress is kept in session storage (PR6).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + booking.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Book a place – Community Wellbeing Hub</title>
-    <meta name="description" content="Book a place – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Book a free place at an event at the Community Wellbeing Hub in Wrocław in three short steps.">
     <link rel="alternate" hreflang="en" href="../../en/booking/">
     <link rel="alternate" hreflang="pl" href="../../pl/rezerwacja/">
     <link rel="alternate" hreflang="uk" href="../../uk/broniuvannia/">
@@ -25,8 +24,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/booking.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
+    <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/booking.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +80,256 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../">Home</a></li>
-            <li><span aria-current="page">Book a place</span></li>
-          </ol>
-        </nav>
-        <h1>Book a place</h1>
-        <p>This page is being built. The header, menu and footer already work, so you can test the links.</p>
+      <!-- Page heading: breadcrumbs, title and what to expect -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><a href="../events/">Events</a></li>
+              <li><span aria-current="page">Booking</span></li>
+            </ol>
+          </nav>
+          <h1>Book a place</h1>
+          <p class="page-head__intro">Three short steps. Everything is free, and you can cancel at any time with the link in your email.</p>
+        </div>
+      </div>
+      <div class="container booking-layout">
+        <noscript>
+          <p class="booking-noscript">Booking online needs JavaScript. Please turn it on, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a> and we will book a place for you.</p>
+        </noscript>
+        <!-- The booking form: three steps on one page, only the current step is shown (booking.js).
+       The data-text lines are read by booking.js; {n} is replaced. -->
+        <form class="booking" action="#" method="post" novalidate hidden data-booking data-lang="en" data-confirmation-url="../confirmation/" data-text-step-of="Step {n} of 3" data-text-done="done" data-text-current="current step" data-text-booked-out="booked out" data-text-choose-date="Choose a date" data-text-choose-event-first="Choose an event first" data-text-for-me="For me" data-text-for-other="Someone else" data-text-not-given="Not given" data-text-available="Places available">
+          <!-- Progress: which step the visitor is on and how many are left (NFR7) -->
+          <nav class="steps-nav" aria-label="Booking steps">
+            <p class="steps-nav__count" data-step-count>Step 1 of 3</p>
+            <ol class="steps">
+              <li data-step-marker="1">
+                <span>1. Event<span class="visually-hidden" data-step-state></span></span>
+              </li>
+              <li data-step-marker="2">
+                <span>2. Who is coming<span class="visually-hidden" data-step-state></span></span>
+              </li>
+              <li data-step-marker="3">
+                <span>3. Check and confirm<span class="visually-hidden" data-step-state></span></span>
+              </li>
+            </ol>
+          </nav>
+          <!-- Error summary: shown after Next or Confirm when fields of the current step are empty; links to each field -->
+          <div class="alert alert--error" tabindex="-1" hidden data-error-summary>
+            <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+            <div>
+              <h2 class="alert__title">Please check the form</h2>
+              <p>Fill in these fields:</p>
+              <ul data-error-list></ul>
+            </div>
+          </div>
+          <!-- Step 1: the event and the date -->
+          <section class="booking-step" aria-labelledby="booking-step-1" data-step="1">
+            <h2 class="booking-step__title" id="booking-step-1" tabindex="-1">Which event would you like to book?</h2>
+            <!-- Chosen on the Events page: shown as a summary with a Change button -->
+            <div class="chosen" hidden data-chosen>
+              <h3 class="chosen__title">Your chosen event</h3>
+              <p class="chosen__name" data-chosen-name></p>
+              <dl class="review">
+                <div class="review__row" data-review-row="chosen-when">
+                  <dt>When</dt>
+                  <dd data-review="chosen-when"></dd>
+                </div>
+                <div class="review__row" data-review-row="chosen-place">
+                  <dt>Where</dt>
+                  <dd data-review="chosen-place"></dd>
+                </div>
+                <div class="review__row" data-review-row="chosen-places">
+                  <dt>Places</dt>
+                  <dd data-review="chosen-places"></dd>
+                </div>
+              </dl>
+              <button class="btn btn--secondary" type="button" data-change-event>Change event or date</button>
+            </div>
+            <!-- Opened straight from the menu (or Change pressed): choose from lists instead of typing (NFR7) -->
+            <div class="booking-step__fields" data-choose>
+              <!-- Shown when the date in the link from the Events page has no places left -->
+              <p class="booking-notice" hidden data-link-full>The date you chose is now booked out. Please choose another date.</p>
+              <div class="field">
+                <label class="field__label" for="booking-event">Event<span class="field__tag">(required)</span></label>
+                <select class="input" id="booking-event" name="event" required data-error="Choose an event" data-save data-event-select>
+                  <option value="">Choose an event</option>
+                </select>
+                <p class="field__error" id="booking-event-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-date">Date and time<span class="field__tag">(required)</span></label>
+                <p class="field__hint" id="booking-date-hint">Dates in the next 8 weeks. Booked out dates cannot be chosen.</p>
+                <select class="input" id="booking-date" name="date" aria-describedby="booking-date-hint" required data-error="Choose a date" data-save data-date-select>
+                  <option value="">Choose an event first</option>
+                </select>
+                <p class="field__error" id="booking-date-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <p class="booking-step__help">Not sure which one? <a href="../events/">See all events by day</a></p>
+            </div>
+            <div class="booking-actions">
+              <button class="btn btn--primary" type="button" data-next>Next</button>
+            </div>
+          </section>
+          <!-- Step 2: who is coming (for me, or for someone else – then only their details and the booker's email, PR7) -->
+          <section class="booking-step" aria-labelledby="booking-step-2" hidden data-step="2">
+            <h2 class="booking-step__title" id="booking-step-2" tabindex="-1">Who is coming?</h2>
+            <fieldset class="field booking-for" id="booking-for" tabindex="-1" data-radio-group data-error="Choose who the booking is for">
+              <legend class="field__label">Who is this booking for?<span class="field__tag">(required)</span></legend>
+              <label class="choice">
+                <input type="radio" name="for" value="me" data-save>
+                <span>For me</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="for" value="other" data-save>
+                <span>For someone else, for example a parent or a friend</span>
+              </label>
+              <p class="field__error" id="booking-for-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </fieldset>
+            <!-- For me -->
+            <div class="booking-group" hidden data-for-group="me">
+              <div class="field">
+                <label class="field__label" for="booking-me-name">Your full name<span class="field__tag">(required)</span></label>
+                <input class="input" id="booking-me-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anna Kowalska" required data-error="Enter your full name" data-save>
+                <p class="field__error" id="booking-me-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-me-email">Your email address<span class="field__tag">(required)</span></label>
+                <p class="field__hint" id="booking-me-email-hint">We will send the confirmation and the cancellation link here.</p>
+                <input class="input" id="booking-me-email" name="email" type="email" autocomplete="email" placeholder="e.g. anna@example.com" aria-describedby="booking-me-email-hint" required data-error="Enter your email address" data-save>
+                <p class="field__error" id="booking-me-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-me-phone">Phone number<span class="field__tag">(optional)</span></label>
+                <p class="field__hint" id="booking-me-phone-hint">Only if the event changes and we need to call you.</p>
+                <input class="input" id="booking-me-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +48 600 123 456" aria-describedby="booking-me-phone-hint" data-save>
+              </div>
+            </div>
+            <!-- For someone else -->
+            <div class="booking-group" hidden data-for-group="other">
+              <h3 class="booking-group__title">About the person who is coming</h3>
+              <div class="field">
+                <label class="field__label" for="booking-other-name">Their full name<span class="field__tag">(required)</span></label>
+                <input class="input" id="booking-other-name" name="attendee-name" type="text" autocomplete="off" placeholder="e.g. Halina Nowak" required data-error="Enter the full name of the person who is coming" data-save>
+                <p class="field__error" id="booking-other-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-other-email">Their email address<span class="field__tag">(optional)</span></label>
+                <p class="field__hint" id="booking-other-email-hint">If they have one, they will get the confirmation too.</p>
+                <input class="input" id="booking-other-email" name="attendee-email" type="email" autocomplete="off" placeholder="e.g. halina@example.com" aria-describedby="booking-other-email-hint" data-save>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-other-phone">Their phone number<span class="field__tag">(optional)</span></label>
+                <p class="field__hint" id="booking-other-phone-hint">Only if the event changes and we need to call them.</p>
+                <input class="input" id="booking-other-phone" name="attendee-phone" type="tel" autocomplete="off" placeholder="e.g. +48 600 123 456" aria-describedby="booking-other-phone-hint" data-save>
+              </div>
+              <h3 class="booking-group__title">About you</h3>
+              <p class="field__hint">We only ask for your email, so we can send you the confirmation too.</p>
+              <div class="field">
+                <label class="field__label" for="booking-booker-email">Your email address<span class="field__tag">(required)</span></label>
+                <p class="field__hint" id="booking-booker-email-hint">We will send you the confirmation and the cancellation link.</p>
+                <input class="input" id="booking-booker-email" name="booker-email" type="email" autocomplete="email" placeholder="e.g. marta@example.com" aria-describedby="booking-booker-email-hint" required data-error="Enter your email address" data-save>
+                <p class="field__error" id="booking-booker-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+            </div>
+            <div class="booking-actions">
+              <button class="btn btn--secondary" type="button" data-back>Back</button>
+              <button class="btn btn--primary" type="button" data-next>Next</button>
+            </div>
+          </section>
+          <!-- Step 3: check everything, consent and confirm -->
+          <section class="booking-step" aria-labelledby="booking-step-3" hidden data-step="3">
+            <h2 class="booking-step__title" id="booking-step-3" tabindex="-1">Check your booking</h2>
+            <p>Nothing is booked yet. Check the details, then press Confirm booking.</p>
+            <!-- Warning when this browser already booked the same event and date (NFR15) -->
+            <div class="alert alert--warning" hidden data-twice>
+              <img class="icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="24" height="24">
+              <div>
+                <h3 class="alert__title">You may have booked this already</h3>
+                <p>This browser already made a booking for this event on this date. You can still confirm, for example if you are booking for another person.</p>
+              </div>
+            </div>
+            <div class="review-block">
+              <div class="review-block__head">
+                <h3>The event</h3>
+                <button class="review-block__edit" type="button" data-go-step="1">Change the event</button>
+              </div>
+              <dl class="review">
+                <div class="review__row" data-review-row="event">
+                  <dt>Event</dt>
+                  <dd data-review="event"></dd>
+                </div>
+                <div class="review__row" data-review-row="when">
+                  <dt>When</dt>
+                  <dd data-review="when"></dd>
+                </div>
+                <div class="review__row" data-review-row="place">
+                  <dt>Where</dt>
+                  <dd data-review="place"></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="review-block">
+              <div class="review-block__head">
+                <h3>Who is coming</h3>
+                <button class="review-block__edit" type="button" data-go-step="2">Change the details</button>
+              </div>
+              <dl class="review">
+                <div class="review__row" data-review-row="for">
+                  <dt>Booking for</dt>
+                  <dd data-review="for"></dd>
+                </div>
+                <div class="review__row" data-review-row="name">
+                  <dt>Name</dt>
+                  <dd data-review="name"></dd>
+                </div>
+                <div class="review__row" data-review-row="email">
+                  <dt>Email</dt>
+                  <dd data-review="email"></dd>
+                </div>
+                <div class="review__row" data-review-row="phone">
+                  <dt>Phone</dt>
+                  <dd data-review="phone"></dd>
+                </div>
+                <div class="review__row" hidden data-review-row="booker-email">
+                  <dt>Your email</dt>
+                  <dd data-review="booker-email"></dd>
+                </div>
+              </dl>
+            </div>
+            <!-- Short privacy note (PR2) and consent: never ticked in advance (PR4); the newsletter is separate and optional (PR3) -->
+            <p class="form-privacy">We only use these details for this booking: to keep your place and to send the confirmation and cancellation link. We delete them 3 months after the event. Read our <a href="../privacy/">privacy policy</a>.</p>
+            <div class="booking-checks">
+              <div class="field">
+                <label class="check">
+                  <input id="booking-privacy" name="privacy-accept" type="checkbox" required data-error="Accept the privacy policy">
+                  <span>I accept the privacy policy<span class="field__tag">(required)</span></span>
+                </label>
+                <p class="field__error" id="booking-privacy-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="check">
+                  <input id="booking-data" name="data-accept" type="checkbox" required data-error="Agree to us using the details for the booking">
+                  <span>I agree that the Hub stores and uses these details for this booking<span class="field__tag">(required)</span></span>
+                </label>
+                <p class="field__error" id="booking-data-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="check">
+                  <input id="booking-newsletter" name="newsletter" type="checkbox">
+                  <span>Send me the Hub newsletter about new events (about once a month)<span class="field__tag">(optional)</span></span>
+                </label>
+              </div>
+            </div>
+            <div class="booking-actions">
+              <button class="btn btn--secondary" type="button" data-back>Back</button>
+              <button class="btn btn--primary" type="submit">Confirm booking</button>
+            </div>
+          </section>
+        </form>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

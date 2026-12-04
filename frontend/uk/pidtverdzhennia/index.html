@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Booking confirmation page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the back end will send the real email later.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + confirmation.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,7 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Підтвердження бронювання – Community Wellbeing Hub</title>
-    <meta name="description" content="Підтвердження бронювання – Community Wellbeing Hub">
+    <meta name="description" content="Підтвердження бронювання в Community Wellbeing Hub у Вроцлаві.">
     <meta name="robots" content="noindex">
     <link rel="alternate" hreflang="en" href="../../en/confirmation/">
     <link rel="alternate" hreflang="pl" href="../../pl/potwierdzenie/">
@@ -25,8 +25,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/confirmation.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
+    <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/confirmation.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +81,89 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Підтвердження бронювання</span></li>
+      <!-- Page heading: breadcrumbs and title (neutral wording, PR8) -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><a href="../broniuvannia/">Бронювання</a></li>
+              <li><span aria-current="page">Підтвердження</span></li>
+            </ol>
+          </nav>
+          <h1>Підтвердження бронювання</h1>
+        </div>
+      </div>
+      <div class="container confirm-layout" data-confirmation data-lang="uk" data-cancel-url="../skasuvannia/">
+        <noscript>
+          <p class="confirm-noscript">Щоб показати бронювання, цій сторінці потрібен JavaScript. Усі деталі є в листі з підтвердженням, або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+        </noscript>
+        <!-- The booking (shown by confirmation.js when the booking is found in this browser) -->
+        <section class="confirm-card" aria-labelledby="confirm-title" hidden data-confirm-found>
+          <div class="confirm-card__top">
+            <img class="confirm-card__icon" src="../../assets/images/icons/success.svg" alt="" width="64" height="64">
+            <h2 class="confirm-card__title" id="confirm-title" tabindex="-1">Місце заброньовано</h2>
+            <!-- Reference number: large, so it is easy to read out on the phone -->
+            <div class="confirm-ref">
+              <p class="confirm-ref__label">Номер бронювання</p>
+              <p class="confirm-ref__number" data-confirm="reference"></p>
+              <p class="confirm-ref__hint">Збережіть цей номер. Він може знадобитися, якщо ви нам зателефонуєте.</p>
+            </div>
+          </div>
+          <h3 class="confirm-card__subtitle">Деталі бронювання</h3>
+          <dl class="review">
+            <div class="review__row">
+              <dt>Подія</dt>
+              <dd data-confirm="event"></dd>
+            </div>
+            <div class="review__row">
+              <dt>Коли</dt>
+              <dd data-confirm="when"></dd>
+            </div>
+            <div class="review__row">
+              <dt>Де</dt>
+              <dd data-confirm="place"></dd>
+            </div>
+            <div class="review__row">
+              <dt>Хто прийде</dt>
+              <dd data-confirm="name"></dd>
+            </div>
+            <div class="review__row">
+              <dt>Що взяти</dt>
+              <dd data-confirm="bring"></dd>
+            </div>
+          </dl>
+          <!-- Who the email went to: the attendee and, when booking for someone else, the booker (FR6) -->
+          <div class="confirm-email">
+            <img class="icon" src="../../assets/images/icons/email.svg" alt="" width="24" height="24">
+            <div>
+              <p>Ми надіслали лист із підтвердженням на адресу:</p>
+              <ul class="confirm-email__list" data-confirm-emails></ul>
+              <p class="field__hint">Якщо не бачите листа, перевірте папку «Спам».</p>
+            </div>
+          </div>
+          <h3 class="confirm-card__subtitle">Що далі</h3>
+          <ol class="confirm-next">
+            <li>Прочитайте лист із підтвердженням. У ньому всі деталі й посилання для скасування.</li>
+            <li>Приходьте приблизно за 10 хвилин до початку. Вас зустріне хтось із Hub.</li>
+            <li>Не зможете прийти? Скасуйте за посиланням з листа або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, щоб місце дісталося комусь іншому. <a href="../skasuvannia/" data-cancel-link>Скасувати це бронювання</a></li>
           </ol>
-        </nav>
-        <h1>Підтвердження бронювання</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+          <div class="confirm-actions">
+            <a class="btn btn--primary" href="../">Перейти на головну</a>
+            <a class="btn btn--secondary" href="../podii/">Забронювати іншу подію</a>
+          </div>
+        </section>
+        <!-- Shown when there is no booking in this browser (for example the page was opened directly) -->
+        <section class="confirm-card confirm-card--missing" aria-labelledby="confirm-missing" hidden data-confirm-missing>
+          <img class="confirm-card__icon" src="../../assets/images/icons/question.svg" alt="" width="56" height="56">
+          <h2 class="confirm-card__title" id="confirm-missing">Ми не можемо показати це бронювання</h2>
+          <p>Деталі бронювання зберігаються в цьому браузері лише до його закриття. Якщо ви забронювали місце, усі деталі є в листі з підтвердженням.</p>
+          <div class="confirm-actions">
+            <a class="btn btn--primary" href="../broniuvannia/">Забронювати місце</a>
+            <a class="btn btn--secondary" href="../podii/">Переглянути всі події</a>
+          </div>
+        </section>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

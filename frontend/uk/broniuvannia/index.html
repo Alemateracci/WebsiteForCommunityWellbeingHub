@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <!--
   Booking page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: three-step booking – 1 choose the event and date (filled in when coming from the Events page), 2 who is coming (me or someone else, PR7), 3 check and confirm with consent boxes. Prototype: only empty fields are checked; progress is kept in session storage (PR6).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + booking.css.
 -->
 <html lang="uk" class="no-js">
   <head>
     <!-- Page title, description and links to the other language versions -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Бронювання місця – Community Wellbeing Hub</title>
-    <meta name="description" content="Бронювання місця – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <title>Забронювати місце – Community Wellbeing Hub</title>
+    <meta name="description" content="Забронюйте безкоштовне місце на подію в Community Wellbeing Hub у Вроцлаві за три короткі кроки.">
     <link rel="alternate" hreflang="en" href="../../en/booking/">
     <link rel="alternate" hreflang="pl" href="../../pl/rezerwacja/">
     <link rel="alternate" hreflang="uk" href="../../uk/broniuvannia/">
@@ -25,8 +24,12 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/booking.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
+    <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/booking.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +80,256 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Бронювання місця</span></li>
-          </ol>
-        </nav>
-        <h1>Бронювання місця</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+      <!-- Page heading: breadcrumbs, title and what to expect -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><a href="../podii/">Події</a></li>
+              <li><span aria-current="page">Бронювання</span></li>
+            </ol>
+          </nav>
+          <h1>Забронювати місце</h1>
+          <p class="page-head__intro">Три короткі кроки. Усе безкоштовно, а скасувати бронювання можна будь-коли за посиланням з листа.</p>
+        </div>
+      </div>
+      <div class="container booking-layout">
+        <noscript>
+          <p class="booking-noscript">Для онлайн-бронювання потрібен JavaScript. Увімкніть його або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, і ми забронюємо місце за вас.</p>
+        </noscript>
+        <!-- The booking form: three steps on one page, only the current step is shown (booking.js).
+       The data-text lines are read by booking.js; {n} is replaced. -->
+        <form class="booking" action="#" method="post" novalidate hidden data-booking data-lang="uk" data-confirmation-url="../pidtverdzhennia/" data-text-step-of="Крок {n} з 3" data-text-done="готово" data-text-current="поточний крок" data-text-booked-out="місць немає" data-text-choose-date="Оберіть дату" data-text-choose-event-first="Спершу оберіть подію" data-text-for-me="Для мене" data-text-for-other="Інша людина" data-text-not-given="Не вказано" data-text-available="Є вільні місця">
+          <!-- Progress: which step the visitor is on and how many are left (NFR7) -->
+          <nav class="steps-nav" aria-label="Кроки бронювання">
+            <p class="steps-nav__count" data-step-count>Крок 1 з 3</p>
+            <ol class="steps">
+              <li data-step-marker="1">
+                <span>1. Подія<span class="visually-hidden" data-step-state></span></span>
+              </li>
+              <li data-step-marker="2">
+                <span>2. Хто прийде<span class="visually-hidden" data-step-state></span></span>
+              </li>
+              <li data-step-marker="3">
+                <span>3. Перевірка<span class="visually-hidden" data-step-state></span></span>
+              </li>
+            </ol>
+          </nav>
+          <!-- Error summary: shown after Next or Confirm when fields of the current step are empty; links to each field -->
+          <div class="alert alert--error" tabindex="-1" hidden data-error-summary>
+            <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+            <div>
+              <h2 class="alert__title">Перевірте форму</h2>
+              <p>Заповніть ці поля:</p>
+              <ul data-error-list></ul>
+            </div>
+          </div>
+          <!-- Step 1: the event and the date -->
+          <section class="booking-step" aria-labelledby="booking-step-1" data-step="1">
+            <h2 class="booking-step__title" id="booking-step-1" tabindex="-1">На яку подію ви хочете записатися?</h2>
+            <!-- Chosen on the Events page: shown as a summary with a Change button -->
+            <div class="chosen" hidden data-chosen>
+              <h3 class="chosen__title">Обрана подія</h3>
+              <p class="chosen__name" data-chosen-name></p>
+              <dl class="review">
+                <div class="review__row" data-review-row="chosen-when">
+                  <dt>Коли</dt>
+                  <dd data-review="chosen-when"></dd>
+                </div>
+                <div class="review__row" data-review-row="chosen-place">
+                  <dt>Де</dt>
+                  <dd data-review="chosen-place"></dd>
+                </div>
+                <div class="review__row" data-review-row="chosen-places">
+                  <dt>Місця</dt>
+                  <dd data-review="chosen-places"></dd>
+                </div>
+              </dl>
+              <button class="btn btn--secondary" type="button" data-change-event>Змінити подію чи дату</button>
+            </div>
+            <!-- Opened straight from the menu (or Change pressed): choose from lists instead of typing (NFR7) -->
+            <div class="booking-step__fields" data-choose>
+              <!-- Shown when the date in the link from the Events page has no places left -->
+              <p class="booking-notice" hidden data-link-full>На обрану дату вже немає місць. Оберіть іншу дату.</p>
+              <div class="field">
+                <label class="field__label" for="booking-event">Подія<span class="field__tag">(обов’язково)</span></label>
+                <select class="input" id="booking-event" name="event" required data-error="Оберіть подію" data-save data-event-select>
+                  <option value="">Оберіть подію</option>
+                </select>
+                <p class="field__error" id="booking-event-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-date">Дата й час<span class="field__tag">(обов’язково)</span></label>
+                <p class="field__hint" id="booking-date-hint">Дати на найближчі 8 тижнів. Дати без вільних місць обрати не можна.</p>
+                <select class="input" id="booking-date" name="date" aria-describedby="booking-date-hint" required data-error="Оберіть дату" data-save data-date-select>
+                  <option value="">Спершу оберіть подію</option>
+                </select>
+                <p class="field__error" id="booking-date-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <p class="booking-step__help">Не знаєте, що обрати? <a href="../podii/">Переглянути всі події за днями</a></p>
+            </div>
+            <div class="booking-actions">
+              <button class="btn btn--primary" type="button" data-next>Далі</button>
+            </div>
+          </section>
+          <!-- Step 2: who is coming (for me, or for someone else – then only their details and the booker's email, PR7) -->
+          <section class="booking-step" aria-labelledby="booking-step-2" hidden data-step="2">
+            <h2 class="booking-step__title" id="booking-step-2" tabindex="-1">Хто прийде?</h2>
+            <fieldset class="field booking-for" id="booking-for" tabindex="-1" data-radio-group data-error="Оберіть, для кого бронювання">
+              <legend class="field__label">Для кого це бронювання?<span class="field__tag">(обов’язково)</span></legend>
+              <label class="choice">
+                <input type="radio" name="for" value="me" data-save>
+                <span>Для мене</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="for" value="other" data-save>
+                <span>Для іншої людини, наприклад батьків чи друга</span>
+              </label>
+              <p class="field__error" id="booking-for-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+            </fieldset>
+            <!-- For me -->
+            <div class="booking-group" hidden data-for-group="me">
+              <div class="field">
+                <label class="field__label" for="booking-me-name">Ваше ім’я та прізвище<span class="field__tag">(обов’язково)</span></label>
+                <input class="input" id="booking-me-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище" data-save>
+                <p class="field__error" id="booking-me-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-me-email">Ваша адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
+                <p class="field__hint" id="booking-me-email-hint">Сюди ми надішлемо підтвердження й посилання для скасування.</p>
+                <input class="input" id="booking-me-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="booking-me-email-hint" required data-error="Введіть адресу ел. пошти" data-save>
+                <p class="field__error" id="booking-me-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-me-phone">Номер телефону<span class="field__tag">(за бажанням)</span></label>
+                <p class="field__hint" id="booking-me-phone-hint">Лише якщо подія зміниться і нам потрібно буде зателефонувати.</p>
+                <input class="input" id="booking-me-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="booking-me-phone-hint" data-save>
+              </div>
+            </div>
+            <!-- For someone else -->
+            <div class="booking-group" hidden data-for-group="other">
+              <h3 class="booking-group__title">Про людину, яка прийде</h3>
+              <div class="field">
+                <label class="field__label" for="booking-other-name">Ім’я та прізвище цієї людини<span class="field__tag">(обов’язково)</span></label>
+                <input class="input" id="booking-other-name" name="attendee-name" type="text" autocomplete="off" placeholder="напр. Людмила Коваль" required data-error="Введіть ім’я та прізвище людини, яка прийде" data-save>
+                <p class="field__error" id="booking-other-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-other-email">Адреса ел. пошти цієї людини<span class="field__tag">(за бажанням)</span></label>
+                <p class="field__hint" id="booking-other-email-hint">Якщо вона є, людина теж отримає підтвердження.</p>
+                <input class="input" id="booking-other-email" name="attendee-email" type="email" autocomplete="off" placeholder="напр. liudmyla@example.com" aria-describedby="booking-other-email-hint" data-save>
+              </div>
+              <div class="field">
+                <label class="field__label" for="booking-other-phone">Номер телефону цієї людини<span class="field__tag">(за бажанням)</span></label>
+                <p class="field__hint" id="booking-other-phone-hint">Лише якщо подія зміниться і нам потрібно буде зателефонувати.</p>
+                <input class="input" id="booking-other-phone" name="attendee-phone" type="tel" autocomplete="off" placeholder="напр. +48 600 123 456" aria-describedby="booking-other-phone-hint" data-save>
+              </div>
+              <h3 class="booking-group__title">Про вас</h3>
+              <p class="field__hint">Ми просимо лише вашу ел. пошту, щоб надіслати підтвердження й вам.</p>
+              <div class="field">
+                <label class="field__label" for="booking-booker-email">Ваша адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
+                <p class="field__hint" id="booking-booker-email-hint">Ми надішлемо вам підтвердження й посилання для скасування.</p>
+                <input class="input" id="booking-booker-email" name="booker-email" type="email" autocomplete="email" placeholder="напр. olena@example.com" aria-describedby="booking-booker-email-hint" required data-error="Введіть свою адресу ел. пошти" data-save>
+                <p class="field__error" id="booking-booker-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+            </div>
+            <div class="booking-actions">
+              <button class="btn btn--secondary" type="button" data-back>Назад</button>
+              <button class="btn btn--primary" type="button" data-next>Далі</button>
+            </div>
+          </section>
+          <!-- Step 3: check everything, consent and confirm -->
+          <section class="booking-step" aria-labelledby="booking-step-3" hidden data-step="3">
+            <h2 class="booking-step__title" id="booking-step-3" tabindex="-1">Перевірте бронювання</h2>
+            <p>Ще нічого не заброньовано. Перевірте дані й натисніть «Підтвердити бронювання».</p>
+            <!-- Warning when this browser already booked the same event and date (NFR15) -->
+            <div class="alert alert--warning" hidden data-twice>
+              <img class="icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="24" height="24">
+              <div>
+                <h3 class="alert__title">Можливо, ви вже це забронювали</h3>
+                <p>У цьому браузері вже є бронювання на цю подію в цей день. Ви все одно можете підтвердити, наприклад, якщо бронюєте для іншої людини.</p>
+              </div>
+            </div>
+            <div class="review-block">
+              <div class="review-block__head">
+                <h3>Подія</h3>
+                <button class="review-block__edit" type="button" data-go-step="1">Змінити подію</button>
+              </div>
+              <dl class="review">
+                <div class="review__row" data-review-row="event">
+                  <dt>Подія</dt>
+                  <dd data-review="event"></dd>
+                </div>
+                <div class="review__row" data-review-row="when">
+                  <dt>Коли</dt>
+                  <dd data-review="when"></dd>
+                </div>
+                <div class="review__row" data-review-row="place">
+                  <dt>Де</dt>
+                  <dd data-review="place"></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="review-block">
+              <div class="review-block__head">
+                <h3>Хто прийде</h3>
+                <button class="review-block__edit" type="button" data-go-step="2">Змінити дані</button>
+              </div>
+              <dl class="review">
+                <div class="review__row" data-review-row="for">
+                  <dt>Бронювання для</dt>
+                  <dd data-review="for"></dd>
+                </div>
+                <div class="review__row" data-review-row="name">
+                  <dt>Ім’я та прізвище</dt>
+                  <dd data-review="name"></dd>
+                </div>
+                <div class="review__row" data-review-row="email">
+                  <dt>Ел. пошта</dt>
+                  <dd data-review="email"></dd>
+                </div>
+                <div class="review__row" data-review-row="phone">
+                  <dt>Телефон</dt>
+                  <dd data-review="phone"></dd>
+                </div>
+                <div class="review__row" hidden data-review-row="booker-email">
+                  <dt>Ваша ел. пошта</dt>
+                  <dd data-review="booker-email"></dd>
+                </div>
+              </dl>
+            </div>
+            <!-- Short privacy note (PR2) and consent: never ticked in advance (PR4); the newsletter is separate and optional (PR3) -->
+            <p class="form-privacy">Ми використаємо ці дані лише для цього бронювання: щоб зберегти місце й надіслати підтвердження з посиланням для скасування. Ми видалимо їх через 3 місяці після події. Прочитайте нашу <a href="../polityka-konfidentsiinosti/">політику конфіденційності</a>.</p>
+            <div class="booking-checks">
+              <div class="field">
+                <label class="check">
+                  <input id="booking-privacy" name="privacy-accept" type="checkbox" required data-error="Прийміть політику конфіденційності">
+                  <span>Приймаю політику конфіденційності<span class="field__tag">(обов’язково)</span></span>
+                </label>
+                <p class="field__error" id="booking-privacy-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="check">
+                  <input id="booking-data" name="data-accept" type="checkbox" required data-error="Дайте згоду на використання даних для бронювання">
+                  <span>Погоджуюся, що Hub зберігатиме й використовуватиме ці дані для цього бронювання<span class="field__tag">(обов’язково)</span></span>
+                </label>
+                <p class="field__error" id="booking-data-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
+              </div>
+              <div class="field">
+                <label class="check">
+                  <input id="booking-newsletter" name="newsletter" type="checkbox">
+                  <span>Надсилайте мені розсилку Hub про нові події (приблизно раз на місяць)<span class="field__tag">(за бажанням)</span></span>
+                </label>
+              </div>
+            </div>
+            <div class="booking-actions">
+              <button class="btn btn--secondary" type="button" data-back>Назад</button>
+              <button class="btn btn--primary" type="submit">Підтвердити бронювання</button>
+            </div>
+          </section>
+        </form>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

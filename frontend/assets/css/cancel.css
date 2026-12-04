@@ -50,13 +50,10 @@
   line-height: 1.25;
 }
 
+/* The heading only gets focus from the script, so screen readers read it
+   out; it is not a control, so no focus box is drawn around it */
 .cancel-card h2:focus {
   outline: none;
-}
-
-.cancel-card h2:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
 }
 
 /* The booking that will be cancelled */

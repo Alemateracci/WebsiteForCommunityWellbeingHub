@@ -369,13 +369,10 @@
   font-size: var(--text-h2);
 }
 
+/* The heading only gets focus from the script, so screen readers read it
+   out; it is not a control, so no focus box is drawn around it */
 .day-panel__title:focus {
   outline: none;
-}
-
-.day-panel__title:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
 }
 
 .day-panel .results-status {
