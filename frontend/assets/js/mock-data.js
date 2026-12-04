@@ -1,9 +1,11 @@
 /* =========================================================
-   mock-data.js – TEMPORARY sample data (prototype only)
-   Stands in for the back end until it is built (Node + Express + SQLite).
+   mock-data.js – service and event data
    Holds the categories, places and weekly events in English, Polish and
-   Ukrainian, and works out the upcoming sessions and places left.
-   Later this file is deleted and the pages ask the back end API instead.
+   Ukrainian, and works out the sessions on each day and the places left.
+   This file stays in the front end: the back end (Node + Express +
+   SQLite) only stores the bookings, sends the confirmation emails and
+   handles the cancellation links. Until the booking database is
+   connected, the places left are simulated here.
    ========================================================= */
 window.HubData = (function () {
 
@@ -547,10 +549,47 @@ window.HubData = (function () {
     return sessions;
   }
 
+  /* ---------- Sessions on one day ---------- */
+  // Every session on the given day, also past ones, sorted by time.
+  // isPast: it has already started, so it can be seen but not booked
+  function sessionsOnDate(date) {
+    const now = new Date();
+    const sessions = [];
+
+    events.forEach(function (event) {
+      // Services with no sessions at the moment, or not on this day of the week
+      if (event.day === null || date.getDay() !== event.day) {
+        return;
+      }
+
+      const timeParts = event.time.split(':');
+      const hours = Number(timeParts[0]);
+      const minutes = Number(timeParts[1]);
+      const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes);
+      const isoDate = toIsoDate(start);
+
+      sessions.push({
+        event: event,
+        start: start,
+        date: isoDate,
+        left: placesLeft(event, isoDate),
+        isPast: start < now
+      });
+    });
+
+    sessions.sort(function (a, b) {
+      return a.start - b.start;
+    });
+
+    return sessions;
+  }
+
   return {
     categories: categories,
     places: places,
     events: events,
-    upcomingSessions: upcomingSessions
+    toIsoDate: toIsoDate,
+    upcomingSessions: upcomingSessions,
+    sessionsOnDate: sessionsOnDate
   };
 })();

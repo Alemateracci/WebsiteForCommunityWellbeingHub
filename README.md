@@ -6,7 +6,7 @@ A fully functional, accessible Community Wellbeing Hub website with service dire
 
 The Community Wellbeing Hub website gives local residents one place to find wellbeing services and community events, book a place, contact the Hub and find urgent help. It is designed for people of all ages and levels of digital confidence, is available in English, Polish and Ukrainian, and aims to meet WCAG 2.2 AA.
 
-**Status:** the front end is in development. The back end (Node.js, Express, SQLite) is not connected yet, so content comes from sample data in `backend/mock-data.js` and bookings are only simulated in the browser. Everything temporary is kept in `backend/`, so it can be replaced without changing the front end folder.
+**Status:** the front end is in development. The services and events come from `frontend/assets/js/mock-data.js`, which stays in the front end. The back end (Node.js, Express, SQLite) will only store the bookings, send the confirmation emails and handle the cancellation links. It is not connected yet, so bookings are only simulated in the browser.
 
 ## How the website is structured
 
@@ -16,7 +16,7 @@ frontend/
 ├── favicon.ico, favicon.svg, apple-touch-icon.png   site icon (Hub logo) for browser tabs and search results
 ├── assets/                shared files used by every page
 │   ├── css/               global.css, layout.css, fonts.css + one CSS file per page (document.css for text pages)
-│   ├── js/                layout.js, format.js (dates) + one script per page (if needed)
+│   ├── js/                layout.js, format.js (dates), mock-data.js (services and events) + one script per page (if needed)
 │   ├── fonts/             lora/ and nunito/ (self-hosted)
 │   └── images/            logo.svg, icons/ (Font Awesome SVG files), home/ (hero photo), about/ (About page photos), news/ (News photos), services/ (service photos)
 ├── en/                    English pages
@@ -25,8 +25,6 @@ frontend/
 │   └── services/index.html, events/index.html, …   one folder per page
 ├── pl/                    Polish pages (same structure)
 └── uk/                    Ukrainian pages (same structure)
-backend/                   back end (Node.js, Express, SQLite) – for now only temporary files
-└── mock-data.js           sample services and events used until the back end is built
 ```
 
 **Clean URLs.** Each page has its own folder with an `index.html` inside, so addresses look like `/frontend/en/services/` instead of `/frontend/en/services.html`. Links point to the folder. A server (Live Server, GitHub Pages or the back end) opens `index.html` automatically. When the site is opened straight from the files, `layout.js` adds `index.html` to these links so they still work. The home page and the error page are the only files directly in the language folder.

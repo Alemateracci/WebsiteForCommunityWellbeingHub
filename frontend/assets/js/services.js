@@ -1,7 +1,7 @@
 /* =========================================================
    services.js – Services page
-   Builds the service cards from the sample data (window.HubData in
-   backend/mock-data.js) and lets visitors:
+   Builds the service cards from the service data (window.HubData in
+   mock-data.js) and lets visitors:
    - search by words when Search is pressed; emptying the box shows
      every service again (also filled in from the home page, ?q=)
    - press one or more type pills; a pressed pill shows an x and
@@ -15,16 +15,16 @@
      and a link to its dates on the Events page (or to Contact when
      there are none, FR3)
    A type can also come from the address, e.g. ?category=family
-   Prototype: later the data comes from the back end instead.
+   The data stays in the front end; only bookings go to the back end.
    ========================================================= */
 (function () {
-  const tools = document.querySelector('[data-services-tools]');
+  const tools = document.querySelector('[data-finder]');
 
   if (!tools) {
     return;
   }
 
-  // Without the sample data there is nothing to show
+  // Without the data there is nothing to show
   if (!window.HubData) {
     return;
   }
@@ -55,8 +55,8 @@
 
   const list = document.querySelector('[data-services-list]');
   const template = document.querySelector('[data-card-template]');
-  const status = document.querySelector('[data-services-status]');
-  const emptyMessage = document.querySelector('[data-services-empty]');
+  const status = document.querySelector('[data-results-status]');
+  const emptyMessage = document.querySelector('[data-results-empty]');
   const clearEmptyButton = document.querySelector('[data-clear-empty]');
   const pagination = document.querySelector('[data-pagination]');
   const pageList = pagination.querySelector('[data-pages]');

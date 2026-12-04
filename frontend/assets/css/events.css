@@ -1,0 +1,652 @@
+/* =========================================================
+   events.css – Events page
+   List or calendar switch, date strip, month calendar, the day
+   panel and the event cards.
+   Search, pills, filter box and messages are in finder.css
+   (shared with Services).
+   ========================================================= */
+
+.events-layout {
+  display: grid;
+  gap: var(--space-4);
+
+  padding-block: var(--space-5) var(--space-6);
+}
+
+/* Filters on the left, list or calendar switch on the right */
+
+.finder-bar {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* List or calendar switch: two joined buttons, the pressed one filled */
+
+.view-switch {
+  display: grid;
+  justify-items: end;
+  gap: .4rem;
+}
+
+.view-switch__buttons {
+  display: flex;
+}
+
+.view-switch__button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+
+  min-height: var(--target);
+  padding: 0 1.1rem;
+
+  font: inherit;
+  font-weight: 700;
+
+  color: var(--teal-800);
+  background: var(--white);
+  border: 2px solid var(--teal-700);
+
+  cursor: pointer;
+}
+
+.view-switch__button:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.view-switch__button:last-child {
+  margin-left: -2px;
+
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.view-switch__button:hover {
+  background: var(--teal-50);
+}
+
+.view-switch__button[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--teal-700);
+}
+
+.view-switch__button:focus-visible {
+  position: relative;
+  z-index: 1;
+
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Teal icon normally, white icon on the pressed button */
+
+.view-switch__icon--on,
+.view-switch__button[aria-pressed="true"] .view-switch__icon {
+  display: none;
+}
+
+.view-switch__button[aria-pressed="true"] .view-switch__icon--on {
+  display: block;
+}
+
+/* Day chooser and day panel: one above the other in the list view,
+   side by side in the calendar view */
+
+.events-view {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.events-view[hidden] {
+  display: none;
+}
+
+.events-view--calendar {
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  align-items: start;
+}
+
+.events-picker {
+  min-width: 0;
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+/* Shared: round arrow buttons and the "Go to today" link button */
+
+.date-strip__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+
+  width: var(--target);
+  height: var(--target);
+
+  background: var(--white);
+  border: 2px solid var(--field-border);
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.date-strip__arrow:hover {
+  background: var(--teal-50);
+}
+
+.date-strip__arrow:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.date-strip__today {
+  min-height: var(--target);
+  padding: 0 .5rem;
+
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+
+  color: var(--teal-700);
+  background: none;
+  border: 0;
+
+  cursor: pointer;
+}
+
+/* Date strip */
+
+.date-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+
+  margin-bottom: var(--space-1);
+}
+
+.date-strip__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.date-strip__days {
+  position: relative;
+
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+
+  min-width: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.date-strip__days li {
+  max-width: none;
+}
+
+.date-strip__day {
+  display: grid;
+  justify-items: center;
+  gap: .1rem;
+
+  width: 100%;
+  min-height: 6rem;
+  padding: .5rem .25rem;
+
+  font: inherit;
+  line-height: 1.2;
+
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+
+  cursor: pointer;
+}
+
+.date-strip__day:hover {
+  border-color: var(--teal-700);
+}
+
+.date-strip__weekday,
+.date-strip__month {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.date-strip__number {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Number of events: a small round badge, empty days show a dash */
+
+.date-strip__count,
+.calendar__count {
+  min-width: 1.5rem;
+  padding: 0 .35rem;
+
+  font-size: .8rem;
+  font-weight: 800;
+  text-align: center;
+
+  color: var(--teal-800);
+  background: var(--teal-50);
+  border-radius: 999px;
+}
+
+.date-strip__day:not(.has-events) .date-strip__count,
+.calendar__day:not(.has-events) .calendar__count {
+  visibility: hidden;
+}
+
+/* Today, past days and the chosen day (strip and calendar) */
+
+.date-strip__day[aria-current="date"],
+.calendar__day[aria-current="date"] {
+  border-color: var(--teal-700);
+  border-style: dashed;
+}
+
+.date-strip__day.is-past,
+.calendar__day.is-past {
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.date-strip__day[aria-pressed="true"],
+.calendar__day[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--teal-700);
+  border-style: solid;
+  border-color: var(--teal-700);
+}
+
+.date-strip__day[aria-pressed="true"] .date-strip__count,
+.calendar__day[aria-pressed="true"] .calendar__count {
+  color: var(--teal-800);
+  background: var(--white);
+}
+
+.date-strip__day:disabled,
+.calendar__day:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.date-strip__day:focus-visible,
+.calendar__day:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Month calendar */
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+
+  margin-bottom: var(--space-2);
+}
+
+.calendar__title {
+  font-size: var(--text-h3);
+  text-align: center;
+}
+
+.calendar__grid {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.calendar__grid th {
+  padding-bottom: .25rem;
+
+  font-size: var(--text-small);
+  font-weight: 700;
+
+  color: var(--muted);
+}
+
+.calendar__grid td {
+  padding: 0;
+}
+
+.calendar__day {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .15rem;
+
+  width: 100%;
+  min-height: var(--target);
+  aspect-ratio: 1;
+  padding: .2rem 0;
+
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.1;
+
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+
+  cursor: pointer;
+}
+
+.calendar__day:hover {
+  border-color: var(--teal-700);
+}
+
+.calendar .date-strip__today {
+  margin-top: var(--space-1);
+}
+
+/* Day panel */
+
+.day-panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+
+  min-width: 0;
+}
+
+.day-panel__title {
+  font-size: var(--text-h2);
+}
+
+.day-panel__title:focus {
+  outline: none;
+}
+
+.day-panel__title:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.day-panel .results-status {
+  margin: 0;
+}
+
+.day-panel__past {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+
+  padding: var(--space-2);
+
+  background: var(--sand);
+  border-left: 6px solid var(--muted);
+  border-radius: var(--radius-sm);
+}
+
+.day-panel__past[hidden] {
+  display: none;
+}
+
+.day-panel__past .icon {
+  flex: none;
+  margin-top: .15em;
+}
+
+/* Event cards */
+
+.event-list {
+  display: grid;
+  gap: var(--space-2);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+.event-list[hidden] {
+  display: none;
+}
+
+.event-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+
+  max-width: none;
+
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+/* Events that have already happened: grey card, grey text and
+   grey icons, so they stand out from events that can be booked */
+
+.event-item.is-past {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--line) 50%, var(--white));
+  border: 2px solid var(--line);
+  border-left: 6px solid var(--muted);
+  box-shadow: none;
+}
+
+.event-item.is-past .event-item__title,
+.event-item.is-past .event-facts dt {
+  color: var(--muted);
+}
+
+.event-item.is-past .service-tag {
+  color: var(--ink);
+  background: var(--line);
+}
+
+.event-item.is-past .icon {
+  filter: grayscale(1);
+  opacity: .7;
+}
+
+.event-item__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+
+  min-width: 0;
+}
+
+.service-tag {
+  padding: .15rem .6rem;
+
+  font-size: var(--text-small);
+  font-weight: 800;
+
+  color: var(--teal-800);
+  background: var(--teal-50);
+  border-radius: 999px;
+}
+
+.event-item__title {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+/* Facts: icon and label on the left, answer on the right */
+
+.event-facts {
+  display: grid;
+  justify-self: stretch;
+  gap: .4rem;
+
+  margin: var(--space-1) 0 0;
+}
+
+.event-facts__row {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.event-facts dt {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+
+  font-weight: 800;
+}
+
+.event-facts dt .icon {
+  flex: none;
+  margin-top: .15em;
+}
+
+.event-facts dd {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Places left and the Book button */
+
+.event-item__action {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+
+  text-align: right;
+}
+
+.event-item__places {
+  font-weight: 800;
+
+  color: var(--teal-800);
+}
+
+.event-item__places--closed {
+  padding: .2rem .7rem;
+
+  color: var(--ink);
+  background: var(--sand);
+  border-radius: 999px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 60rem) {
+  .events-view--calendar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .events-view--calendar .events-picker {
+    width: 100%;
+    max-width: 30rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .event-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .event-item__action {
+    justify-items: start;
+
+    text-align: left;
+  }
+}
+
+@media (max-width: 36rem) {
+  .finder-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .view-switch {
+    justify-items: stretch;
+  }
+
+  .view-switch__button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .events-picker {
+    padding: var(--space-2);
+  }
+
+  /* Phones: the days use the full width and scroll sideways (the
+     chosen day is kept in view); the arrows sit underneath */
+  .date-strip__row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .date-strip__days {
+    display: flex;
+    flex-basis: 100%;
+    gap: .35rem;
+
+    padding: 5px;
+    margin: -5px;
+    overflow-x: auto;
+
+    scrollbar-color: var(--field-border) transparent;
+    scrollbar-width: thin;
+  }
+
+  .date-strip__days li {
+    flex: 0 0 3.6rem;
+  }
+
+  .date-strip__day {
+    min-height: 5.5rem;
+  }
+
+  .date-strip__row .date-strip__arrow:first-child {
+    order: 1;
+  }
+
+  .date-strip__row .date-strip__arrow:last-child {
+    order: 2;
+  }
+
+  .calendar__grid {
+    border-spacing: 2px;
+  }
+
+  .event-item {
+    padding: var(--space-2);
+  }
+
+  .event-facts__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .event-item__action .btn {
+    width: 100%;
+  }
+}
+
+/* Very narrow phones: the list and calendar buttons show text only */
+
+@media (max-width: 22rem) {
+  .view-switch__button {
+    padding-inline: .5rem;
+  }
+
+  .view-switch__button .icon {
+    display: none !important;
+  }
+}

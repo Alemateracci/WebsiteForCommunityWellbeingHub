@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Events page (Ukrainian version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: events – choose a day on the date strip or the month calendar and see what is on, with search, type pills and filters; each event links to the booking form. Events come from assets/js/mock-data.js.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + finder.css, events.css.
 -->
 <html lang="uk" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Події – Community Wellbeing Hub</title>
-    <meta name="description" content="Події – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="Дати й час усіх безкоштовних подій у Community Wellbeing Hub у Вроцлаві. Оберіть день, перегляньте, що відбувається, і забронюйте місце.">
     <link rel="alternate" hreflang="en" href="../../en/events/">
     <link rel="alternate" hreflang="pl" href="../../pl/wydarzenia/">
     <link rel="alternate" hreflang="uk" href="../../uk/podii/">
@@ -25,8 +24,13 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/finder.css">
+    <link rel="stylesheet" href="../../assets/css/events.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
+    <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/events.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +81,218 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
-          <ol>
-            <li><a href="../">Головна</a></li>
-            <li><span aria-current="page">Події</span></li>
-          </ol>
-        </nav>
-        <h1>Події</h1>
-        <p>Ця сторінка в розробці. Заголовок, меню та нижній колонтитул уже працюють, тож можна перевірити посилання.</p>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+            <ol>
+              <li><a href="../">Головна</a></li>
+              <li><span aria-current="page">Події</span></li>
+            </ol>
+          </nav>
+          <h1>Події</h1>
+          <p class="page-head__intro">Подія – це конкретні дата й час послуги. Оберіть день, перегляньте, що відбувається, і забронюйте місце. Усе безкоштовно.</p>
+        </div>
+      </div>
+      <div class="container events-layout">
+        <noscript>
+          <p class="results-noscript">Для календаря подій потрібен JavaScript. Увімкніть його, перегляньте <a href="../posluhy/">послуги</a> або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+        </noscript>
+        <!-- Search, type pills, filters and the list/calendar switch (need JavaScript, so hidden until the script runs).
+       The data-text lines are read by events.js; {n}, {name} and {day} are replaced. -->
+        <div class="finder" hidden data-finder data-lang="uk" data-booking-url="../broniuvannia/" data-text-remove="Прибрати фільтр" data-text-service-pill="Послуга: {name}" data-text-today="Сьогодні" data-text-count-one="{n} подія" data-text-count-few="{n} події" data-text-count-many="{n} подій" data-text-count-none="немає подій" data-text-next-day="Найближчий день із подіями: {day}" data-text-minutes="{n} хв" data-text-free="Безкоштовно" data-text-step-free-yes="Доступ без сходів" data-text-step-free-no="Лише сходи – запитайте, якщо потрібна допомога" data-text-places-available="Є вільні місця" data-text-booked-out="Місць немає" data-text-finished="Завершено" data-text-book-for="на {name}">
+          <!-- Search: the same search bar as on the home page. Results change when Search is pressed,
+         and every event shows again when the box is emptied. -->
+          <form class="search-form finder__search" role="search" data-search-form>
+            <label for="events-q">Що ви шукаєте?</label>
+            <input class="input" id="events-q" name="q" type="search" placeholder="напр. йога, прогулянка, кава" data-search-input>
+            <button class="btn btn--primary" type="submit"><img class="icon" src="../../assets/images/icons/search-white.svg" alt="" width="20" height="20">Шукати</button>
+          </form>
+          <!-- Type pills in one row: press one or more; a pressed pill shows an x and pressing it again removes it -->
+          <div class="finder-chips" role="group" aria-labelledby="events-chips-label">
+            <p class="field__label" id="events-chips-label">Тип події (оберіть один або кілька)</p>
+            <ul class="finder-chips__list">
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="wellbeing">Психічне здоров’я<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="active">Фізична активність<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="family">Сім’я<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="learning">Навчання та мова<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="health">Перевірка здоров’я<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="social">Зустрічі<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+            </ul>
+          </div>
+          <!-- Filters on the left (button + pills for the filters in use), list or calendar on the right -->
+          <div class="finder-bar">
+            <div class="finder-bar__filters">
+              <button class="btn btn--secondary finder-bar__toggle" type="button" aria-expanded="false" aria-controls="events-filter-panel" data-filter-toggle>
+                <img class="icon" src="../../assets/images/icons/filter.svg" alt="" width="20" height="20">
+                <span>Фільтри<span data-filter-count></span></span>
+                <img class="icon finder-bar__chevron" src="../../assets/images/icons/chevron.svg" alt="" width="16" height="16">
+              </button>
+              <!-- Filters in use (including the service chosen on the Services page): one pill each; its x button removes just that filter -->
+              <div class="finder-active" hidden data-active-filters>
+                <p class="finder-active__label" id="events-active-label">Вибрані фільтри:</p>
+                <ul class="finder-active__list" aria-labelledby="events-active-label" data-active-list></ul>
+                <button class="finder-active__clear" type="button" data-clear-all>Очистити фільтри</button>
+              </div>
+            </div>
+            <!-- List or calendar: two buttons, the pressed one is the view shown -->
+            <div class="view-switch" role="group" aria-labelledby="events-view-label">
+              <p class="field__label" id="events-view-label">Показати як</p>
+              <div class="view-switch__buttons">
+                <button class="view-switch__button" type="button" aria-pressed="true" data-view="list">
+                  <img class="icon view-switch__icon" src="../../assets/images/icons/list.svg" alt="" width="20" height="20"><img class="icon view-switch__icon--on" src="../../assets/images/icons/list-white.svg" alt="" width="20" height="20">Список </button>
+                <button class="view-switch__button" type="button" aria-pressed="false" data-view="calendar">
+                  <img class="icon view-switch__icon" src="../../assets/images/icons/calendar.svg" alt="" width="20" height="20"><img class="icon view-switch__icon--on" src="../../assets/images/icons/calendar-white.svg" alt="" width="20" height="20">Календар </button>
+              </div>
+            </div>
+          </div>
+          <!-- Filter box: type (same as the pills above), place, free places and step-free access -->
+          <div class="finder-filters" id="events-filter-panel" role="group" aria-label="Фільтрувати події" hidden data-filter-panel>
+            <fieldset class="finder-filters__types">
+              <legend class="field__label">Тип події</legend>
+              <div class="finder-filters__checks">
+                <label class="check finder-filters__type">
+                  <input type="checkbox" value="wellbeing" data-type-check>
+                  <span>Психічне здоров’я</span>
+                </label>
+                <label class="check finder-filters__type">
+                  <input type="checkbox" value="active" data-type-check>
+                  <span>Фізична активність</span>
+                </label>
+                <label class="check finder-filters__type">
+                  <input type="checkbox" value="family" data-type-check>
+                  <span>Сім’я</span>
+                </label>
+                <label class="check finder-filters__type">
+                  <input type="checkbox" value="learning" data-type-check>
+                  <span>Навчання та мова</span>
+                </label>
+                <label class="check finder-filters__type">
+                  <input type="checkbox" value="health" data-type-check>
+                  <span>Перевірка здоров’я</span>
+                </label>
+                <label class="check finder-filters__type">
+                  <input type="checkbox" value="social" data-type-check>
+                  <span>Зустрічі</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="finder-filters__row">
+              <div class="field">
+                <label class="field__label" for="events-place">Місце</label>
+                <select class="input" id="events-place" data-filter-place>
+                  <option value="">Усі місця</option>
+                  <option value="hall">Спільна зала, перший поверх Hub</option>
+                  <option value="room2">Кімната 2, другий поверх Hub</option>
+                  <option value="kitchen">Кухня Hub, перший поверх</option>
+                  <option value="park">Парк Щитницький, головний вхід</option>
+                </select>
+              </div>
+              <label class="check finder-filters__check">
+                <input type="checkbox" data-filter-places-left>
+                <span>Лише з вільними місцями</span>
+              </label>
+              <label class="check finder-filters__check">
+                <input type="checkbox" data-filter-step-free>
+                <span>Лише без сходів</span>
+              </label>
+            </div>
+            <div class="finder-filters__actions">
+              <button class="btn btn--primary" type="button" data-show-results>Показати результати</button>
+              <button class="btn btn--secondary" type="button" data-clear>Очистити фільтри</button>
+            </div>
+          </div>
+        </div>
+        <!-- Choosing a day: the date strip (list view) or the month calendar (calendar view) -->
+        <div class="events-view" hidden data-events-view>
+          <div class="events-picker">
+            <!-- Date strip: 7 days with today in the middle; the arrows move a week back or forward -->
+            <div class="date-strip" role="group" aria-labelledby="events-strip-label" data-strip>
+              <div class="date-strip__head">
+                <p class="field__label" id="events-strip-label">Оберіть день</p>
+                <button class="date-strip__today" type="button" data-go-today>Повернутися до сьогодні</button>
+              </div>
+              <div class="date-strip__row">
+                <button class="date-strip__arrow" type="button" data-strip-prev>
+                  <img class="icon" src="../../assets/images/icons/chevron-left.svg" alt="" width="20" height="20"><span class="visually-hidden">Попередні дні</span>
+                </button>
+                <ul class="date-strip__days" data-strip-days></ul>
+                <button class="date-strip__arrow" type="button" data-strip-next>
+                  <img class="icon" src="../../assets/images/icons/chevron-right.svg" alt="" width="20" height="20"><span class="visually-hidden">Наступні дні</span>
+                </button>
+              </div>
+            </div>
+            <!-- Month calendar: a table of day buttons, Monday first -->
+            <div class="calendar" hidden data-calendar>
+              <div class="calendar__head">
+                <button class="date-strip__arrow" type="button" data-month-prev>
+                  <img class="icon" src="../../assets/images/icons/chevron-left.svg" alt="" width="20" height="20"><span class="visually-hidden">Попередній місяць</span>
+                </button>
+                <h2 class="calendar__title" id="events-month" aria-live="polite" data-month-title>Календар</h2>
+                <button class="date-strip__arrow" type="button" data-month-next>
+                  <img class="icon" src="../../assets/images/icons/chevron-right.svg" alt="" width="20" height="20"><span class="visually-hidden">Наступний місяць</span>
+                </button>
+              </div>
+              <table class="calendar__grid" aria-labelledby="events-month">
+                <thead>
+                  <tr data-weekdays></tr>
+                </thead>
+                <tbody data-month-days></tbody>
+              </table>
+              <button class="date-strip__today" type="button" data-go-today>Повернутися до сьогодні</button>
+            </div>
+          </div>
+          <!-- Day panel: the events on the chosen day -->
+          <section class="day-panel" aria-labelledby="events-day-title">
+            <h2 class="day-panel__title" id="events-day-title" tabindex="-1" data-day-title>Події</h2>
+            <p class="results-status" role="status" aria-live="polite" data-results-status></p>
+            <p class="day-panel__past" hidden data-past-note><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20"><span>Цей день уже минув. Можна переглянути, що відбувалося, але записатися не можна.</span></p>
+            <ul class="event-list" data-event-list></ul>
+            <!-- Shown when there is nothing on the chosen day -->
+            <div class="results-empty" hidden data-results-empty>
+              <h3>Цього дня подій немає</h3>
+              <p hidden data-empty-filters>Пошук чи фільтри можуть приховувати деякі події. Приберіть категорію кнопкою x або очистьте фільтри.</p>
+              <button class="btn btn--secondary" type="button" hidden data-next-day></button>
+            </div>
+          </section>
+        </div>
+        <!-- One event: copied by events.js for every event on the chosen day -->
+        <template data-event-template>
+          <li class="event-item">
+            <div class="event-item__body">
+              <p class="service-tag" data-item-category></p>
+              <h3 class="event-item__title" data-item-title>Події</h3>
+              <p data-item-summary></p>
+              <dl class="event-facts">
+                <div class="event-facts__row">
+                  <dt><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">Коли</dt>
+                  <dd><time data-item-when></time></dd>
+                </div>
+                <div class="event-facts__row">
+                  <dt><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20">Де</dt>
+                  <dd data-item-place></dd>
+                </div>
+                <div class="event-facts__row">
+                  <dt><img class="icon" src="../../assets/images/icons/coins.svg" alt="" width="20" height="20">Вартість</dt>
+                  <dd data-item-cost></dd>
+                </div>
+                <div class="event-facts__row">
+                  <dt><img class="icon" src="../../assets/images/icons/accessible.svg" alt="" width="20" height="20">Доступ</dt>
+                  <dd data-item-access></dd>
+                </div>
+                <div class="event-facts__row">
+                  <dt><img class="icon" src="../../assets/images/icons/bag.svg" alt="" width="20" height="20">Візьміть</dt>
+                  <dd data-item-bring></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="event-item__action">
+              <p class="event-item__places" data-item-places></p>
+              <a class="btn btn--primary" href="../broniuvannia/" data-item-book>Забронювати місце<span class="visually-hidden" data-item-book-name></span></a>
+            </div>
+          </li>
+        </template>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

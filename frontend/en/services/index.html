@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Services page (English version)
-  Purpose: service directory – search, type chips, filters, sorting and pages; each card opens a window with details and a link to the dates on the Events page. Cards come from backend/mock-data.js for now.
+  Purpose: service directory – search, type chips, filters, sorting and pages; each card opens a window with details and a link to the dates on the Events page. Cards come from assets/js/mock-data.js.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css + services.css.
+  the language switch links between them. Styles: global.css + layout.css + finder.css, services.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -24,10 +24,11 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
+    <link rel="stylesheet" href="../../assets/css/finder.css">
     <link rel="stylesheet" href="../../assets/css/services.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links), temporary sample data from the back end folder and page scripts -->
+    <!-- Scripts: shared behaviour (menu, larger text, links), service and event data and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
-    <script src="../../../backend/mock-data.js" defer></script>
+    <script src="../../assets/js/mock-data.js" defer></script>
     <script src="../../assets/js/services.js" defer></script>
   </head>
   <body>
@@ -95,22 +96,22 @@
       </div>
       <div class="container services-layout">
         <noscript>
-          <p class="services-noscript">The list of services needs JavaScript. Please turn it on, see the <a href="../events/">events page</a>, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+          <p class="results-noscript">The list of services needs JavaScript. Please turn it on, see the <a href="../events/">events page</a>, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
         </noscript>
         <!-- Search, type pills, sorting, filters button and filter box (need JavaScript, so hidden until the script runs).
        The text lines are read by services.js; {from}, {to}, {total}, {page}, {count} and {n} are replaced. -->
-        <div class="services-tools" hidden data-services-tools data-lang="en" data-events-url="../events/" data-images-url="../../assets/images/" data-showing="Showing {from}–{to} of {total} services" data-page-label="Page" data-page-of="Page {page} of {count}" data-step-free-yes="Step-free access" data-step-free-no="Stairs only – ask us if you need help" data-minutes="{n} minutes">
+        <div class="finder" hidden data-finder data-lang="en" data-events-url="../events/" data-images-url="../../assets/images/" data-showing="Showing {from}–{to} of {total} services" data-page-label="Page" data-page-of="Page {page} of {count}" data-step-free-yes="Step-free access" data-step-free-no="Stairs only – ask us if you need help" data-minutes="{n} minutes">
           <!-- Search: the same search bar as on the home page (also filled in from it, ?q=).
          Results change when Search is pressed, and go back to all services when the box is emptied. -->
-          <form class="search-form services-search" role="search" data-search-form>
+          <form class="search-form finder__search" role="search" data-search-form>
             <label for="services-q">What are you looking for?</label>
             <input class="input" id="services-q" name="q" type="search" placeholder="e.g. yoga, family, Polish" data-search-input>
             <button class="btn btn--primary" type="submit"><img class="icon" src="../../assets/images/icons/search-white.svg" alt="" width="20" height="20">Search</button>
           </form>
           <!-- Type pills in one row: press one or more; a pressed pill shows an x and pressing it again removes it -->
-          <div class="services-chips" role="group" aria-labelledby="services-chips-label">
-            <p class="field__label" id="services-chips-label">Type of service (choose one or more)</p>
-            <ul class="services-chips__list">
+          <div class="finder-chips" role="group" aria-labelledby="finder-chips-label">
+            <p class="field__label" id="finder-chips-label">Type of service (choose one or more)</p>
+            <ul class="finder-chips__list">
               <li><button class="chip" type="button" aria-pressed="false" data-chip="wellbeing">Mental wellbeing<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
               <li><button class="chip" type="button" aria-pressed="false" data-chip="active">Staying active<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
               <li><button class="chip" type="button" aria-pressed="false" data-chip="family">Family<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
@@ -120,23 +121,23 @@
             </ul>
           </div>
           <!-- Filters on the left (button + pills for the filters in use), sorting on the right -->
-          <div class="services-bar">
-            <div class="services-bar__filters">
-              <button class="btn btn--secondary services-bar__toggle" type="button" aria-expanded="false" aria-controls="services-filter-panel" data-filter-toggle>
+          <div class="finder-bar">
+            <div class="finder-bar__filters">
+              <button class="btn btn--secondary finder-bar__toggle" type="button" aria-expanded="false" aria-controls="services-filter-panel" data-filter-toggle>
                 <img class="icon" src="../../assets/images/icons/filter.svg" alt="" width="20" height="20">
                 <span>Filters<span data-filter-count></span></span>
-                <img class="icon services-bar__chevron" src="../../assets/images/icons/chevron.svg" alt="" width="16" height="16">
+                <img class="icon finder-bar__chevron" src="../../assets/images/icons/chevron.svg" alt="" width="16" height="16">
               </button>
               <!-- Place, length and step-free in use: one pill each; its x button removes just that filter (types show as the pressed pills above) -->
-              <div class="services-active" hidden data-active-filters>
-                <p class="services-active__label" id="services-active-label">Active filters:</p>
-                <ul class="services-active__list" aria-labelledby="services-active-label" data-active-list></ul>
-                <button class="services-active__clear" type="button" data-clear-all>Clear filters</button>
+              <div class="finder-active" hidden data-active-filters>
+                <p class="finder-active__label" id="finder-active-label">Active filters:</p>
+                <ul class="finder-active__list" aria-labelledby="finder-active-label" data-active-list></ul>
+                <button class="finder-active__clear" type="button" data-clear-all>Clear filters</button>
               </div>
             </div>
-            <div class="field services-sort">
-              <label class="field__label" for="services-sort">Sort by</label>
-              <select class="input" id="services-sort" data-sort>
+            <div class="field finder-sort">
+              <label class="field__label" for="finder-sort">Sort by</label>
+              <select class="input" id="finder-sort" data-sort>
                 <option value="name">Name (A to Z)</option>
                 <option value="za">Name (Z to A)</option>
                 <option value="short">Length (shortest first)</option>
@@ -145,37 +146,37 @@
             </div>
           </div>
           <!-- Filter box: type (same as the pills above), place, length and step-free access -->
-          <div class="services-filters" id="services-filter-panel" role="group" aria-label="Filter services" hidden data-filter-panel data-remove-label="Remove filter">
-            <fieldset class="services-filters__types">
+          <div class="finder-filters" id="services-filter-panel" role="group" aria-label="Filter services" hidden data-filter-panel data-remove-label="Remove filter">
+            <fieldset class="finder-filters__types">
               <legend class="field__label">Type of service</legend>
-              <div class="services-filters__checks">
-                <label class="check services-filters__type">
+              <div class="finder-filters__checks">
+                <label class="check finder-filters__type">
                   <input type="checkbox" value="wellbeing" data-type-check>
                   <span>Mental wellbeing</span>
                 </label>
-                <label class="check services-filters__type">
+                <label class="check finder-filters__type">
                   <input type="checkbox" value="active" data-type-check>
                   <span>Staying active</span>
                 </label>
-                <label class="check services-filters__type">
+                <label class="check finder-filters__type">
                   <input type="checkbox" value="family" data-type-check>
                   <span>Family</span>
                 </label>
-                <label class="check services-filters__type">
+                <label class="check finder-filters__type">
                   <input type="checkbox" value="learning" data-type-check>
                   <span>Learning and language</span>
                 </label>
-                <label class="check services-filters__type">
+                <label class="check finder-filters__type">
                   <input type="checkbox" value="health" data-type-check>
                   <span>Health checks</span>
                 </label>
-                <label class="check services-filters__type">
+                <label class="check finder-filters__type">
                   <input type="checkbox" value="social" data-type-check>
                   <span>Meeting people</span>
                 </label>
               </div>
             </fieldset>
-            <div class="services-filters__row">
+            <div class="finder-filters__row">
               <div class="field">
                 <label class="field__label" for="services-place">Place</label>
                 <select class="input" id="services-place" data-filter-place>
@@ -195,21 +196,21 @@
                   <option value="long">Over 2 hours</option>
                 </select>
               </div>
-              <label class="check services-filters__check">
+              <label class="check finder-filters__check">
                 <input type="checkbox" data-filter-step-free>
                 <span>Step-free access only</span>
               </label>
             </div>
-            <div class="services-filters__actions">
+            <div class="finder-filters__actions">
               <button class="btn btn--primary" type="button" data-show-results>Show results</button>
               <button class="btn btn--secondary" type="button" data-clear>Clear filters</button>
             </div>
           </div>
         </div>
         <!-- Number of services shown, read out by screen readers when it changes -->
-        <p class="services-status" role="status" aria-live="polite" data-services-status></p>
+        <p class="results-status" role="status" aria-live="polite" data-results-status></p>
         <!-- Shown when no service matches the search and filters -->
-        <div class="services-empty" hidden data-services-empty>
+        <div class="results-empty" hidden data-results-empty>
           <h2>No services found</h2>
           <p>Nothing matches your search and filters. You could:</p>
           <ul>
@@ -220,7 +221,7 @@
           <button class="btn btn--secondary" type="button" data-clear-empty>Clear search and filters</button>
           <p>Still not sure? <a href="../contact/">Contact us</a> and we will help you find the right service.</p>
         </div>
-        <!-- The services: cards are made by services.js from the sample data (backend/mock-data.js) -->
+        <!-- The services: cards are made by services.js from the service data (assets/js/mock-data.js) -->
         <ul class="services-grid" data-services-list></ul>
         <!-- Pages: shown when there are more than 9 services -->
         <nav class="pagination" aria-label="Service pages" hidden data-pagination>

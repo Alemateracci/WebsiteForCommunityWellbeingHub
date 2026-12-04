@@ -1,7 +1,7 @@
 /* =========================================================
    home.js – Home page
    Fills the "Coming up this week" row with the next three
-   sessions from the sample data (backend/mock-data.js).
+   sessions from the service data (mock-data.js).
    Without JavaScript, the link to the events page is still there.
    ========================================================= */
 (function () {
@@ -23,7 +23,7 @@
   /* ---------- Text in each language ---------- */
   const translations = {
     en: {
-      placesLeft: 'places left',
+      placesAvailable: 'Places available',
       full: 'Booked out',
       book: 'Book',
       otherDates: 'See other dates',
@@ -32,7 +32,7 @@
       noEvents: 'No events in the next few days.'
     },
     pl: {
-      placesLeft: 'wolnych miejsc',
+      placesAvailable: 'Wolne miejsca',
       full: 'Brak miejsc',
       book: 'Zarezerwuj',
       otherDates: 'Zobacz inne terminy',
@@ -41,7 +41,7 @@
       noEvents: 'Brak wydarzeń w najbliższych dniach.'
     },
     uk: {
-      placesLeft: 'вільних місць',
+      placesAvailable: 'Є вільні місця',
       full: 'Місць немає',
       book: 'Забронювати',
       otherDates: 'Інші дати',
@@ -96,7 +96,7 @@
       return `<p class="event-card__places is-full">${text.full} · ${text.free}</p>`;
     }
 
-    return `<p class="event-card__places">${session.left} ${text.placesLeft} · ${text.free}</p>`;
+    return `<p class="event-card__places">${text.placesAvailable} · ${text.free}</p>`;
   }
 
   /* ---------- One card for each session ---------- */

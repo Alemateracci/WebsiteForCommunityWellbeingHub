@@ -1,0 +1,330 @@
+/* =========================================================
+   finder.css – search and filter area (Services and Events)
+   Search bar, type pills in one row, filters button with the pills
+   for filters in use, the filter box, the results line and the
+   "nothing found" message.
+   ========================================================= */
+
+.results-noscript {
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+/* Search, chips and filter box together in one white box */
+
+.finder {
+  display: grid;
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+/* Search: the shared search form (global.css), using the full box width */
+
+.finder__search {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.finder__search .input,
+.finder__search .btn {
+  height: 3.25rem;
+}
+
+/* Type pills: all in one row; on narrow screens the row scrolls sideways */
+
+.finder-chips {
+  display: grid;
+  gap: .6rem;
+
+  padding-top: var(--space-3);
+
+  border-top: 1px solid var(--line);
+}
+
+.finder-chips__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+
+  /* Room for the focus outline inside the scrolling row */
+  padding: 5px;
+  margin: -5px;
+  overflow-x: auto;
+
+  list-style: none;
+
+  /* A thin scroll bar shows there are more pills to the side */
+  scrollbar-color: var(--field-border) transparent;
+  scrollbar-width: thin;
+}
+
+.finder-chips__list li {
+  flex: none;
+}
+
+.finder-chips .chip {
+  white-space: nowrap;
+}
+
+/* Filters on the left, sorting on the right */
+
+.finder-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.finder-bar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+
+  min-width: 0;
+}
+
+.finder-bar__toggle {
+  gap: .5rem;
+}
+
+.finder-bar__chevron {
+  transition: transform .15s ease;
+}
+
+.finder-bar__toggle[aria-expanded="true"] .finder-bar__chevron {
+  transform: rotate(180deg);
+}
+
+.finder-sort {
+  gap: .4rem;
+}
+
+.finder-sort .input {
+  height: 3.25rem;
+}
+
+.finder-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+
+  min-width: 0;
+}
+
+.finder-active[hidden] {
+  display: none;
+}
+
+.finder-active__label {
+  font-weight: 700;
+}
+
+.finder-active__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+/* A pill in use: filled in, with an x that removes it */
+
+.chip--remove {
+  color: var(--white);
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+}
+
+.chip--remove .icon {
+  display: block;
+}
+
+.chip--remove:hover {
+  background: var(--teal-800);
+  border-color: var(--teal-800);
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.finder-active__clear {
+  min-height: 44px;
+  padding: 0 .5rem;
+
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+
+  color: var(--teal-700);
+  background: none;
+  border: 0;
+
+  cursor: pointer;
+}
+
+/* Filter box: types, place, length, step-free and the two buttons */
+
+.finder-filters {
+  display: grid;
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.finder-filters[hidden] {
+  display: none;
+}
+
+.finder-filters__types {
+  display: grid;
+  gap: .6rem;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.finder-filters__types legend {
+  margin-bottom: .6rem;
+}
+
+.finder-filters__checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem var(--space-3);
+}
+
+.finder-filters__type {
+  font-size: var(--text-base);
+}
+
+.finder-filters__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 18rem)) auto;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.finder-filters__row .field {
+  gap: .4rem;
+}
+
+.finder-filters .input {
+  height: 3.25rem;
+}
+
+.finder-filters__check {
+  align-items: center;
+
+  min-height: 3.25rem;
+
+  font-size: var(--text-base);
+}
+
+.finder-filters__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Number of results shown */
+
+.results-status {
+  min-height: 1.5em;
+  margin-block: var(--space-3) var(--space-2);
+
+  font-weight: 700;
+
+  color: var(--muted);
+}
+
+/* Nothing found */
+
+.results-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+.results-empty h2 {
+  font-size: var(--text-h3);
+}
+
+.results-empty ul {
+  display: grid;
+  gap: .25rem;
+
+  padding-left: 1.25rem;
+}
+
+.results-empty .btn {
+  margin-block: var(--space-1);
+}
+
+/* Smaller screens */
+
+@media (max-width: 60rem) {
+  .finder-filters__checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finder-filters__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .finder {
+    padding: var(--space-2);
+  }
+
+  .finder-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finder-bar__toggle {
+    width: 100%;
+  }
+
+  .finder-filters {
+    padding: var(--space-2);
+  }
+
+  .finder-filters__checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finder-filters__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finder-filters__actions .btn {
+    width: 100%;
+  }
+}
