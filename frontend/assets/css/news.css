@@ -1,6 +1,7 @@
 /* =========================================================
    news.css – News page
-   Filter bar, story cards, no-results message and page buttons.
+   Filter bar, story cards, no-results message and story window.
+   Page buttons are in layout.css (shared with Services).
    ========================================================= */
 
 .news-layout {
@@ -292,53 +293,6 @@
 
 body:has(.news-dialog[open]) {
   overflow: hidden;
-}
-
-/* Page buttons */
-
-.pagination {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-
-  margin-top: var(--space-5);
-}
-
-.pagination__pages {
-  display: flex;
-  gap: var(--space-1);
-  padding: 0;
-  list-style: none;
-}
-
-.pagination__page {
-  min-width: var(--target);
-  min-height: var(--target);
-
-  font-weight: 800;
-
-  color: var(--teal-800);
-  background: var(--white);
-  border: 2px solid var(--teal-700);
-  border-radius: var(--radius-sm);
-
-  cursor: pointer;
-}
-
-.pagination__page:hover {
-  background: var(--teal-50);
-}
-
-.pagination__page[aria-current="page"] {
-  color: var(--white);
-  background: var(--teal-700);
-}
-
-.pagination .btn:disabled {
-  opacity: .45;
-  cursor: not-allowed;
 }
 
 /* Smaller screens */

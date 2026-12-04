@@ -539,6 +539,36 @@ textarea.input {
   border-color: var(--error);
 }
 
+/* ---- Search form (Home and Services) ---- */
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem var(--space-2);
+  align-items: stretch;
+
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.search-form label {
+  grid-column: 1 / -1;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-h3);
+}
+
+.search-form .btn .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+@media (max-width: 36rem) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---- Chips (filters) ---- */
 
 .chip {

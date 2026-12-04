@@ -66,33 +66,11 @@
   box-shadow: var(--shadow);
 }
 
-/* Search bar */
+/* Search bar (the search form itself is in global.css) */
 
 .home-search {
   padding-block: var(--space-4);
   background: var(--teal-50);
-}
-
-.search-form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: .5rem var(--space-2);
-  align-items: stretch;
-
-  max-width: 48rem;
-  margin-inline: auto;
-}
-
-.search-form label {
-  grid-column: 1 / -1;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: var(--text-h3);
-}
-
-.search-form .btn .icon {
-  width: 1.1em;
-  height: 1.1em;
 }
 
 /* Section headings */
@@ -359,9 +337,6 @@
   }
   .hero__actions .btn {
     width: 100%;
-  }
-  .search-form {
-    grid-template-columns: 1fr;
   }
   .task-grid, .compare-grid, .event-grid {
     grid-template-columns: 1fr;

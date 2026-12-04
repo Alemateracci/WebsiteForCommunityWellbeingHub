@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Services page (English version)
-  Purpose: temporary page (placeholder) until the real page is built.
+  Purpose: service directory – search, type chips, filters, sorting and pages; each card opens a window with details and a link to the dates on the Events page. Cards come from backend/mock-data.js for now.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
-  the language switch links between them. Styles: global.css + layout.css.
+  the language switch links between them. Styles: global.css + layout.css + services.css.
 -->
 <html lang="en" class="no-js">
   <head>
@@ -12,8 +12,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Services – Community Wellbeing Hub</title>
-    <meta name="description" content="Services – Community Wellbeing Hub">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="All free services at the Community Wellbeing Hub in Wrocław: exercise, mental wellbeing, family, language, health checks and meeting people.">
     <link rel="alternate" hreflang="en" href="../../en/services/">
     <link rel="alternate" hreflang="pl" href="../../pl/uslugi/">
     <link rel="alternate" hreflang="uk" href="../../uk/posluhy/">
@@ -25,8 +24,11 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css">
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="../../assets/css/layout.css">
-    <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
+    <link rel="stylesheet" href="../../assets/css/services.css">
+    <!-- Scripts: shared behaviour (menu, larger text, links), temporary sample data from the back end folder and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../../backend/mock-data.js" defer></script>
+    <script src="../../assets/js/services.js" defer></script>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen reader users jump past the menu (AR3) -->
@@ -77,17 +79,225 @@
     </section>
     <!-- ===== MAIN CONTENT (different on every page) ===== -->
     <main id="main" tabindex="-1">
-      <!-- Temporary content: page name only, replaced when the page is built -->
-      <div class="container page-placeholder">
-        <!-- Breadcrumbs: where this page is on the website (NFR20) -->
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../">Home</a></li>
-            <li><span aria-current="page">Services</span></li>
-          </ol>
+      <!-- Page heading: breadcrumbs, title and short introduction -->
+      <div class="page-head">
+        <div class="container">
+          <!-- Breadcrumbs: where this page is on the website (NFR20) -->
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><span aria-current="page">Services</span></li>
+            </ol>
+          </nav>
+          <h1>Our services</h1>
+          <p class="page-head__intro">A service is something the Hub offers every week. Choose one to see who it is for, where it happens and the dates you can book.</p>
+        </div>
+      </div>
+      <div class="container services-layout">
+        <noscript>
+          <p class="services-noscript">The list of services needs JavaScript. Please turn it on, see the <a href="../events/">events page</a>, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+        </noscript>
+        <!-- Search, type pills, sorting, filters button and filter box (need JavaScript, so hidden until the script runs).
+       The text lines are read by services.js; {from}, {to}, {total}, {page}, {count} and {n} are replaced. -->
+        <div class="services-tools" hidden data-services-tools data-lang="en" data-events-url="../events/" data-images-url="../../assets/images/" data-showing="Showing {from}–{to} of {total} services" data-page-label="Page" data-page-of="Page {page} of {count}" data-step-free-yes="Step-free access" data-step-free-no="Stairs only – ask us if you need help" data-minutes="{n} minutes">
+          <!-- Search: the same search bar as on the home page (also filled in from it, ?q=).
+         Results change when Search is pressed, and go back to all services when the box is emptied. -->
+          <form class="search-form services-search" role="search" data-search-form>
+            <label for="services-q">What are you looking for?</label>
+            <input class="input" id="services-q" name="q" type="search" placeholder="e.g. yoga, family, Polish" data-search-input>
+            <button class="btn btn--primary" type="submit"><img class="icon" src="../../assets/images/icons/search-white.svg" alt="" width="20" height="20">Search</button>
+          </form>
+          <!-- Type pills in one row: press one or more; a pressed pill shows an x and pressing it again removes it -->
+          <div class="services-chips" role="group" aria-labelledby="services-chips-label">
+            <p class="field__label" id="services-chips-label">Type of service (choose one or more)</p>
+            <ul class="services-chips__list">
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="wellbeing">Mental wellbeing<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="active">Staying active<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="family">Family<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="learning">Learning and language<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="health">Health checks<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-chip="social">Meeting people<img class="icon" src="../../assets/images/icons/close-white.svg" alt="" width="14" height="14"></button></li>
+            </ul>
+          </div>
+          <!-- Filters on the left (button + pills for the filters in use), sorting on the right -->
+          <div class="services-bar">
+            <div class="services-bar__filters">
+              <button class="btn btn--secondary services-bar__toggle" type="button" aria-expanded="false" aria-controls="services-filter-panel" data-filter-toggle>
+                <img class="icon" src="../../assets/images/icons/filter.svg" alt="" width="20" height="20">
+                <span>Filters<span data-filter-count></span></span>
+                <img class="icon services-bar__chevron" src="../../assets/images/icons/chevron.svg" alt="" width="16" height="16">
+              </button>
+              <!-- Place, length and step-free in use: one pill each; its x button removes just that filter (types show as the pressed pills above) -->
+              <div class="services-active" hidden data-active-filters>
+                <p class="services-active__label" id="services-active-label">Active filters:</p>
+                <ul class="services-active__list" aria-labelledby="services-active-label" data-active-list></ul>
+                <button class="services-active__clear" type="button" data-clear-all>Clear filters</button>
+              </div>
+            </div>
+            <div class="field services-sort">
+              <label class="field__label" for="services-sort">Sort by</label>
+              <select class="input" id="services-sort" data-sort>
+                <option value="name">Name (A to Z)</option>
+                <option value="za">Name (Z to A)</option>
+                <option value="short">Length (shortest first)</option>
+                <option value="long">Length (longest first)</option>
+              </select>
+            </div>
+          </div>
+          <!-- Filter box: type (same as the pills above), place, length and step-free access -->
+          <div class="services-filters" id="services-filter-panel" role="group" aria-label="Filter services" hidden data-filter-panel data-remove-label="Remove filter">
+            <fieldset class="services-filters__types">
+              <legend class="field__label">Type of service</legend>
+              <div class="services-filters__checks">
+                <label class="check services-filters__type">
+                  <input type="checkbox" value="wellbeing" data-type-check>
+                  <span>Mental wellbeing</span>
+                </label>
+                <label class="check services-filters__type">
+                  <input type="checkbox" value="active" data-type-check>
+                  <span>Staying active</span>
+                </label>
+                <label class="check services-filters__type">
+                  <input type="checkbox" value="family" data-type-check>
+                  <span>Family</span>
+                </label>
+                <label class="check services-filters__type">
+                  <input type="checkbox" value="learning" data-type-check>
+                  <span>Learning and language</span>
+                </label>
+                <label class="check services-filters__type">
+                  <input type="checkbox" value="health" data-type-check>
+                  <span>Health checks</span>
+                </label>
+                <label class="check services-filters__type">
+                  <input type="checkbox" value="social" data-type-check>
+                  <span>Meeting people</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="services-filters__row">
+              <div class="field">
+                <label class="field__label" for="services-place">Place</label>
+                <select class="input" id="services-place" data-filter-place>
+                  <option value="">All places</option>
+                  <option value="hall">Community Hall, Hub ground floor</option>
+                  <option value="room2">Room 2, Hub first floor</option>
+                  <option value="kitchen">Hub kitchen, ground floor</option>
+                  <option value="park">Szczytnicki Park, main gate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="services-duration">How long it lasts</label>
+                <select class="input" id="services-duration" data-filter-duration>
+                  <option value="">Any length</option>
+                  <option value="short">Up to 1 hour</option>
+                  <option value="medium">1 to 2 hours</option>
+                  <option value="long">Over 2 hours</option>
+                </select>
+              </div>
+              <label class="check services-filters__check">
+                <input type="checkbox" data-filter-step-free>
+                <span>Step-free access only</span>
+              </label>
+            </div>
+            <div class="services-filters__actions">
+              <button class="btn btn--primary" type="button" data-show-results>Show results</button>
+              <button class="btn btn--secondary" type="button" data-clear>Clear filters</button>
+            </div>
+          </div>
+        </div>
+        <!-- Number of services shown, read out by screen readers when it changes -->
+        <p class="services-status" role="status" aria-live="polite" data-services-status></p>
+        <!-- Shown when no service matches the search and filters -->
+        <div class="services-empty" hidden data-services-empty>
+          <h2>No services found</h2>
+          <p>Nothing matches your search and filters. You could:</p>
+          <ul>
+            <li>check the spelling</li>
+            <li>use one short word, such as “walk” or “children”</li>
+            <li>remove a pill or filter with its x button, or clear everything to see every service</li>
+          </ul>
+          <button class="btn btn--secondary" type="button" data-clear-empty>Clear search and filters</button>
+          <p>Still not sure? <a href="../contact/">Contact us</a> and we will help you find the right service.</p>
+        </div>
+        <!-- The services: cards are made by services.js from the sample data (backend/mock-data.js) -->
+        <ul class="services-grid" data-services-list></ul>
+        <!-- Pages: shown when there are more than 9 services -->
+        <nav class="pagination" aria-label="Service pages" hidden data-pagination>
+          <button class="btn btn--secondary" type="button" data-prev>Previous</button>
+          <ol class="pagination__pages" data-pages></ol>
+          <button class="btn btn--secondary" type="button" data-next>Next</button>
+          <p class="pagination__summary" data-page-summary></p>
         </nav>
-        <h1>Services</h1>
-        <p>This page is being built. The header, menu and footer already work, so you can test the links.</p>
+        <!-- One service card: copied by services.js for every service -->
+        <template data-card-template>
+          <li class="service-card">
+            <img class="service-card__photo" src="../../assets/images/services/active.webp" alt="" width="960" height="540" loading="lazy" data-card-photo>
+            <div class="service-card__body">
+              <p class="service-card__category" data-card-category></p>
+              <h2 class="service-card__title">
+                <button class="service-card__open" type="button" aria-haspopup="dialog" data-card-open>Services</button>
+              </h2>
+              <p data-card-summary></p>
+              <p class="service-card__who"><strong>Who can use this:</strong> <span data-card-who></span></p>
+              <ul class="service-card__facts">
+                <li><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20"><span data-card-place></span></li>
+                <li><img class="icon" src="../../assets/images/icons/accessible.svg" alt="" width="20" height="20"><span data-card-access></span></li>
+              </ul>
+              <p class="service-card__more" aria-hidden="true">More details<img class="icon" src="../../assets/images/icons/arrow.svg" alt="" width="16" height="16"></p>
+            </div>
+          </li>
+        </template>
+        <!-- Window with the details of one service (opened by services.js) -->
+        <dialog class="service-dialog" aria-labelledby="service-dialog-title" data-service-dialog>
+          <button class="service-dialog__close" type="button" data-close-dialog>
+            <img class="icon" src="../../assets/images/icons/close.svg" alt="" width="24" height="24">
+            <span class="visually-hidden">Close</span>
+          </button>
+          <img class="service-dialog__photo" src="../../assets/images/services/active.webp" alt="" width="960" height="540" data-dialog-photo>
+          <div class="service-dialog__body">
+            <p class="service-card__category" data-dialog-category></p>
+            <h2 class="service-dialog__title" id="service-dialog-title" data-dialog-title>Services</h2>
+            <p class="service-dialog__lead" data-dialog-summary></p>
+            <p data-dialog-description></p>
+            <h3 class="service-dialog__subtitle">What to expect</h3>
+            <p data-dialog-details></p>
+            <dl class="service-details">
+              <div class="service-details__row">
+                <dt><img class="icon" src="../../assets/images/icons/users.svg" alt="" width="20" height="20">Who can use this</dt>
+                <dd data-detail-who></dd>
+              </div>
+              <div class="service-details__row">
+                <dt><img class="icon" src="../../assets/images/icons/clock.svg" alt="" width="20" height="20">How long</dt>
+                <dd data-detail-length></dd>
+              </div>
+              <div class="service-details__row">
+                <dt><img class="icon" src="../../assets/images/icons/location.svg" alt="" width="20" height="20">Where</dt>
+                <dd data-detail-place></dd>
+              </div>
+              <div class="service-details__row">
+                <dt><img class="icon" src="../../assets/images/icons/accessible.svg" alt="" width="20" height="20">Access</dt>
+                <dd data-detail-access></dd>
+              </div>
+              <div class="service-details__row">
+                <dt><img class="icon" src="../../assets/images/icons/question.svg" alt="" width="20" height="20">What to bring</dt>
+                <dd data-detail-bring></dd>
+              </div>
+            </dl>
+            <!-- Shown instead of the Book button when the service has no sessions (FR3) -->
+            <div class="alert service-dialog__none" hidden data-dialog-none>
+              <div>
+                <p class="alert__title">No active events right now</p>
+                <p>This service has no sessions to book at the moment. Contact us and we will tell you when the next one starts.</p>
+              </div>
+            </div>
+            <div class="service-dialog__actions">
+              <a class="btn btn--primary" href="../events/" data-dialog-book>See dates and book</a>
+              <a class="btn btn--primary" href="../contact/" hidden data-dialog-contact>Contact us</a>
+              <button class="btn btn--secondary" type="button" data-close-dialog>Close</button>
+            </div>
+          </div>
+        </dialog>
       </div>
     </main>
     <!-- ===== FOOTER (same on every page) ===== -->

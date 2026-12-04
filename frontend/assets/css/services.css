@@ -1,0 +1,636 @@
+/* =========================================================
+   services.css – Services page
+   Search, filters button, active filter pills, filter box,
+   service cards, no-results message and the service details window.
+   Page buttons are in layout.css (shared with News).
+   ========================================================= */
+
+.services-layout {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.services-noscript {
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+/* Search, chips and filter box together in one white box */
+
+.services-tools {
+  display: grid;
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+/* Search: the shared search form (global.css), using the full box width */
+
+.services-search {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.services-search .input,
+.services-search .btn {
+  height: 3.25rem;
+}
+
+/* Type pills: all in one row; on narrow screens the row scrolls sideways */
+
+.services-chips {
+  display: grid;
+  gap: .6rem;
+
+  padding-top: var(--space-3);
+
+  border-top: 1px solid var(--line);
+}
+
+.services-chips__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+
+  /* Room for the focus outline inside the scrolling row */
+  padding: 5px;
+  margin: -5px;
+  overflow-x: auto;
+
+  list-style: none;
+
+  /* A thin scroll bar shows there are more pills to the side */
+  scrollbar-color: var(--field-border) transparent;
+  scrollbar-width: thin;
+}
+
+.services-chips__list li {
+  flex: none;
+}
+
+.services-chips .chip {
+  white-space: nowrap;
+}
+
+/* Filters on the left, sorting on the right */
+
+.services-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.services-bar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+
+  min-width: 0;
+}
+
+.services-bar__toggle {
+  gap: .5rem;
+}
+
+.services-bar__chevron {
+  transition: transform .15s ease;
+}
+
+.services-bar__toggle[aria-expanded="true"] .services-bar__chevron {
+  transform: rotate(180deg);
+}
+
+.services-sort {
+  gap: .4rem;
+}
+
+.services-sort .input {
+  height: 3.25rem;
+}
+
+.services-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+
+  min-width: 0;
+}
+
+.services-active[hidden] {
+  display: none;
+}
+
+.services-active__label {
+  font-weight: 700;
+}
+
+.services-active__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+/* A pill in use: filled in, with an x that removes it */
+
+.chip--remove {
+  color: var(--white);
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+}
+
+.chip--remove .icon {
+  display: block;
+}
+
+.chip--remove:hover {
+  background: var(--teal-800);
+  border-color: var(--teal-800);
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.services-active__clear {
+  min-height: 44px;
+  padding: 0 .5rem;
+
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+
+  color: var(--teal-700);
+  background: none;
+  border: 0;
+
+  cursor: pointer;
+}
+
+/* Filter box: types, place, length, step-free and the two buttons */
+
+.services-filters {
+  display: grid;
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.services-filters[hidden] {
+  display: none;
+}
+
+.services-filters__types {
+  display: grid;
+  gap: .6rem;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.services-filters__types legend {
+  margin-bottom: .6rem;
+}
+
+.services-filters__checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem var(--space-3);
+}
+
+.services-filters__type {
+  font-size: var(--text-base);
+}
+
+.services-filters__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 18rem)) auto;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.services-filters__row .field {
+  gap: .4rem;
+}
+
+.services-filters .input {
+  height: 3.25rem;
+}
+
+.services-filters__check {
+  align-items: center;
+
+  min-height: 3.25rem;
+
+  font-size: var(--text-base);
+}
+
+.services-filters__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Number of services shown */
+
+.services-status {
+  min-height: 1.5em;
+  margin-block: var(--space-3) var(--space-2);
+
+  font-weight: 700;
+
+  color: var(--muted);
+}
+
+/* No services found */
+
+.services-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+
+  background: var(--sand);
+  border-left: 6px solid var(--teal-700);
+  border-radius: var(--radius-sm);
+}
+
+.services-empty h2 {
+  font-size: var(--text-h3);
+}
+
+.services-empty ul {
+  display: grid;
+  gap: .25rem;
+
+  padding-left: 1.25rem;
+}
+
+.services-empty .btn {
+  margin-block: var(--space-1);
+}
+
+/* Service cards */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  padding: 0;
+
+  list-style: none;
+}
+
+.service-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.service-card__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.service-card__body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-1);
+
+  padding: var(--space-3);
+}
+
+.service-card__category {
+  justify-self: start;
+
+  padding: .15rem .6rem;
+
+  font-size: var(--text-small);
+  font-weight: 800;
+
+  color: var(--teal-800);
+  background: var(--teal-50);
+  border-radius: 999px;
+}
+
+.service-card__title {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.service-card__who {
+  padding: var(--space-1) var(--space-2);
+
+  font-size: var(--text-small);
+
+  background: var(--sand);
+  border-radius: var(--radius-sm);
+}
+
+.service-card__facts {
+  display: grid;
+  gap: .4rem;
+
+  padding: 0;
+
+  font-size: var(--text-small);
+  font-weight: 600;
+
+  list-style: none;
+}
+
+.service-card__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+}
+
+.service-card__facts .icon {
+  flex: none;
+  margin-top: .1em;
+}
+
+.service-card__facts span {
+  min-width: 0;
+}
+
+.service-card__more {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+
+  margin-top: auto;
+  padding-top: var(--space-1);
+
+  font-weight: 800;
+
+  color: var(--teal-700);
+}
+
+/* Clickable cards: the title button covers the whole card */
+
+.service-card:hover {
+  box-shadow: 0 8px 24px rgb(28 43 46 / 14%);
+  transform: translateY(-2px);
+}
+
+.service-card:has(.service-card__open:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.service-card__open {
+  padding: 0;
+
+  font: inherit;
+  text-align: left;
+
+  color: inherit;
+  background: none;
+  border: 0;
+
+  cursor: pointer;
+}
+
+.service-card__open::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.service-card__open:focus-visible {
+  outline: none;
+}
+
+/* Window with the service details */
+
+.service-dialog {
+  width: min(46rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+
+  color: var(--ink);
+  background: var(--white);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 30%);
+}
+
+.service-dialog::backdrop {
+  background: rgb(28 43 46 / 60%);
+}
+
+.service-dialog__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: var(--target);
+  height: var(--target);
+
+  background: var(--white);
+  border: 2px solid var(--field-border);
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.service-dialog__close:hover {
+  background: var(--teal-50);
+}
+
+.service-dialog__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.service-dialog__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+
+  padding: var(--space-4);
+}
+
+.service-dialog__title {
+  font-size: var(--text-h2);
+  line-height: 1.25;
+}
+
+.service-dialog__lead {
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.service-dialog__subtitle {
+  margin-top: var(--space-1);
+
+  font-size: var(--text-h3);
+}
+
+/* Details list: label on the left, answer on the right */
+
+.service-details {
+  display: grid;
+  justify-self: stretch;
+
+  margin: 0;
+
+  border-top: 1px solid var(--line);
+}
+
+.service-details__row {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: var(--space-2);
+
+  padding-block: .75rem;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.service-details dt {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+
+  font-weight: 800;
+}
+
+.service-details dt .icon {
+  flex: none;
+  margin-top: .15em;
+}
+
+.service-details dd {
+  min-width: 0;
+  margin: 0;
+}
+
+/* No sessions at the moment */
+
+.service-dialog__none {
+  justify-self: stretch;
+
+  background: var(--sand);
+  border-color: var(--teal-700);
+}
+
+.service-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  margin-top: var(--space-1);
+}
+
+/* The page behind the window does not scroll */
+
+body:has(.service-dialog[open]) {
+  overflow: hidden;
+}
+
+/* Smaller screens */
+
+@media (max-width: 60rem) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-filters__checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-filters__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .services-tools {
+    padding: var(--space-2);
+  }
+
+  .services-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-bar__toggle {
+    width: 100%;
+  }
+
+  .services-filters {
+    padding: var(--space-2);
+  }
+
+  .services-filters__checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-filters__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-filters__actions .btn {
+    width: 100%;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-details__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+  }
+
+  .service-dialog__body {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .service-dialog__actions .btn {
+    width: 100%;
+  }
+}
