@@ -13,6 +13,8 @@
    field and in a summary at the top that links to each field.
    Back keeps every answer (NFR14). The answers are kept in session
    storage only, so they are gone when the browser is closed (PR6).
+   A reload or Back restores the whole booking; opening the page again
+   from a link starts a new booking but keeps the personal details.
    The booking is not sent anywhere yet: Confirm makes a reference
    number and opens the confirmation page. The back end will store
    the booking and send the emails later.
@@ -664,6 +666,18 @@
 
   const saved = readStorage(progressKey);
   const params = new URLSearchParams(window.location.search);
+
+  // Was the page reloaded or reached with Back / Forward? Then the
+  // visitor is coming back to the same booking, so everything is restored.
+  // When the page is opened again from a link (e.g. "Book now"), it is a
+  // new booking: only the personal details are kept, so they do not have
+  // to be typed again, and the event, date and step start fresh.
+  let isReturning = false;
+  const navigation = performance.getEntriesByType('navigation')[0];
+
+  if (navigation && (navigation.type === 'reload' || navigation.type === 'back_forward')) {
+    isReturning = true;
+  }
   const linkEvent = params.get('event');
   const linkDate = params.get('date');
   let startStep = 1;
@@ -682,11 +696,13 @@
       radio.checked = radio.value === saved.for;
     });
 
-    if (findService(saved.event) !== null) {
+    if (isReturning && findService(saved.event) !== null) {
       eventSelect.value = saved.event;
     }
 
-    startStep = saved.step || 1;
+    if (isReturning) {
+      startStep = saved.step || 1;
+    }
   }
 
   // An event chosen on the Events page replaces the saved one
@@ -704,7 +720,7 @@
 
   if (findService(linkEvent) !== null && linkDate !== null) {
     dateToChoose = linkDate;
-  } else if (saved !== null && saved.event === eventSelect.value) {
+  } else if (isReturning && saved !== null && saved.event === eventSelect.value) {
     dateToChoose = saved.date;
   }
 
