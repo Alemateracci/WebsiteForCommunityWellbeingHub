@@ -1,0 +1,23 @@
+{
+  "name": "Community Wellbeing Hub",
+  "short_name": "Wellbeing Hub",
+  "description": "Free local wellbeing support, events and activities in Wrocław.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0B5F59",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

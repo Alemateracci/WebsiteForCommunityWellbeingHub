@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap of the Community Wellbeing Hub
+  Purpose: lists every public page for search engines, in English, Polish and Ukrainian.
+  Each page names its versions in the other two languages (xhtml:link), and x-default
+  points to English for visitors whose language the site does not have.
+  Booking, confirmation, cancellation and error pages are left out on purpose (see robots.txt).
+  The domain is a placeholder: change www.wellbeinghub.example to the real one before going live.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- home/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/"/>
+  </url>
+
+  <!-- services/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/services/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/services/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/uslugi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/services/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/posluhy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/services/"/>
+  </url>
+
+  <!-- events/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/events/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/wydarzenia/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/podii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/events/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/wydarzenia/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/wydarzenia/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/podii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/events/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/podii/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/wydarzenia/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/podii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/events/"/>
+  </url>
+
+  <!-- support/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/support/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/dovidka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/support/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/pomoc/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/dovidka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/support/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/dovidka/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/dovidka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/support/"/>
+  </url>
+
+  <!-- emergency/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/emergency/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/emergency/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/pilna-pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/terminova-dopomoha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/emergency/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/pilna-pomoc/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/emergency/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/pilna-pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/terminova-dopomoha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/emergency/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/terminova-dopomoha/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/emergency/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/pilna-pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/terminova-dopomoha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/emergency/"/>
+  </url>
+
+  <!-- contact/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/contact/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/kontakty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/kontakt/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/kontakty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/kontakty/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/kontakty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/contact/"/>
+  </url>
+
+  <!-- news/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/news/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/aktualnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/novyny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/news/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/aktualnosci/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/aktualnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/novyny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/news/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/novyny/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/aktualnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/novyny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/news/"/>
+  </url>
+
+  <!-- about/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/about/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/pro-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/about/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/o-nas/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/pro-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/about/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/pro-nas/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/pro-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/about/"/>
+  </url>
+
+  <!-- accessibility/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/accessibility/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/deklaracja-dostepnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/zaiava-pro-dostupnist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/accessibility/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/deklaracja-dostepnosci/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/deklaracja-dostepnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/zaiava-pro-dostupnist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/accessibility/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/zaiava-pro-dostupnist/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/deklaracja-dostepnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/zaiava-pro-dostupnist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/accessibility/"/>
+  </url>
+
+  <!-- privacy/ -->
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/en/privacy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/polityka-konfidentsiinosti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/pl/polityka-prywatnosci/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/polityka-konfidentsiinosti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/frontend/uk/polityka-konfidentsiinosti/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/frontend/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/frontend/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/frontend/uk/polityka-konfidentsiinosti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/frontend/en/privacy/"/>
+  </url>
+</urlset>

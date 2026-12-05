@@ -1,0 +1,33 @@
+# Community Wellbeing Hub
+
+> The Community Wellbeing Hub is a free, local wellbeing centre in Wrocław, Poland. It offers everyday support, events and activities (for example chair yoga, walking groups, cooking and peer support) for adults of all ages. The website is available in English, Polish and Ukrainian. It is not an emergency service: anyone in danger now should call 112.
+
+The site has no accounts and no payments. Visitors can browse services and events, book a free place at an event, and contact the Hub. Booking, confirmation and cancellation pages are personal steps and are not meant to be indexed.
+
+## Main pages (English)
+
+- [Home](https://www.wellbeinghub.example/frontend/en/): what the Hub offers and where to start
+- [Services](https://www.wellbeinghub.example/frontend/en/services/): all services, with search, filters and details
+- [Events](https://www.wellbeinghub.example/frontend/en/events/): calendar of upcoming sessions and free places
+- [Support](https://www.wellbeinghub.example/frontend/en/support/): help with everyday problems and a request form
+- [Urgent help](https://www.wellbeinghub.example/frontend/en/emergency/): emergency numbers and crisis lines
+- [Contact](https://www.wellbeinghub.example/frontend/en/contact/): address, opening hours, phone, email and contact form
+- [News](https://www.wellbeinghub.example/frontend/en/news/): latest news from the Hub
+- [About](https://www.wellbeinghub.example/frontend/en/about/): who runs the Hub and why
+
+## Other languages
+
+- [Polish home page](https://www.wellbeinghub.example/frontend/pl/)
+- [Ukrainian home page](https://www.wellbeinghub.example/frontend/uk/)
+
+## Contact
+
+- Address: ul. Przykładowa 12, 50-001 Wrocław, Poland
+- Phone: +48 71 123 45 67
+- Email: hello@wellbeinghub.example
+
+## Optional
+
+- [Accessibility statement](https://www.wellbeinghub.example/frontend/en/accessibility/)
+- [Privacy policy](https://www.wellbeinghub.example/frontend/en/privacy/)
+- [Sitemap](https://www.wellbeinghub.example/sitemap.xml)

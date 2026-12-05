@@ -1,0 +1,31 @@
+# Community Wellbeing Hub – rules for search engines and other crawlers
+# All public pages may be crawled.
+# The booking, confirmation and cancellation pages are personal steps of one visitor,
+# so they are kept out of search results (they also carry <meta name="robots" content="noindex">).
+# The domain is a placeholder: change www.wellbeinghub.example to the real one before going live.
+
+User-agent: *
+Allow: /
+
+# Booking (English, Polish, Ukrainian)
+Disallow: /frontend/en/booking/
+Disallow: /frontend/pl/rezerwacja/
+Disallow: /frontend/uk/broniuvannia/
+
+# Booking confirmation
+Disallow: /frontend/en/confirmation/
+Disallow: /frontend/pl/potwierdzenie/
+Disallow: /frontend/uk/pidtverdzhennia/
+
+# Booking cancellation
+Disallow: /frontend/en/cancel/
+Disallow: /frontend/pl/anulowanie/
+Disallow: /frontend/uk/skasuvannia/
+
+# Error pages
+Disallow: /frontend/en/error.html
+Disallow: /frontend/pl/error.html
+Disallow: /frontend/uk/error.html
+
+# List of all public pages
+Sitemap: https://www.wellbeinghub.example/sitemap.xml

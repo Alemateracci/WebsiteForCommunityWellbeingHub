@@ -1,0 +1,97 @@
+# Community Wellbeing Hub – Apache server settings
+# Purpose: HTTPS only, error page in the right language, browser caching and security headers.
+# Needs Apache 2.4 with mod_rewrite, mod_expires and mod_headers (on by default on most hosts).
+# The domain is set in robots.txt, sitemap.xml and llms.txt, not here.
+
+# ---------------------------------------------------------------
+# HTTPS: send every http:// request to the https:// address
+# ---------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---------------------------------------------------------------
+# Folders: clean URLs open index.html, and no file lists are shown
+# ---------------------------------------------------------------
+DirectoryIndex index.html
+Options -Indexes
+
+# ---------------------------------------------------------------
+# Page not found (404): error page in the language of the address
+# English by default, Polish under /frontend/pl/, Ukrainian under /frontend/uk/
+# ---------------------------------------------------------------
+ErrorDocument 404 /frontend/en/error.html
+
+<If "%{REQUEST_URI} =~ m#^/frontend/pl/#">
+  ErrorDocument 404 /frontend/pl/error.html
+</If>
+
+<If "%{REQUEST_URI} =~ m#^/frontend/uk/#">
+  ErrorDocument 404 /frontend/uk/error.html
+</If>
+
+# ---------------------------------------------------------------
+# File types the server may not know
+# ---------------------------------------------------------------
+AddType application/manifest+json .webmanifest
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+# ---------------------------------------------------------------
+# Caching: images, fonts, CSS and JS are kept by the browser,
+# HTML is always checked again so new content shows straight away
+# ---------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+
+  # Pages and site files
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/plain "access plus 1 day"
+  ExpiresByType application/manifest+json "access plus 1 week"
+
+  # Images and icons
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+
+  # Fonts
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+
+  # Styles and scripts
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# ---------------------------------------------------------------
+# Security headers
+# ---------------------------------------------------------------
+<IfModule mod_headers.c>
+  # Browser must not guess file types
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Other sites only see the domain, not the full address of the page
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # The site cannot be shown inside a frame on another website
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Location, camera and microphone are never used
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+
+  # Browser remembers to use HTTPS for one year
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # HTML pages are checked again on every visit
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
