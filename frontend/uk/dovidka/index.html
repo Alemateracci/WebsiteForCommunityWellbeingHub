@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="../../assets/css/support.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/validate.js" defer></script>
     <script src="../../assets/js/contact-form.js" defer></script>
     <script src="../../assets/js/support.js" defer></script>
   </head>
@@ -314,26 +315,27 @@
               <!-- Your name -->
               <div class="field">
                 <label class="field__label" for="support-name">Ім’я та прізвище<span class="field__tag">(обов’язково)</span></label>
-                <input class="input" id="support-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище">
+                <input class="input" id="support-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище" maxlength="80" data-format="name" data-error-format="Введіть ім’я та прізвище, кожне з великої літери, наприклад Галина Шевченко">
                 <p class="field__error" id="support-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Email address -->
               <div class="field">
                 <label class="field__label" for="support-email">Адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
                 <p class="field__hint" id="support-email-hint">Сюди ми надішлемо відповідь.</p>
-                <input class="input" id="support-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="support-email-hint" required data-error="Введіть адресу ел. пошти">
+                <input class="input" id="support-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="support-email-hint" required data-error="Введіть адресу ел. пошти" maxlength="254" data-format="email" data-error-format="Введіть адресу ел. пошти в правильному форматі, наприклад halyna@example.com">
                 <p class="field__error" id="support-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Phone number -->
               <div class="field">
                 <label class="field__label" for="support-phone">Номер телефону<span class="field__tag">(за бажанням)</span></label>
                 <p class="field__hint" id="support-phone-hint">Лише якщо хочете, щоб ми вам передзвонили.</p>
-                <input class="input" id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="support-phone-hint">
+                <input class="input" id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="support-phone-hint" maxlength="20" data-format="phone" data-error-format="Введіть номер із плюсом, кодом країни та 9 цифрами, наприклад +48 600 123 456">
+                <p class="field__error" id="support-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Your message -->
               <div class="field">
                 <label class="field__label" for="support-message">Ваше повідомлення<span class="field__tag">(обов’язково)</span></label>
-                <textarea class="input" id="support-message" name="message" rows="6" placeholder="напр. О котрій починається йога на стільцях?" required data-error="Напишіть повідомлення"></textarea>
+                <textarea class="input" id="support-message" name="message" rows="6" placeholder="напр. О котрій починається йога на стільцях?" required data-error="Напишіть повідомлення" maxlength="1000" data-format="message" data-error-format="Напишіть щонайменше 10 символів, щоб ми знали, як допомогти"></textarea>
                 <p class="field__error" id="support-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Short privacy note next to the form (PR2) -->

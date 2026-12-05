@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="../../assets/css/contact.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/validate.js" defer></script>
     <script src="../../assets/js/contact-form.js" defer></script>
     <script src="../../assets/js/contact.js" defer></script>
   </head>
@@ -171,26 +172,27 @@
             <!-- Your name -->
             <div class="field">
               <label class="field__label" for="contact-name">Your name<span class="field__tag">(required)</span></label>
-              <input class="input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anna Kowalska" required data-error="Enter your name">
+              <input class="input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anna Kowalska" required data-error="Enter your name" maxlength="80" data-format="name" data-error-format="Enter the first name and surname, each starting with a capital letter, for example Anna Kowalska">
               <p class="field__error" id="contact-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
             </div>
             <!-- Email address -->
             <div class="field">
               <label class="field__label" for="contact-email">Email address<span class="field__tag">(required)</span></label>
               <p class="field__hint" id="contact-email-hint">We will send our reply here.</p>
-              <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="e.g. anna@example.com" aria-describedby="contact-email-hint" required data-error="Enter your email address">
+              <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="e.g. anna@example.com" aria-describedby="contact-email-hint" required data-error="Enter your email address" maxlength="254" data-format="email" data-error-format="Enter an email address in the right format, for example anna@example.com">
               <p class="field__error" id="contact-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
             </div>
             <!-- Phone number -->
             <div class="field">
               <label class="field__label" for="contact-phone">Phone number<span class="field__tag">(optional)</span></label>
               <p class="field__hint" id="contact-phone-hint">Only if you would like us to call you back.</p>
-              <input class="input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +48 600 123 456" aria-describedby="contact-phone-hint">
+              <input class="input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +48 600 123 456" aria-describedby="contact-phone-hint" maxlength="20" data-format="phone" data-error-format="Enter the phone number with a plus, the country code and 9 digits, for example +48 600 123 456">
+              <p class="field__error" id="contact-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
             </div>
             <!-- Your message -->
             <div class="field">
               <label class="field__label" for="contact-message">Your message<span class="field__tag">(required)</span></label>
-              <textarea class="input" id="contact-message" name="message" rows="6" placeholder="e.g. What time does chair yoga start?" required data-error="Write your message"></textarea>
+              <textarea class="input" id="contact-message" name="message" rows="6" placeholder="e.g. What time does chair yoga start?" required data-error="Write your message" maxlength="1000" data-format="message" data-error-format="Write at least 10 characters, so we know how we can help"></textarea>
               <p class="field__error" id="contact-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
             </div>
             <!-- Short privacy note next to the form (PR2) -->

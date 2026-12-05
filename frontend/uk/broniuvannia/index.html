@@ -29,6 +29,7 @@
     <script src="../../assets/js/layout.js" defer></script>
     <script src="../../assets/js/mock-data.js" defer></script>
     <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/validate.js" defer></script>
     <script src="../../assets/js/booking.js" defer></script>
   </head>
   <body>
@@ -193,19 +194,20 @@
             <div class="booking-group" hidden data-for-group="me">
               <div class="field">
                 <label class="field__label" for="booking-me-name">Ваше ім’я та прізвище<span class="field__tag">(обов’язково)</span></label>
-                <input class="input" id="booking-me-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище" data-save>
+                <input class="input" id="booking-me-name" name="name" type="text" autocomplete="name" placeholder="напр. Галина Шевченко" required data-error="Введіть ім’я та прізвище" maxlength="80" data-format="name" data-error-format="Введіть ім’я та прізвище, кожне з великої літери, наприклад Галина Шевченко" data-save>
                 <p class="field__error" id="booking-me-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-me-email">Ваша адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
                 <p class="field__hint" id="booking-me-email-hint">Сюди ми надішлемо підтвердження й посилання для скасування.</p>
-                <input class="input" id="booking-me-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="booking-me-email-hint" required data-error="Введіть адресу ел. пошти" data-save>
+                <input class="input" id="booking-me-email" name="email" type="email" autocomplete="email" placeholder="напр. halyna@example.com" aria-describedby="booking-me-email-hint" required data-error="Введіть адресу ел. пошти" maxlength="254" data-format="email" data-error-format="Введіть адресу ел. пошти в правильному форматі, наприклад halyna@example.com" data-save>
                 <p class="field__error" id="booking-me-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-me-phone">Номер телефону<span class="field__tag">(за бажанням)</span></label>
                 <p class="field__hint" id="booking-me-phone-hint">Лише якщо подія зміниться і нам потрібно буде зателефонувати.</p>
-                <input class="input" id="booking-me-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="booking-me-phone-hint" data-save>
+                <input class="input" id="booking-me-phone" name="phone" type="tel" autocomplete="tel" placeholder="напр. +48 600 123 456" aria-describedby="booking-me-phone-hint" maxlength="20" data-format="phone" data-error-format="Введіть номер із плюсом, кодом країни та 9 цифрами, наприклад +48 600 123 456" data-save>
+                <p class="field__error" id="booking-me-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
             </div>
             <!-- For someone else -->
@@ -213,25 +215,27 @@
               <h3 class="booking-group__title">Про людину, яка прийде</h3>
               <div class="field">
                 <label class="field__label" for="booking-other-name">Ім’я та прізвище цієї людини<span class="field__tag">(обов’язково)</span></label>
-                <input class="input" id="booking-other-name" name="attendee-name" type="text" autocomplete="off" placeholder="напр. Людмила Коваль" required data-error="Введіть ім’я та прізвище людини, яка прийде" data-save>
+                <input class="input" id="booking-other-name" name="attendee-name" type="text" autocomplete="off" placeholder="напр. Людмила Коваль" required data-error="Введіть ім’я та прізвище людини, яка прийде" maxlength="80" data-format="name" data-error-format="Введіть ім’я та прізвище, кожне з великої літери, наприклад Галина Шевченко" data-save>
                 <p class="field__error" id="booking-other-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-other-email">Адреса ел. пошти цієї людини<span class="field__tag">(за бажанням)</span></label>
                 <p class="field__hint" id="booking-other-email-hint">Якщо вона є, людина теж отримає підтвердження.</p>
-                <input class="input" id="booking-other-email" name="attendee-email" type="email" autocomplete="off" placeholder="напр. liudmyla@example.com" aria-describedby="booking-other-email-hint" data-save>
+                <input class="input" id="booking-other-email" name="attendee-email" type="email" autocomplete="off" placeholder="напр. liudmyla@example.com" aria-describedby="booking-other-email-hint" maxlength="254" data-format="email" data-error-format="Введіть адресу ел. пошти в правильному форматі, наприклад halyna@example.com" data-save>
+                <p class="field__error" id="booking-other-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-other-phone">Номер телефону цієї людини<span class="field__tag">(за бажанням)</span></label>
                 <p class="field__hint" id="booking-other-phone-hint">Лише якщо подія зміниться і нам потрібно буде зателефонувати.</p>
-                <input class="input" id="booking-other-phone" name="attendee-phone" type="tel" autocomplete="off" placeholder="напр. +48 600 123 456" aria-describedby="booking-other-phone-hint" data-save>
+                <input class="input" id="booking-other-phone" name="attendee-phone" type="tel" autocomplete="off" placeholder="напр. +48 600 123 456" aria-describedby="booking-other-phone-hint" maxlength="20" data-format="phone" data-error-format="Введіть номер із плюсом, кодом країни та 9 цифрами, наприклад +48 600 123 456" data-save>
+                <p class="field__error" id="booking-other-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <h3 class="booking-group__title">Про вас</h3>
               <p class="field__hint">Ми просимо лише вашу ел. пошту, щоб надіслати підтвердження й вам.</p>
               <div class="field">
                 <label class="field__label" for="booking-booker-email">Ваша адреса ел. пошти<span class="field__tag">(обов’язково)</span></label>
                 <p class="field__hint" id="booking-booker-email-hint">Ми надішлемо вам підтвердження й посилання для скасування.</p>
-                <input class="input" id="booking-booker-email" name="booker-email" type="email" autocomplete="email" placeholder="напр. olena@example.com" aria-describedby="booking-booker-email-hint" required data-error="Введіть свою адресу ел. пошти" data-save>
+                <input class="input" id="booking-booker-email" name="booker-email" type="email" autocomplete="email" placeholder="напр. olena@example.com" aria-describedby="booking-booker-email-hint" required data-error="Введіть свою адресу ел. пошти" maxlength="254" data-format="email" data-error-format="Введіть адресу ел. пошти в правильному форматі, наприклад halyna@example.com" data-save>
                 <p class="field__error" id="booking-booker-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
             </div>

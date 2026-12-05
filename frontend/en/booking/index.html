@@ -29,6 +29,7 @@
     <script src="../../assets/js/layout.js" defer></script>
     <script src="../../assets/js/mock-data.js" defer></script>
     <script src="../../assets/js/format.js" defer></script>
+    <script src="../../assets/js/validate.js" defer></script>
     <script src="../../assets/js/booking.js" defer></script>
   </head>
   <body>
@@ -193,19 +194,20 @@
             <div class="booking-group" hidden data-for-group="me">
               <div class="field">
                 <label class="field__label" for="booking-me-name">Your full name<span class="field__tag">(required)</span></label>
-                <input class="input" id="booking-me-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anna Kowalska" required data-error="Enter your full name" data-save>
+                <input class="input" id="booking-me-name" name="name" type="text" autocomplete="name" placeholder="e.g. Anna Kowalska" required data-error="Enter your full name" maxlength="80" data-format="name" data-error-format="Enter the first name and surname, each starting with a capital letter, for example Anna Kowalska" data-save>
                 <p class="field__error" id="booking-me-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-me-email">Your email address<span class="field__tag">(required)</span></label>
                 <p class="field__hint" id="booking-me-email-hint">We will send the confirmation and the cancellation link here.</p>
-                <input class="input" id="booking-me-email" name="email" type="email" autocomplete="email" placeholder="e.g. anna@example.com" aria-describedby="booking-me-email-hint" required data-error="Enter your email address" data-save>
+                <input class="input" id="booking-me-email" name="email" type="email" autocomplete="email" placeholder="e.g. anna@example.com" aria-describedby="booking-me-email-hint" required data-error="Enter your email address" maxlength="254" data-format="email" data-error-format="Enter an email address in the right format, for example anna@example.com" data-save>
                 <p class="field__error" id="booking-me-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-me-phone">Phone number<span class="field__tag">(optional)</span></label>
                 <p class="field__hint" id="booking-me-phone-hint">Only if the event changes and we need to call you.</p>
-                <input class="input" id="booking-me-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +48 600 123 456" aria-describedby="booking-me-phone-hint" data-save>
+                <input class="input" id="booking-me-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +48 600 123 456" aria-describedby="booking-me-phone-hint" maxlength="20" data-format="phone" data-error-format="Enter the phone number with a plus, the country code and 9 digits, for example +48 600 123 456" data-save>
+                <p class="field__error" id="booking-me-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
             </div>
             <!-- For someone else -->
@@ -213,25 +215,27 @@
               <h3 class="booking-group__title">About the person who is coming</h3>
               <div class="field">
                 <label class="field__label" for="booking-other-name">Their full name<span class="field__tag">(required)</span></label>
-                <input class="input" id="booking-other-name" name="attendee-name" type="text" autocomplete="off" placeholder="e.g. Halina Nowak" required data-error="Enter the full name of the person who is coming" data-save>
+                <input class="input" id="booking-other-name" name="attendee-name" type="text" autocomplete="off" placeholder="e.g. Halina Nowak" required data-error="Enter the full name of the person who is coming" maxlength="80" data-format="name" data-error-format="Enter the first name and surname, each starting with a capital letter, for example Anna Kowalska" data-save>
                 <p class="field__error" id="booking-other-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-other-email">Their email address<span class="field__tag">(optional)</span></label>
                 <p class="field__hint" id="booking-other-email-hint">If they have one, they will get the confirmation too.</p>
-                <input class="input" id="booking-other-email" name="attendee-email" type="email" autocomplete="off" placeholder="e.g. halina@example.com" aria-describedby="booking-other-email-hint" data-save>
+                <input class="input" id="booking-other-email" name="attendee-email" type="email" autocomplete="off" placeholder="e.g. halina@example.com" aria-describedby="booking-other-email-hint" maxlength="254" data-format="email" data-error-format="Enter an email address in the right format, for example anna@example.com" data-save>
+                <p class="field__error" id="booking-other-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <div class="field">
                 <label class="field__label" for="booking-other-phone">Their phone number<span class="field__tag">(optional)</span></label>
                 <p class="field__hint" id="booking-other-phone-hint">Only if the event changes and we need to call them.</p>
-                <input class="input" id="booking-other-phone" name="attendee-phone" type="tel" autocomplete="off" placeholder="e.g. +48 600 123 456" aria-describedby="booking-other-phone-hint" data-save>
+                <input class="input" id="booking-other-phone" name="attendee-phone" type="tel" autocomplete="off" placeholder="e.g. +48 600 123 456" aria-describedby="booking-other-phone-hint" maxlength="20" data-format="phone" data-error-format="Enter the phone number with a plus, the country code and 9 digits, for example +48 600 123 456" data-save>
+                <p class="field__error" id="booking-other-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <h3 class="booking-group__title">About you</h3>
               <p class="field__hint">We only ask for your email, so we can send you the confirmation too.</p>
               <div class="field">
                 <label class="field__label" for="booking-booker-email">Your email address<span class="field__tag">(required)</span></label>
                 <p class="field__hint" id="booking-booker-email-hint">We will send you the confirmation and the cancellation link.</p>
-                <input class="input" id="booking-booker-email" name="booker-email" type="email" autocomplete="email" placeholder="e.g. marta@example.com" aria-describedby="booking-booker-email-hint" required data-error="Enter your email address" data-save>
+                <input class="input" id="booking-booker-email" name="booker-email" type="email" autocomplete="email" placeholder="e.g. marta@example.com" aria-describedby="booking-booker-email-hint" required data-error="Enter your email address" maxlength="254" data-format="email" data-error-format="Enter an email address in the right format, for example anna@example.com" data-save>
                 <p class="field__error" id="booking-booker-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
             </div>

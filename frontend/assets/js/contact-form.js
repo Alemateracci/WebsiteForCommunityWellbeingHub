@@ -1,13 +1,13 @@
 /* =========================================================
    contact-form.js – contact form (Contact page and Support page)
-   Prototype: only checks that required fields are not empty and that
-   the privacy policy and data use boxes are ticked.
+   Checks that required fields are not empty, that the privacy policy
+   and data use boxes are ticked, and that the name, email, phone and
+   message have the right format (rules in validate.js).
    - A field is checked when the visitor leaves it, not on every key (NFR13)
    - Errors appear under the field and in a summary at the top that
      links to each field (AR1)
    - What the visitor typed is never cleared after an error
-   Sending the message, other checks and sanitisation are added
-   later in the back end.
+   The message is not sent anywhere yet.
    ========================================================= */
 (function () {
   const forms = document.querySelectorAll('[data-contact-form]');
@@ -16,18 +16,10 @@
     const summary = form.querySelector('[data-error-summary]');
     const summaryList = form.querySelector('[data-error-list]');
     const success = form.querySelector('[data-success]');
-    const requiredFields = form.querySelectorAll('[required]');
+    // Required fields and optional fields with a format, e.g. the phone
+    const checkedFields = form.querySelectorAll('[required], [data-format]');
 
     /* ---------- Helpers ---------- */
-
-    // A text field is empty when it has no text; a checkbox when it is not ticked
-    function isEmpty(field) {
-      if (field.type === 'checkbox') {
-        return !field.checked;
-      }
-
-      return field.value.trim() === '';
-    }
 
     function getErrorElement(field) {
       return document.getElementById(field.id + '-error');
@@ -53,10 +45,10 @@
       }
     }
 
-    function showError(field) {
+    function showError(field, message) {
       const error = getErrorElement(field);
 
-      error.querySelector('span').textContent = field.dataset.error;
+      error.querySelector('span').textContent = message;
       error.hidden = false;
 
       field.setAttribute('aria-invalid', 'true');
@@ -72,10 +64,12 @@
       setDescribedBy(field, false);
     }
 
-    // Returns true when the field is filled in
+    // Returns true when the field is filled in correctly
     function checkField(field) {
-      if (isEmpty(field)) {
-        showError(field);
+      const problem = window.HubValidate.getProblem(field);
+
+      if (problem !== '') {
+        showError(field, problem);
         return false;
       }
 
@@ -85,14 +79,35 @@
 
     /* ---------- Check each field when the visitor leaves it ---------- */
 
-    requiredFields.forEach(function (field) {
+    // If the visitor leaves a field by clicking something (Send, a
+    // checkbox, another field), the check waits until the click has
+    // ended. Otherwise an error appearing under the field would push the
+    // rest of the form down, and the click would land in the wrong place.
+    let isPointerDown = false;
+    const waitingFields = [];
+
+    document.addEventListener('pointerdown', function () {
+      isPointerDown = true;
+    });
+
+    document.addEventListener('pointerup', function () {
+      window.setTimeout(function () {
+        isPointerDown = false;
+
+        waitingFields.splice(0).forEach(function (field) {
+          checkField(field);
+        });
+      }, 0);
+    });
+
+    checkedFields.forEach(function (field) {
       // Only check after the visitor has typed something (or ticked a box),
       // so moving through the form with Tab does not show errors straight away
       function onChange() {
         field.dataset.touched = 'true';
 
-        // Remove the error as soon as the field is filled in or ticked
-        if (field.getAttribute('aria-invalid') === 'true' && !isEmpty(field)) {
+        // Remove the error as soon as the field is filled in correctly
+        if (field.getAttribute('aria-invalid') === 'true' && window.HubValidate.getProblem(field) === '') {
           clearError(field);
         }
       }
@@ -101,7 +116,13 @@
       field.addEventListener('change', onChange);
 
       field.addEventListener('blur', function () {
-        if (field.dataset.touched === 'true') {
+        if (field.dataset.touched !== 'true') {
+          return;
+        }
+
+        if (isPointerDown) {
+          waitingFields.push(field);
+        } else {
           checkField(field);
         }
       });
@@ -109,15 +130,30 @@
 
     /* ---------- Error summary ---------- */
 
-    function showSummary(emptyFields) {
+    // In the summary, a format error starts with the name of the field,
+    // e.g. "Email address: Enter an email address…"
+    function describeProblem(field, problem) {
+      const label = document.querySelector('label[for="' + field.id + '"]');
+
+      if (!label || problem !== field.dataset.errorFormat) {
+        return problem;
+      }
+
+      const fieldName = label.childNodes[0].textContent.trim();
+
+      return fieldName + ': ' + problem;
+    }
+
+
+    function showSummary(wrongFields) {
       summaryList.innerHTML = '';
 
-      emptyFields.forEach(function (field) {
+      wrongFields.forEach(function (field) {
         const item = document.createElement('li');
         const fieldLink = document.createElement('a');
 
         fieldLink.href = '#' + field.id;
-        fieldLink.textContent = field.dataset.error;
+        fieldLink.textContent = describeProblem(field, window.HubValidate.getProblem(field));
 
         // Move straight into the field when the link is used
         fieldLink.addEventListener('click', function (event) {
@@ -140,27 +176,27 @@
 
       success.hidden = true;
 
-      const emptyFields = [];
+      const wrongFields = [];
 
-      requiredFields.forEach(function (field) {
-        const isFilled = checkField(field);
+      checkedFields.forEach(function (field) {
+        const isCorrect = checkField(field);
 
-        if (!isFilled) {
-          emptyFields.push(field);
+        if (!isCorrect) {
+          wrongFields.push(field);
         }
       });
 
-      if (emptyFields.length > 0) {
-        showSummary(emptyFields);
+      if (wrongFields.length > 0) {
+        showSummary(wrongFields);
         return;
       }
 
-      // Everything is filled in. For now the message is not sent anywhere;
+      // Everything is filled in correctly. For now the message is not sent anywhere;
       // the back end will do that later.
       summary.hidden = true;
       form.reset();
 
-      requiredFields.forEach(function (field) {
+      checkedFields.forEach(function (field) {
         delete field.dataset.touched;
       });
 

@@ -8,8 +8,9 @@
    3 Check and confirm: everything on one screen with Change buttons,
      the consent boxes and a warning when this browser already booked
      the same event and date (NFR15).
-   Prototype: only empty fields are checked, when the visitor leaves
-   a field and when Next or Confirm is pressed. Errors show under the
+   Fields are checked when the visitor leaves them and when Next or
+   Confirm is pressed: required fields must not be empty, and names,
+   emails and phone numbers must have the right format (validate.js). Errors show under the
    field and in a summary at the top that links to each field.
    Back keeps every answer (NFR14). The answers are kept in session
    storage only, so they are gone when the browser is closed (PR6).
@@ -22,7 +23,7 @@
 (function () {
   const form = document.querySelector('[data-booking]');
 
-  if (!form || !window.HubData || !window.HubFormat) {
+  if (!form || !window.HubData || !window.HubFormat || !window.HubValidate) {
     return;
   }
 
@@ -248,21 +249,14 @@
 
   /* ---------- Checking fields ---------- */
 
-  // Required fields of a step that can be seen (fields in hidden parts are skipped)
-  function getRequiredFields(step) {
-    const fields = Array.from(step.querySelectorAll('[required]'));
+  // Fields of a step that are checked: required ones and optional ones
+  // with a format, e.g. the phone. Fields in hidden parts are skipped.
+  function getCheckedFields(step) {
+    const fields = Array.from(step.querySelectorAll('[required], [data-format]'));
 
     return fields.filter(function (field) {
       return field.closest('[hidden]') === null;
     });
-  }
-
-  function isEmpty(field) {
-    if (field.type === 'checkbox') {
-      return !field.checked;
-    }
-
-    return field.value.trim() === '';
   }
 
   // Links the field to its hint and, when shown, its error message
@@ -285,10 +279,10 @@
     }
   }
 
-  function showError(field) {
+  function showError(field, message) {
     const error = document.getElementById(field.id + '-error');
 
-    error.querySelector('span').textContent = field.dataset.error;
+    error.querySelector('span').textContent = message;
     error.hidden = false;
     field.setAttribute('aria-invalid', 'true');
     setDescribedBy(field, true);
@@ -302,9 +296,12 @@
     setDescribedBy(field, false);
   }
 
+  // Returns true when the field is filled in correctly
   function checkField(field) {
-    if (isEmpty(field)) {
-      showError(field);
+    const problem = window.HubValidate.getProblem(field);
+
+    if (problem !== '') {
+      showError(field, problem);
       return false;
     }
 
@@ -336,13 +333,35 @@
     });
   }
 
+  // If the visitor leaves a field by clicking something (Next, a
+  // checkbox, another field), the check waits until the click has ended.
+  // Otherwise an error appearing under the field would push the rest of
+  // the form down, and the click would land in the wrong place.
+  let isPointerDown = false;
+  const waitingFields = [];
+
+  document.addEventListener('pointerdown', function () {
+    isPointerDown = true;
+  });
+
+  document.addEventListener('pointerup', function () {
+    window.setTimeout(function () {
+      isPointerDown = false;
+
+      waitingFields.splice(0).forEach(function (field) {
+        checkField(field);
+      });
+    }, 0);
+  });
+
   // A field is checked when the visitor leaves it, but only after they
   // typed or chose something, so moving through with Tab shows no errors
-  form.querySelectorAll('[required]').forEach(function (field) {
+  form.querySelectorAll('[required], [data-format]').forEach(function (field) {
     function onChange() {
       field.dataset.touched = 'true';
 
-      if (field.getAttribute('aria-invalid') === 'true' && !isEmpty(field)) {
+      // Remove the error as soon as the field is filled in correctly
+      if (field.getAttribute('aria-invalid') === 'true' && window.HubValidate.getProblem(field) === '') {
         clearError(field);
       }
     }
@@ -351,13 +370,35 @@
     field.addEventListener('change', onChange);
 
     field.addEventListener('blur', function () {
-      if (field.dataset.touched === 'true') {
+      if (field.dataset.touched !== 'true') {
+        return;
+      }
+
+      if (isPointerDown) {
+        waitingFields.push(field);
+      } else {
         checkField(field);
       }
     });
   });
 
   /* ---------- Error summary ---------- */
+
+  // In the summary, a format error starts with the name of the field,
+  // e.g. "Their email address: Enter an email address…", so two email
+  // fields with the same problem can be told apart
+  function describeProblem(field, problem) {
+    const label = document.querySelector('label[for="' + field.id + '"]');
+
+    if (!label || problem !== field.dataset.errorFormat) {
+      return problem;
+    }
+
+    const fieldName = label.childNodes[0].textContent.trim();
+
+    return fieldName + ': ' + problem;
+  }
+
 
   // One link per problem; the link moves straight into the field
   function addSummaryLink(label, target) {
@@ -388,11 +429,11 @@
       isComplete = false;
     }
 
-    getRequiredFields(step).forEach(function (field) {
-      const isFilled = checkField(field);
+    getCheckedFields(step).forEach(function (field) {
+      const isCorrect = checkField(field);
 
-      if (!isFilled) {
-        addSummaryLink(field.dataset.error, field);
+      if (!isCorrect) {
+        addSummaryLink(describeProblem(field, window.HubValidate.getProblem(field)), field);
         isComplete = false;
       }
     });

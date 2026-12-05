@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="../../assets/css/support.css">
     <!-- Scripts: shared behaviour (menu, larger text, links) and page scripts -->
     <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/js/validate.js" defer></script>
     <script src="../../assets/js/contact-form.js" defer></script>
     <script src="../../assets/js/support.js" defer></script>
   </head>
@@ -314,26 +315,27 @@
               <!-- Your name -->
               <div class="field">
                 <label class="field__label" for="support-name">Imię i nazwisko<span class="field__tag">(wymagane)</span></label>
-                <input class="input" id="support-name" name="name" type="text" autocomplete="name" placeholder="np. Anna Kowalska" required data-error="Wpisz imię i nazwisko">
+                <input class="input" id="support-name" name="name" type="text" autocomplete="name" placeholder="np. Anna Kowalska" required data-error="Wpisz imię i nazwisko" maxlength="80" data-format="name" data-error-format="Wpisz imię i nazwisko, każde wielką literą, np. Anna Kowalska">
                 <p class="field__error" id="support-name-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Email address -->
               <div class="field">
                 <label class="field__label" for="support-email">Adres e-mail<span class="field__tag">(wymagane)</span></label>
                 <p class="field__hint" id="support-email-hint">Na ten adres wyślemy odpowiedź.</p>
-                <input class="input" id="support-email" name="email" type="email" autocomplete="email" placeholder="np. anna@example.com" aria-describedby="support-email-hint" required data-error="Wpisz adres e-mail">
+                <input class="input" id="support-email" name="email" type="email" autocomplete="email" placeholder="np. anna@example.com" aria-describedby="support-email-hint" required data-error="Wpisz adres e-mail" maxlength="254" data-format="email" data-error-format="Wpisz adres e-mail w poprawnym formacie, np. anna@example.com">
                 <p class="field__error" id="support-email-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Phone number -->
               <div class="field">
                 <label class="field__label" for="support-phone">Numer telefonu<span class="field__tag">(opcjonalnie)</span></label>
                 <p class="field__hint" id="support-phone-hint">Tylko jeśli chcesz, żebyśmy oddzwonili.</p>
-                <input class="input" id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="np. +48 600 123 456" aria-describedby="support-phone-hint">
+                <input class="input" id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="np. +48 600 123 456" aria-describedby="support-phone-hint" maxlength="20" data-format="phone" data-error-format="Wpisz numer z plusem, numerem kierunkowym kraju i 9 cyframi, np. +48 600 123 456">
+                <p class="field__error" id="support-phone-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Your message -->
               <div class="field">
                 <label class="field__label" for="support-message">Twoja wiadomość<span class="field__tag">(wymagane)</span></label>
-                <textarea class="input" id="support-message" name="message" rows="6" placeholder="np. O której zaczyna się joga na krzesłach?" required data-error="Wpisz wiadomość"></textarea>
+                <textarea class="input" id="support-message" name="message" rows="6" placeholder="np. O której zaczyna się joga na krzesłach?" required data-error="Wpisz wiadomość" maxlength="1000" data-format="message" data-error-format="Napisz co najmniej 10 znaków, abyśmy wiedzieli, jak pomóc"></textarea>
                 <p class="field__error" id="support-message-error" hidden><img class="icon" src="../../assets/images/icons/error.svg" alt="" width="20" height="20"><span></span></p>
               </div>
               <!-- Short privacy note next to the form (PR2) -->
