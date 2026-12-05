@@ -599,8 +599,9 @@
   const detailAccess = dialog.querySelector('[data-detail-access]');
   const detailBring = dialog.querySelector('[data-detail-bring]');
   const noSessionsMessage = dialog.querySelector('[data-dialog-none]');
-  const bookLink = dialog.querySelector('[data-dialog-book]');
-  const contactLink = dialog.querySelector('[data-dialog-contact]');
+  // The Book and Contact buttons are under the service name and at the bottom
+  const bookLinks = dialog.querySelectorAll('[data-dialog-book]');
+  const contactLinks = dialog.querySelectorAll('[data-dialog-contact]');
   const closeButtons = dialog.querySelectorAll('[data-close-dialog]');
 
   // The button that opened the window, so focus can go back to it
@@ -626,22 +627,26 @@
 
     // Services with sessions link to their dates on the Events page;
     // services without any link to Contact instead (FR3)
-    if (!entry.hasSessions) {
-      noSessionsMessage.hidden = false;
-      bookLink.hidden = true;
-      contactLink.hidden = false;
-    } else {
-      noSessionsMessage.hidden = true;
-      bookLink.hidden = false;
-      contactLink.hidden = true;
+    noSessionsMessage.hidden = entry.hasSessions;
 
+    bookLinks.forEach(function (bookLink) {
+      bookLink.hidden = !entry.hasSessions;
+    });
+
+    contactLinks.forEach(function (contactLink) {
+      contactLink.hidden = entry.hasSessions;
+    });
+
+    if (entry.hasSessions) {
       let bookUrl = eventsUrl + '?event=' + encodeURIComponent(service.id);
 
       if (window.HubLinks) {
         bookUrl = window.HubLinks.addIndex(bookUrl);
       }
 
-      bookLink.setAttribute('href', bookUrl);
+      bookLinks.forEach(function (bookLink) {
+        bookLink.setAttribute('href', bookUrl);
+      });
     }
 
     openedFrom = button;

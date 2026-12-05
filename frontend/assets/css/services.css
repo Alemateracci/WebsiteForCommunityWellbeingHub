@@ -217,6 +217,14 @@
   line-height: 1.25;
 }
 
+/* Book button under the service name (Iteration 1, P2) */
+
+.service-dialog__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .service-dialog__lead {
   font-size: 1.15em;
   font-weight: 600;
@@ -312,6 +320,8 @@ body:has(.service-dialog[open]) {
     padding: var(--space-3) var(--space-2);
   }
 
+  .service-dialog__quick,
+  .service-dialog__quick .btn,
   .service-dialog__actions .btn {
     width: 100%;
   }

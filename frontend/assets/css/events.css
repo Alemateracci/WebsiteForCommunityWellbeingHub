@@ -193,9 +193,11 @@
 .date-strip__day {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: .1rem;
 
   width: 100%;
+  height: 100%;
   min-height: 6rem;
   padding: .5rem .25rem;
 
@@ -226,7 +228,8 @@
   font-weight: 700;
 }
 
-/* Number of events: a small round badge, empty days show a dash */
+/* Number of events: a small round badge; days without events show nothing.
+   On the date strip it has a word, e.g. "2 events" (Iteration 1, P3) */
 
 .date-strip__count,
 .calendar__count {
@@ -240,6 +243,15 @@
   color: var(--teal-800);
   background: var(--teal-50);
   border-radius: 999px;
+}
+
+.date-strip__count {
+  padding: .1rem .5rem;
+
+  line-height: 1.25;
+
+  /* Less round, so it still looks tidy when a long word wraps */
+  border-radius: .6rem;
 }
 
 .date-strip__day:not(.has-events) .date-strip__count,
@@ -603,7 +615,7 @@
   }
 
   .date-strip__days li {
-    flex: 0 0 3.6rem;
+    flex: 0 0 5.5rem;
   }
 
   .date-strip__day {

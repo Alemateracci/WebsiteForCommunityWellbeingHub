@@ -586,12 +586,14 @@
         button.classList.add('has-events');
       }
 
-      // Visible text: "Fri", "4", "Dec" and the number of events
+      // Visible text: "Fri", "4", "Dec" and the number of events with a
+      // word, e.g. "2 events", so it is clear what the number means
+      // (Iteration 1, P3)
       button.innerHTML = `
         <span class="date-strip__weekday">${weekday}</span>
         <span class="date-strip__number">${date.getDate()}</span>
         <span class="date-strip__month">${month}</span>
-        <span class="date-strip__count">${count}</span>`;
+        <span class="date-strip__count">${describeCount(count)}</span>`;
 
       button.addEventListener('click', function () {
         selectDate(date);

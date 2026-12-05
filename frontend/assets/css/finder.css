@@ -38,7 +38,8 @@
   height: 3.25rem;
 }
 
-/* Type pills: all in one row; on narrow screens the row scrolls sideways */
+/* Type pills: one row when they fit; on smaller screens they wrap onto
+   more rows, so every pill can be seen (Iteration 1, P1) */
 
 .finder-chips {
   display: grid;
@@ -51,19 +52,12 @@
 
 .finder-chips__list {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: var(--space-1);
 
-  /* Room for the focus outline inside the scrolling row */
-  padding: 5px;
-  margin: -5px;
-  overflow-x: auto;
+  padding: 0;
 
   list-style: none;
-
-  /* A thin scroll bar shows there are more pills to the side */
-  scrollbar-color: var(--field-border) transparent;
-  scrollbar-width: thin;
 }
 
 .finder-chips__list li {
