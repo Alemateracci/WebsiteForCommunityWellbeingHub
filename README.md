@@ -57,6 +57,52 @@ python3 -m http.server 8000
 ```
 Then open `http://localhost:8000`. Press `Ctrl+C` to stop.
 
+## How to run the back end
+
+The back end runs the whole website from one server: the pages, the bookings API, the emails and the cancellation links. The front end options above still work without it, but then bookings are only simulated in the browser.
+
+### What you need to install
+
+- **Node.js 22 or newer** (it includes **npm**). Download the LTS version from https://nodejs.org and install it with the default options.
+- Check that it works by running these two commands in a terminal; both should print a version number:
+  ```bash
+  node -v
+  npm -v
+  ```
+
+Nothing else needs to be installed by hand. Express and the other packages are installed by npm in step 3, and the database is a single SQLite file that the server creates by itself, so no database server (such as MySQL) is needed.
+
+### Steps
+
+1. **Get the project.** Download or clone the repository and open a terminal (Terminal on macOS, PowerShell on Windows).
+2. **Go to the back end folder** inside the project:
+   ```bash
+   cd path/to/project/backend
+   ```
+3. **Install the packages** (only the first time). npm reads `package.json` and downloads Express and the other packages into `backend/node_modules/`. This folder is not in the repository, so this step is always needed:
+   ```bash
+   npm install
+   ```
+4. **Create the settings file** from the template:
+   ```bash
+   cp .env.example .env
+   ```
+   On Windows (PowerShell) use `copy .env.example .env`.
+   The file holds the port, the Hub email address and the mail account that sends the emails. It is not in the repository, so private logins are never pushed. The mail settings can stay empty: the website still works and the emails are printed in the terminal instead of being sent.
+5. **Start the server:**
+   ```bash
+   npm start
+   ```
+   The terminal shows `Community Wellbeing Hub is running at http://localhost:3000`.
+6. **Open the website** at http://localhost:3000. It opens the home page in the browser language. http://localhost:3000/api/health shows whether the API is running.
+7. **Stop the server** with `Ctrl+C` in the terminal.
+
+### If something does not work
+
+- `command not found: node` or `npm`: Node.js is not installed, or the terminal was open during the installation. Install Node.js and open a new terminal.
+- `EADDRINUSE` (port already in use): another program uses port 3000. Change `PORT` in `backend/.env` (for example to `3001`) and open that address instead.
+- `Cannot find module 'express'`: step 3 was skipped or run in the wrong folder. Run `npm install` inside `backend/`.
+
 ## Credits
 
 - Fonts: Lora and Nunito (via Fontsource), SIL Open Font License

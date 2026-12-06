@@ -1,0 +1,20 @@
+{
+  "name": "community-wellbeing-hub-backend",
+  "version": "1.0.0",
+  "description": "Back end of the Community Wellbeing Hub website: serves the front end, stores bookings and sends emails.",
+  "private": true,
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,11 @@
+# Installed packages (recreated with npm install)
+node_modules/
+
+# Private settings: email address and mail login
+backend/.env
+
+# Database file with the bookings (created by the server)
+backend/data/
+
+# macOS folder files
+.DS_Store
