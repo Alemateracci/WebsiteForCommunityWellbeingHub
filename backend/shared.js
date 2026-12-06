@@ -1,8 +1,8 @@
 /*
-  Shared front end files – the same data and rules on the server
+  Shared front end files – the same data on the server
   Purpose: the server uses the front end's own files, so there is only one copy of each:
   - frontend/assets/js/mock-data.js → the events and their sessions (window.HubData)
-  - frontend/assets/js/validate.js  → the field rules for names, emails and phones (window.HubValidate)
+  - frontend/assets/js/format.js    → dates in English, Polish and Ukrainian for the emails (window.HubFormat)
   Both files are written for the browser and put their result on "window".
   Here they run in a small sandbox (Node's vm module) that has its own "window" object,
   and the server reads the results from it. The files themselves are not changed.
@@ -29,9 +29,9 @@ function runBrowserScript(fileName) {
 }
 
 const hubData = runBrowserScript('mock-data.js').HubData;
-const hubValidate = runBrowserScript('validate.js').HubValidate;
+const hubFormat = runBrowserScript('format.js').HubFormat;
 
 module.exports = {
   hubData: hubData,
-  hubValidate: hubValidate
+  hubFormat: hubFormat
 };

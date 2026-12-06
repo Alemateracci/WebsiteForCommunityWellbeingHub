@@ -5,9 +5,9 @@
      with a Change button; otherwise they are chosen from two lists.
    2 Who is coming: for me, or for someone else. For someone else
      only their details and the booker's email are asked (PR7).
-   3 Check and confirm: everything on one screen with Change buttons,
-     the consent boxes and a warning when this browser already booked
-     the same event and date (NFR15).
+   3 Check and confirm: everything on one screen with Change buttons
+     and the consent boxes. When the same person is already booked
+     for the same event and date, the server refuses it (NFR15).
    Fields are checked when the visitor leaves them and when Next or
    Confirm is pressed: required fields must not be empty, and names,
    emails and phone numbers must have the right format (validate.js). Errors show under the
@@ -16,9 +16,13 @@
    storage only, so they are gone when the browser is closed (PR6).
    A reload or Back restores the whole booking; opening the page again
    from a link starts a new booking but keeps the personal details.
-   The booking is not sent anywhere yet: Confirm makes a reference
-   number and opens the confirmation page. The back end will store
-   the booking and send the emails later.
+   Confirm sends the booking to the back end (POST /api/bookings),
+   which saves it and answers with the reference
+   number. While waiting, the button shows a spinner and "Booking…"
+   and cannot be pressed twice. When something goes wrong (no
+   connection, no answer after 15 seconds, already booked, server
+   problem) a message says what happened and what to
+   do, and everything that was filled in stays (NFR14).
    ========================================================= */
 (function () {
   const form = document.querySelector('[data-booking]');
@@ -34,7 +38,6 @@
 
   // Keys for session storage
   const progressKey = 'hubBookingProgress';
-  const bookingsKey = 'hubBookings';
   const lastBookingKey = 'hubLastBooking';
 
   // How far ahead dates can be chosen
@@ -58,7 +61,14 @@
   const radioGroup = form.querySelector('[data-radio-group]');
   const radios = Array.from(radioGroup.querySelectorAll('input[type="radio"]'));
   const forGroups = Array.from(form.querySelectorAll('[data-for-group]'));
-  const twiceWarning = form.querySelector('[data-twice]');
+
+  const sendError = form.querySelector('[data-send-error]');
+  const sendErrorText = form.querySelector('[data-send-error-text]');
+  const sendingStatus = form.querySelector('[data-sending-status]');
+  const confirmButton = form.querySelector('[data-confirm]');
+  const confirmSpinner = form.querySelector('[data-confirm-spinner]');
+  const confirmText = form.querySelector('[data-confirm-text]');
+  const confirmLabel = confirmText.textContent;
 
   let currentStep = 1;
 
@@ -474,6 +484,7 @@
   function goToStep(number) {
     currentStep = number;
     summary.hidden = true;
+    hideSendError();
 
     steps.forEach(function (step) {
       step.hidden = Number(step.dataset.step) !== number;
@@ -481,7 +492,6 @@
 
     if (number === 3) {
       fillReview();
-      checkBookedTwice();
     }
 
     updateProgress();
@@ -620,85 +630,211 @@
 
   dateSelect.addEventListener('change', saveProgress);
 
-  /* ---------- Booked twice (NFR15) ---------- */
+  /* ---------- Confirm: sending the booking to the server ---------- */
 
-  function checkBookedTwice() {
-    const bookings = readStorage(bookingsKey) || [];
-    let isBooked = false;
+  // Address of the back end (the same server that shows the website)
+  const bookingsUrl = '/api/bookings';
 
-    bookings.forEach(function (booking) {
-      if (booking.event === eventSelect.value && booking.date === dateSelect.value) {
-        isBooked = true;
-      }
-    });
+  // How long to wait for an answer before saying something is wrong
+  const waitLimit = 15000;
 
-    twiceWarning.hidden = !isBooked;
+  let isSending = false;
+
+  // Loading state: spinner, "Booking…", a message for screen readers,
+  // and the button cannot start a second booking while the first is on its way
+  function setSending(isOn) {
+    isSending = isOn;
+    confirmSpinner.hidden = !isOn;
+
+    if (isOn) {
+      confirmText.textContent = text.textSending;
+      confirmButton.setAttribute('aria-disabled', 'true');
+      sendingStatus.textContent = text.textSendingStatus;
+    } else {
+      confirmText.textContent = confirmLabel;
+      confirmButton.removeAttribute('aria-disabled');
+      sendingStatus.textContent = '';
+    }
   }
 
-  /* ---------- Confirm ---------- */
+  function hideSendError() {
+    sendError.hidden = true;
+    sendErrorText.textContent = '';
+  }
 
-  // A short code that is easy to read out on the phone,
-  // without letters and numbers that look alike (O and 0, I and 1)
-  function makeReference() {
-    const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let reference = 'CWH-';
+  // Shows the problem above the buttons and moves the screen reader to it
+  function showSendError(message) {
+    sendErrorText.textContent = message;
+    sendError.hidden = false;
+    sendError.focus();
+  }
 
-    for (let index = 0; index < 6; index++) {
-      const position = Math.floor(Math.random() * characters.length);
+  // What is sent to the server: the answers of the chosen person group
+  function buildRequest() {
+    const request = {
+      language: lang,
+      event: eventSelect.value,
+      date: dateSelect.value,
+      forWhom: getChosenRadio(),
+      name: '',
+      email: '',
+      phone: '',
+      bookerEmail: '',
+      privacyAccepted: document.getElementById('booking-privacy').checked,
+      dataAccepted: document.getElementById('booking-data').checked,
+      newsletter: document.getElementById('booking-newsletter').checked
+    };
 
-      reference = reference + characters.charAt(position);
+    if (request.forWhom === 'me') {
+      request.name = getValue('booking-me-name');
+      request.email = getValue('booking-me-email');
+      request.phone = getValue('booking-me-phone');
+    } else {
+      request.name = getValue('booking-other-name');
+      request.email = getValue('booking-other-email');
+      request.phone = getValue('booking-other-phone');
+      request.bookerEmail = getValue('booking-booker-email');
     }
 
-    return reference;
+    return request;
   }
 
-  form.addEventListener('submit', function (event) {
+  // Sends the booking and returns what happened:
+  // { result: 'booked', reference } or { result: 'problem', error }
+  async function sendBooking(request) {
+    // Opened straight from the files: there is no server to send to
+    if (window.location.protocol === 'file:') {
+      return { result: 'problem', error: 'unavailable' };
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(function () {
+      controller.abort();
+    }, waitLimit);
+
+    let response;
+
+    try {
+      response = await fetch(bookingsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+        signal: controller.signal
+      });
+    } catch (error) {
+      window.clearTimeout(timer);
+
+      if (error.name === 'AbortError') {
+        return { result: 'problem', error: 'timeout' };
+      }
+
+      return { result: 'problem', error: 'network' };
+    }
+
+    window.clearTimeout(timer);
+
+    // A page server without the back end (e.g. Live Server) answers with HTML, not JSON
+    const contentType = response.headers.get('Content-Type') || '';
+
+    if (!contentType.includes('application/json')) {
+      if (response.status >= 500) {
+        return { result: 'problem', error: 'server_error' };
+      }
+
+      return { result: 'problem', error: 'unavailable' };
+    }
+
+    let answer;
+
+    try {
+      answer = await response.json();
+    } catch (error) {
+      return { result: 'problem', error: 'server_error' };
+    }
+
+    if (answer.ok === true) {
+      return { result: 'booked', reference: answer.reference };
+    }
+
+    return { result: 'problem', error: answer.error };
+  }
+
+  // The message for each problem the server or the connection can have
+  function getErrorMessage(error) {
+    if (error === 'network') {
+      return text.textErrorNetwork;
+    }
+
+    if (error === 'timeout') {
+      return text.textErrorTimeout;
+    }
+
+    if (error === 'unavailable') {
+      return text.textErrorUnavailable;
+    }
+
+    if (error === 'duplicate') {
+      return text.textErrorDuplicate;
+    }
+
+    return text.textErrorServer;
+  }
+
+  // Saved for the confirmation page
+  function rememberBooking(request, reference) {
+    const booking = {
+      reference: reference,
+      event: request.event,
+      date: request.date,
+      forMe: request.forWhom === 'me',
+      name: request.name,
+      email: request.email,
+      newsletter: request.newsletter
+    };
+
+    if (request.forWhom === 'other') {
+      booking.bookerEmail = request.bookerEmail;
+    }
+
+    writeStorage(lastBookingKey, booking);
+    removeStorage(progressKey);
+  }
+
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
+
+    // A booking is already on its way
+    if (isSending) {
+      return;
+    }
+
+    hideSendError();
 
     if (!checkStep(steps[2])) {
       return;
     }
 
-    const isForMe = getChosenRadio() === 'me';
-    const reference = makeReference();
-    const booking = {
-      reference: reference,
-      event: eventSelect.value,
-      date: dateSelect.value,
-      forMe: isForMe,
-      newsletter: document.getElementById('booking-newsletter').checked
-    };
+    const request = buildRequest();
 
-    if (isForMe) {
-      booking.name = getValue('booking-me-name');
-      booking.email = getValue('booking-me-email');
-    } else {
-      booking.name = getValue('booking-other-name');
-      booking.email = getValue('booking-other-email');
-      booking.bookerEmail = getValue('booking-booker-email');
+    setSending(true);
+
+    const outcome = await sendBooking(request);
+
+    if (outcome.result === 'booked') {
+      rememberBooking(request, outcome.reference);
+
+      let url = text.confirmationUrl + '?ref=' + encodeURIComponent(outcome.reference);
+
+      if (window.HubLinks) {
+        url = window.HubLinks.addIndex(url);
+      }
+
+      window.location.href = url;
+      return;
     }
 
-    // Later: send the booking to the back end here and wait for its answer.
-    // For now it is kept in this browser for the confirmation page.
-    writeStorage(lastBookingKey, booking);
-
-    const bookings = readStorage(bookingsKey) || [];
-
-    bookings.push({
-      event: booking.event,
-      date: booking.date
-    });
-
-    writeStorage(bookingsKey, bookings);
-    removeStorage(progressKey);
-
-    let url = text.confirmationUrl + '?ref=' + encodeURIComponent(reference);
-
-    if (window.HubLinks) {
-      url = window.HubLinks.addIndex(url);
-    }
-
-    window.location.href = url;
+    setSending(false);
+    showSendError(getErrorMessage(outcome.error));
   });
 
   /* ---------- Start ---------- */
@@ -808,7 +944,6 @@
 
   if (currentStep === 3) {
     fillReview();
-    checkBookedTwice();
   }
 
   updateProgress();

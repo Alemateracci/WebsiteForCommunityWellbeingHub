@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Booking page (Ukrainian version)
-  Purpose: three-step booking – 1 choose the event and date (filled in when coming from the Events page), 2 who is coming (me or someone else, PR7), 3 check and confirm with consent boxes. Prototype: only empty fields are checked; progress is kept in session storage (PR6).
+  Purpose: three-step booking – 1 choose the event and date (filled in when coming from the Events page), 2 who is coming (me or someone else, PR7), 3 check and confirm with consent boxes. Confirm sends the booking to the back end (POST /api/bookings) and shows a loading state and any problem; progress is kept in session storage (PR6).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + booking.css.
@@ -106,7 +106,7 @@
         </noscript>
         <!-- The booking form: three steps on one page, only the current step is shown (booking.js).
        The data-text lines are read by booking.js; {n} is replaced. -->
-        <form class="booking" action="#" method="post" novalidate hidden data-booking data-lang="uk" data-confirmation-url="../pidtverdzhennia/" data-text-step-of="Крок {n} з 3" data-text-done="готово" data-text-current="поточний крок" data-text-booked-out="місць немає" data-text-choose-date="Оберіть дату" data-text-choose-event-first="Спершу оберіть подію" data-text-for-me="Для мене" data-text-for-other="Інша людина" data-text-not-given="Не вказано" data-text-available="Є вільні місця">
+        <form class="booking" action="#" method="post" novalidate hidden data-booking data-lang="uk" data-confirmation-url="../pidtverdzhennia/" data-text-step-of="Крок {n} з 3" data-text-done="готово" data-text-current="поточний крок" data-text-booked-out="місць немає" data-text-choose-date="Оберіть дату" data-text-choose-event-first="Спершу оберіть подію" data-text-for-me="Для мене" data-text-for-other="Інша людина" data-text-not-given="Не вказано" data-text-available="Є вільні місця" data-text-sending="Бронюємо…" data-text-sending-status="Надсилаємо бронювання, зачекайте." data-text-error-network="Не вдалося з’єднатися з Hub. Перевірте підключення до інтернету й ще раз натисніть «Підтвердити бронювання». Ваші дані збережено у формі." data-text-error-timeout="Hub занадто довго не відповідає. Зачекайте трохи й ще раз натисніть «Підтвердити бронювання». Якщо бронювання вже збережено, ми вам повідомимо." data-text-error-server="Щось пішло не так з нашого боку. Спробуйте ще раз за кілька хвилин." data-text-error-unavailable="Онлайн-бронювання зараз недоступне." data-text-error-duplicate="Ця людина вже забронювала цю подію на цю дату, тому ми не бронювали вдруге. Перегляньте лист із підтвердженням першого бронювання.">
           <!-- Progress: which step the visitor is on and how many are left (NFR7) -->
           <nav class="steps-nav" aria-label="Кроки бронювання">
             <p class="steps-nav__count" data-step-count>Крок 1 з 3</p>
@@ -252,14 +252,6 @@
           <section class="booking-step" aria-labelledby="booking-step-3" hidden data-step="3">
             <h2 class="booking-step__title" id="booking-step-3" tabindex="-1">Перевірте бронювання</h2>
             <p>Ще нічого не заброньовано. Перевірте дані й натисніть «Підтвердити бронювання».</p>
-            <!-- Warning when this browser already booked the same event and date (NFR15) -->
-            <div class="alert alert--warning" hidden data-twice>
-              <img class="icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="24" height="24">
-              <div>
-                <h3 class="alert__title">Можливо, ви вже це забронювали</h3>
-                <p>У цьому браузері вже є бронювання на цю подію в цей день. Ви все одно можете підтвердити, наприклад, якщо бронюєте для іншої людини.</p>
-              </div>
-            </div>
             <div class="review-block">
               <div class="review-block__head">
                 <h3>Подія</h3>
@@ -332,9 +324,24 @@
                 </label>
               </div>
             </div>
+            <!-- Problem when sending the booking to the server (no connection, booked out, already booked…); booking.js fills in the message -->
+            <div class="alert alert--error" tabindex="-1" hidden data-send-error>
+              <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+              <div>
+                <h3 class="alert__title">Бронювання не зроблено</h3>
+                <p data-send-error-text></p>
+                <p>Також можна забронювати телефоном: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+              </div>
+            </div>
+            <!-- Read out by screen readers while the booking is being sent -->
+            <p class="visually-hidden" role="status" data-sending-status></p>
             <div class="booking-actions">
               <button class="btn btn--secondary" type="button" data-back>Назад</button>
-              <button class="btn btn--primary" type="submit">Підтвердити бронювання</button>
+              <!-- While sending: the spinner shows, the text changes to "Booking…" and the button cannot be pressed again -->
+              <button class="btn btn--primary booking-confirm" type="submit" data-confirm>
+                <span class="booking-confirm__spinner" aria-hidden="true" hidden data-confirm-spinner></span>
+                <span data-confirm-text>Підтвердити бронювання</span>
+              </button>
             </div>
           </section>
         </form>

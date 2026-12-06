@@ -1,13 +1,12 @@
 /* =========================================================
    confirmation.js – Booking confirmation page
    Shows the booking that was just made in this browser: the
-   reference number, the details, who the email was sent to and a
-   link to cancel.
+   reference number, the details and who the email was sent to.
+   Cancelling is only possible with the personal link in the email.
    The booking is read from session storage (saved by booking.js),
    so it is only there until the browser is closed (PR6). When it
    cannot be found, a short message with ways forward is shown.
-   Prototype: the back end will store the booking and send the
-   confirmation email later.
+   The back end saved the booking and sends the confirmation email.
    ========================================================= */
 (function () {
   const page = document.querySelector('[data-confirmation]');
@@ -23,7 +22,6 @@
   const found = page.querySelector('[data-confirm-found]');
   const missing = page.querySelector('[data-confirm-missing]');
   const emailList = page.querySelector('[data-confirm-emails]');
-  const cancelLink = page.querySelector('[data-cancel-link]');
 
   /* ---------- Find the booking ---------- */
 
@@ -111,15 +109,6 @@
     item.textContent = email;
     emailList.appendChild(item);
   });
-
-  // Until the email exists, this link stands in for the link in the email
-  let cancelUrl = page.dataset.cancelUrl + '?event=' + encodeURIComponent(service.id) + '&date=' + booking.date;
-
-  if (window.HubLinks) {
-    cancelUrl = window.HubLinks.addIndex(cancelUrl);
-  }
-
-  cancelLink.setAttribute('href', cancelUrl);
 
   found.hidden = false;
   found.querySelector('h2').focus();

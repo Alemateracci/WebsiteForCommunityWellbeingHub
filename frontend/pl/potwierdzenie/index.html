@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Booking confirmation page (Polish version)
-  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the back end will send the real email later.
+  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the email with the cancellation link is sent by the back end.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + confirmation.css.
@@ -98,7 +98,7 @@
           <h1>Potwierdzenie rezerwacji</h1>
         </div>
       </div>
-      <div class="container confirm-layout" data-confirmation data-lang="pl" data-cancel-url="../anulowanie/">
+      <div class="container confirm-layout" data-confirmation data-lang="pl">
         <noscript>
           <p class="confirm-noscript">Ta strona potrzebuje JavaScriptu, aby pokazać rezerwację. Wszystkie szczegóły są w e-mailu z potwierdzeniem albo zadzwoń: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
         </noscript>
@@ -150,7 +150,7 @@
           <ol class="confirm-next">
             <li>Przeczytaj e-mail z potwierdzeniem. Zawiera wszystkie szczegóły i link do anulowania.</li>
             <li>Przyjdź około 10 minut przed rozpoczęciem. Ktoś z Hubu na Ciebie poczeka.</li>
-            <li>Nie możesz przyjść? Anuluj linkiem z e-maila albo zadzwoń: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, aby ktoś inny mógł zająć miejsce. <a href="../anulowanie/" data-cancel-link>Anuluj tę rezerwację</a></li>
+            <li>Nie możesz przyjść? Anuluj linkiem z e-maila albo zadzwoń: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, aby ktoś inny mógł zająć miejsce.</li>
           </ol>
           <div class="confirm-actions">
             <a class="btn btn--primary" href="../">Przejdź do strony głównej</a>

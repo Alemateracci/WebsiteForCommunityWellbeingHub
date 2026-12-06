@@ -257,17 +257,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Warning: this browser already booked the same event and date */
-
-.alert--warning {
-  background: var(--sand);
-  border-color: var(--urgent);
-}
-
-.alert--warning[hidden] {
-  display: none;
-}
-
 .booking-checks {
   display: grid;
   gap: var(--space-2);
@@ -288,6 +277,40 @@
 
 .booking-actions [data-back] {
   margin-right: auto;
+}
+
+/* Confirm button while the booking is being sent: spinner before "Booking…",
+   in the grey disabled look from global.css (with reduced motion the ring stays still) */
+
+.booking-confirm {
+  gap: var(--space-1);
+}
+
+.booking-confirm[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.booking-confirm__spinner {
+  flex-shrink: 0;
+
+  width: 1.1em;
+  height: 1.1em;
+
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+
+  animation: booking-spin 0.8s linear infinite;
+}
+
+.booking-confirm__spinner[hidden] {
+  display: none;
+}
+
+@keyframes booking-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Smaller screens */

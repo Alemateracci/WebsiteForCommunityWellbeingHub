@@ -8,8 +8,9 @@
   so the server never sends text that the visitor reads.
   Addresses:
   - GET  /api/health    server and database check
-  - POST /api/bookings  save a booking (routes/bookings.js)
-  Next steps add: GET and POST /api/bookings/cancel, POST /api/contact
+  - POST /api/bookings         save a booking (routes/bookings.js)
+  - GET  /api/bookings/cancel  the booking of a cancellation link
+  - POST /api/bookings/cancel  cancel the booking of a cancellation link
 */
 
 const express = require('express');

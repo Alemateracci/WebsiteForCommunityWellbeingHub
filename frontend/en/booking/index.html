@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Booking page (English version)
-  Purpose: three-step booking – 1 choose the event and date (filled in when coming from the Events page), 2 who is coming (me or someone else, PR7), 3 check and confirm with consent boxes. Prototype: only empty fields are checked; progress is kept in session storage (PR6).
+  Purpose: three-step booking – 1 choose the event and date (filled in when coming from the Events page), 2 who is coming (me or someone else, PR7), 3 check and confirm with consent boxes. Confirm sends the booking to the back end (POST /api/bookings) and shows a loading state and any problem; progress is kept in session storage (PR6).
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + booking.css.
@@ -106,7 +106,7 @@
         </noscript>
         <!-- The booking form: three steps on one page, only the current step is shown (booking.js).
        The data-text lines are read by booking.js; {n} is replaced. -->
-        <form class="booking" action="#" method="post" novalidate hidden data-booking data-lang="en" data-confirmation-url="../confirmation/" data-text-step-of="Step {n} of 3" data-text-done="done" data-text-current="current step" data-text-booked-out="booked out" data-text-choose-date="Choose a date" data-text-choose-event-first="Choose an event first" data-text-for-me="For me" data-text-for-other="Someone else" data-text-not-given="Not given" data-text-available="Places available">
+        <form class="booking" action="#" method="post" novalidate hidden data-booking data-lang="en" data-confirmation-url="../confirmation/" data-text-step-of="Step {n} of 3" data-text-done="done" data-text-current="current step" data-text-booked-out="booked out" data-text-choose-date="Choose a date" data-text-choose-event-first="Choose an event first" data-text-for-me="For me" data-text-for-other="Someone else" data-text-not-given="Not given" data-text-available="Places available" data-text-sending="Booking…" data-text-sending-status="Sending your booking, please wait." data-text-error-network="We could not reach the Hub. Check your internet connection and press Confirm booking again. Your details are still filled in." data-text-error-timeout="The Hub is taking too long to answer. Please wait a moment and press Confirm booking again. If the booking was made in the meantime, we will tell you." data-text-error-server="Something went wrong on our side. Please try again in a few minutes." data-text-error-unavailable="Online booking is not available at the moment." data-text-error-duplicate="This person is already booked for this event on this date, so we did not book it twice. Look for the confirmation email from the first booking.">
           <!-- Progress: which step the visitor is on and how many are left (NFR7) -->
           <nav class="steps-nav" aria-label="Booking steps">
             <p class="steps-nav__count" data-step-count>Step 1 of 3</p>
@@ -252,14 +252,6 @@
           <section class="booking-step" aria-labelledby="booking-step-3" hidden data-step="3">
             <h2 class="booking-step__title" id="booking-step-3" tabindex="-1">Check your booking</h2>
             <p>Nothing is booked yet. Check the details, then press Confirm booking.</p>
-            <!-- Warning when this browser already booked the same event and date (NFR15) -->
-            <div class="alert alert--warning" hidden data-twice>
-              <img class="icon" src="../../assets/images/icons/alert-urgent.svg" alt="" width="24" height="24">
-              <div>
-                <h3 class="alert__title">You may have booked this already</h3>
-                <p>This browser already made a booking for this event on this date. You can still confirm, for example if you are booking for another person.</p>
-              </div>
-            </div>
             <div class="review-block">
               <div class="review-block__head">
                 <h3>The event</h3>
@@ -332,9 +324,24 @@
                 </label>
               </div>
             </div>
+            <!-- Problem when sending the booking to the server (no connection, booked out, already booked…); booking.js fills in the message -->
+            <div class="alert alert--error" tabindex="-1" hidden data-send-error>
+              <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+              <div>
+                <h3 class="alert__title">Your booking was not made</h3>
+                <p data-send-error-text></p>
+                <p>You can also book by phone: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
+              </div>
+            </div>
+            <!-- Read out by screen readers while the booking is being sent -->
+            <p class="visually-hidden" role="status" data-sending-status></p>
             <div class="booking-actions">
               <button class="btn btn--secondary" type="button" data-back>Back</button>
-              <button class="btn btn--primary" type="submit">Confirm booking</button>
+              <!-- While sending: the spinner shows, the text changes to "Booking…" and the button cannot be pressed again -->
+              <button class="btn btn--primary booking-confirm" type="submit" data-confirm>
+                <span class="booking-confirm__spinner" aria-hidden="true" hidden data-confirm-spinner></span>
+                <span data-confirm-text>Confirm booking</span>
+              </button>
             </div>
           </section>
         </form>

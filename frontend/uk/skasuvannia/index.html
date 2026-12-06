@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cancellation page (Ukrainian version)
-  Purpose: cancel a booking from the link in the booking email – one question with Yes and No; Yes shows that the booking is cancelled, No goes to the home page. The booking details come from the link (later from the back end), so nothing has to be typed.
+  Purpose: cancel a booking from the link in the booking email – the page loads the booking from the back end with the secret token in the link (GET /api/bookings/cancel), then asks one question with Yes and No; Yes cancels it (POST /api/bookings/cancel) and shows that it is cancelled, No goes to the home page. Nothing has to be typed.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + cancel.css.
@@ -98,16 +98,18 @@
           <p class="page-head__intro">Ви відкрили посилання для скасування з листа про бронювання.</p>
         </div>
       </div>
-      <div class="container cancel-layout" data-cancel data-lang="uk">
+      <div class="container cancel-layout" data-cancel data-lang="uk" data-text-cancelling="Скасовуємо…" data-text-cancelling-status="Скасовуємо бронювання, зачекайте." data-text-not-found-title="Ми не знайшли це бронювання" data-text-not-found="Посилання для скасування може бути неповним. Відкрийте його ще раз із листа про бронювання." data-text-already-title="Це бронювання вже скасовано" data-text-already="Більше нічого робити не потрібно. Якщо все ж хочете прийти, можна забронювати знову, якщо є вільні місця." data-text-load-error-title="Не вдалося завантажити бронювання" data-text-load-error="Щось пішло не так. Перевірте підключення до інтернету й відкрийте посилання знову за кілька хвилин.">
         <noscript>
           <p class="cancel-noscript">Для скасування бронювання потрібен JavaScript. Увімкніть його або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, і ми скасуємо його за вас.</p>
         </noscript>
-        <!-- Step 1: one question with Yes and No (shown by cancel.js) -->
+        <!-- While the booking is loaded from the server (shown by cancel.js) -->
+        <p class="cancel-loading" role="status" hidden data-cancel-loading>Завантажуємо бронювання…</p>
+        <!-- Step 1: the booking and one question with Yes and No -->
         <section class="cancel-card" aria-labelledby="cancel-question" hidden data-cancel-question>
           <img class="cancel-card__icon" src="../../assets/images/icons/calendar.svg" alt="" width="56" height="56">
-          <h2 id="cancel-question">Ви впевнені, що хочете скасувати це бронювання?</h2>
-          <!-- The booking: filled in from the link in the email (?event=…&date=…); hidden when the link has no details -->
-          <dl class="cancel-details" hidden data-cancel-details>
+          <h2 id="cancel-question" tabindex="-1">Ви впевнені, що хочете скасувати це бронювання?</h2>
+          <!-- The booking from the server: event, date and time, place -->
+          <dl class="cancel-details">
             <div class="cancel-details__row">
               <dt>Подія</dt>
               <dd data-cancel-event></dd>
@@ -122,9 +124,23 @@
             </div>
           </dl>
           <p>Ваше місце буде передано іншій людині. Якщо передумаєте, зможете забронювати знову, якщо будуть вільні місця.</p>
-          <!-- Yes cancels; No keeps the booking and goes to the home page -->
+          <!-- Problem when cancelling (no connection, server problem) -->
+          <div class="alert alert--error cancel-error" tabindex="-1" hidden data-cancel-error>
+            <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+            <div>
+              <h3 class="alert__title">Бронювання не скасовано</h3>
+              <p>Щось пішло не так. Перевірте підключення до інтернету й ще раз натисніть «Так, скасувати бронювання».</p>
+              <p>Також можна зателефонувати: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, і ми допоможемо.</p>
+            </div>
+          </div>
+          <!-- Read out by screen readers while the booking is being cancelled -->
+          <p class="visually-hidden" role="status" data-cancel-status></p>
+          <!-- Yes cancels (spinner and "Cancelling…" while waiting); No keeps the booking and goes to the home page -->
           <div class="cancel-card__actions">
-            <button class="btn btn--urgent" type="button" data-cancel-yes>Так, скасувати бронювання</button>
+            <button class="btn btn--urgent cancel-yes" type="button" data-cancel-yes>
+              <span class="cancel-yes__spinner" aria-hidden="true" hidden data-cancel-spinner></span>
+              <span data-cancel-yes-text>Так, скасувати бронювання</span>
+            </button>
             <a class="btn btn--secondary" href="../">Ні, залишити бронювання</a>
           </div>
         </section>
@@ -133,6 +149,17 @@
           <img class="cancel-card__icon" src="../../assets/images/icons/success.svg" alt="" width="56" height="56">
           <h2 id="cancel-done" tabindex="-1">Бронювання скасовано</h2>
           <p>Ми надішлемо вам лист із підтвердженням скасування. Більше нічого робити не потрібно.</p>
+          <div class="cancel-card__actions">
+            <a class="btn btn--primary" href="../">Перейти на головну</a>
+            <a class="btn btn--secondary" href="../podii/">Переглянути інші події</a>
+          </div>
+        </section>
+        <!-- Instead of the question: wrong link, already cancelled or the booking could not be loaded (cancel.js fills in the text) -->
+        <section class="cancel-card cancel-card--problem" aria-labelledby="cancel-problem" hidden data-cancel-problem>
+          <img class="cancel-card__icon" src="../../assets/images/icons/error.svg" alt="" width="56" height="56">
+          <h2 id="cancel-problem" tabindex="-1" data-cancel-problem-title>Ми не знайшли це бронювання</h2>
+          <p data-cancel-problem-text>Посилання для скасування може бути неповним. Відкрийте його ще раз із листа про бронювання.</p>
+          <p>Також можна зателефонувати: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, і ми допоможемо.</p>
           <div class="cancel-card__actions">
             <a class="btn btn--primary" href="../">Перейти на головну</a>
             <a class="btn btn--secondary" href="../podii/">Переглянути інші події</a>

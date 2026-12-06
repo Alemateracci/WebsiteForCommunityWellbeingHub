@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Booking confirmation page (English version)
-  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the back end will send the real email later.
+  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the email with the cancellation link is sent by the back end.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + confirmation.css.
@@ -98,7 +98,7 @@
           <h1>Booking confirmation</h1>
         </div>
       </div>
-      <div class="container confirm-layout" data-confirmation data-lang="en" data-cancel-url="../cancel/">
+      <div class="container confirm-layout" data-confirmation data-lang="en">
         <noscript>
           <p class="confirm-noscript">This page needs JavaScript to show your booking. Your confirmation email has all the details, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
         </noscript>
@@ -150,7 +150,7 @@
           <ol class="confirm-next">
             <li>Read the confirmation email. It has all the details and a link to cancel.</li>
             <li>Come about 10 minutes before the start. Someone from the Hub will meet you.</li>
-            <li>Cannot come? Cancel with the link in the email, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, so someone else can have the place. <a href="../cancel/" data-cancel-link>Cancel this booking</a></li>
+            <li>Cannot come? Cancel with the link in the email, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, so someone else can have the place.</li>
           </ol>
           <div class="confirm-actions">
             <a class="btn btn--primary" href="../">Go to the home page</a>

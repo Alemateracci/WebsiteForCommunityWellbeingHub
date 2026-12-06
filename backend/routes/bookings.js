@@ -1,13 +1,18 @@
 /*
-  Bookings API – POST /api/bookings
+  Bookings API
+  - POST /api/bookings          saves a booking from the booking page
+  - GET  /api/bookings/cancel   the booking of a cancellation link, for the cancel page
+  - POST /api/bookings/cancel   cancels the booking of a cancellation link
+
+  POST /api/bookings
   Purpose: saves a booking from the booking page.
-  The server checks everything again, because checks in the browser can be skipped:
-  1. every field, with the same rules as the front end (validate.js)
-  2. the event and date: the event exists, has a session on that date, the session has not
-     started yet, is within the next 8 weeks and is not full (same sessions as mock-data.js)
-  3. double booking: the same person is not booked for the same session already
+  The fields are checked in the browser only (validate.js), the server does not check them
+  again (see the report, Table 17). Before saving, the server only checks for a double
+  booking: the same person is not booked for the same event on the same date already.
+  The values are saved with a parameterised query, so typed text can never change the database.
   Then it saves the booking with a reference (shown to the visitor) and a cancellation
-  token (secret, sent only by email in the next step) and answers with the reference.
+  token (secret, only sent by email), answers with the reference and after that
+  sends the confirmation email with the cancellation link (mailer.js).
 
   What the front end sends (JSON):
   {
@@ -16,43 +21,41 @@
     "date": "2026-12-10",             session date, YYYY-MM-DD
     "forWhom": "me",                  me or other
     "name": "Anna Kowalska",          the person who comes
-    "email": "anna@example.com",      required for me, optional for other
+    "email": "anna@example.com",      the person's email (optional when booking for someone else)
     "phone": "+48 600 123 456",       optional
-    "bookerEmail": "",                required for other: the person making the booking
-    "privacyAccepted": true,          both required
-    "dataAccepted": true,
-    "newsletter": false               optional
+    "bookerEmail": "",                when booking for someone else: the person making the booking
+    "newsletter": false               consent for the newsletter
   }
 
   Answers:
   - 201 { ok: true, reference: "CWH-7K3QXP" }
-  - 400 { ok: false, error: "invalid_fields", fields: { name: "format", ... } }
-        field problems: "required", "format" or "too_long"
-  - 400 { ok: false, error: "session_not_available" }   no such event or date, or already started
-  - 409 { ok: false, error: "session_full" }
   - 409 { ok: false, error: "duplicate" }
+  - 500 { ok: false, error: "server_error" }   anything else that goes wrong (server.js)
+
+  GET /api/bookings/cancel?token=…  and  POST /api/bookings/cancel  with { "token": "…" }
+  Purpose: the cancellation link in the confirmation email opens the cancel page with the
+  secret token. The page asks for the booking (GET) to show what will be cancelled, and
+  "Yes, cancel my booking" cancels it (POST). The booking is kept in the database with
+  the status "cancelled", and a cancellation email is sent.
+  Only the event and date are sent back, never the name or email, so a link that someone
+  else sees does not show personal details.
+  Answers:
+  - 200 { ok: true, booking: { event: "chair-yoga", date: "2026-12-10", language: "en" } }
+  - 404 { ok: false, error: "not_found" }           no booking with this token
+  - 409 { ok: false, error: "already_cancelled" }   the booking was cancelled before
+  - 500 { ok: false, error: "server_error" }
 */
 
 const crypto = require('crypto');
 const express = require('express');
 const db = require('../db');
-const shared = require('../shared');
+const mailer = require('../mailer');
+const confirmationEmail = require('../emails/booking-confirmation');
+const cancelledEmail = require('../emails/booking-cancelled');
 
 const router = express.Router();
 
 /* ---------- Settings ---------- */
-
-// Same booking window as the booking page (daysAhead in booking.js)
-const daysAhead = 56;
-
-const languages = ['en', 'pl', 'uk'];
-
-// Same longest lengths as the maxlength of the form fields
-const longest = {
-  name: 80,
-  email: 254,
-  phone: 20
-};
 
 // Characters for the reference: no letters and numbers that look alike (O and 0, I and 1),
 // the same as makeReference() in booking.js used before
@@ -72,107 +75,6 @@ function readText(value) {
 // true only when the value is really true (not "true", not 1)
 function readTick(value) {
   return value === true;
-}
-
-/* ---------- Checking the fields ---------- */
-
-// Checks one text field. Returns '', "required", "too_long" or "format"
-function checkText(value, isRequired, maxLength, isValid) {
-  if (value === '') {
-    if (isRequired) {
-      return 'required';
-    }
-
-    return '';
-  }
-
-  if (value.length > maxLength) {
-    return 'too_long';
-  }
-
-  if (!isValid(value)) {
-    return 'format';
-  }
-
-  return '';
-}
-
-// Checks the whole form. Returns the problems by field name (empty when all is fine)
-function findProblems(booking) {
-  const rules = shared.hubValidate;
-  const problems = {};
-  const isForMe = booking.forWhom === 'me';
-  const isForOther = booking.forWhom === 'other';
-
-  if (!languages.includes(booking.language)) {
-    problems.language = 'format';
-  }
-
-  if (booking.event === '') {
-    problems.event = 'required';
-  }
-
-  if (booking.date === '') {
-    problems.date = 'required';
-  }
-
-  if (!isForMe && !isForOther) {
-    problems.forWhom = 'required';
-  }
-
-  const nameProblem = checkText(booking.name, true, longest.name, rules.isValidName);
-
-  if (nameProblem !== '') {
-    problems.name = nameProblem;
-  }
-
-  // The person's email: required when booking for yourself, optional for someone else
-  const emailProblem = checkText(booking.email, isForMe, longest.email, rules.isValidEmail);
-
-  if (emailProblem !== '') {
-    problems.email = emailProblem;
-  }
-
-  const phoneProblem = checkText(booking.phone, false, longest.phone, rules.isValidPhone);
-
-  if (phoneProblem !== '') {
-    problems.phone = phoneProblem;
-  }
-
-  // The booker's email: only used when booking for someone else
-  if (isForOther) {
-    const bookerProblem = checkText(booking.bookerEmail, true, longest.email, rules.isValidEmail);
-
-    if (bookerProblem !== '') {
-      problems.bookerEmail = bookerProblem;
-    }
-  }
-
-  if (!booking.privacyAccepted) {
-    problems.privacyAccepted = 'required';
-  }
-
-  if (!booking.dataAccepted) {
-    problems.dataAccepted = 'required';
-  }
-
-  return problems;
-}
-
-/* ---------- Checking the event and date ---------- */
-
-// The session of the event on that date, or null when it cannot be booked
-// (unknown event, no session on that day, already started or more than 8 weeks ahead)
-function findSession(eventId, date) {
-  const sessions = shared.hubData.upcomingSessions(daysAhead);
-
-  for (const session of sessions) {
-    if (session.event.id === eventId && session.date === date) {
-      return session;
-    }
-  }
-
-  return null;
 }
 
 /* ---------- Double booking ---------- */
@@ -271,39 +173,16 @@ router.post('/', function (request, response) {
     email: readText(body.email).toLowerCase(),
     phone: readText(body.phone),
     bookerEmail: readText(body.bookerEmail).toLowerCase(),
-    privacyAccepted: readTick(body.privacyAccepted),
-    dataAccepted: readTick(body.dataAccepted),
     newsletter: readTick(body.newsletter)
   };
 
-  // 1. Fields
-  const problems = findProblems(booking);
-
-  if (Object.keys(problems).length > 0) {
-    response.status(400).json({ ok: false, error: 'invalid_fields', fields: problems });
-    return;
-  }
-
-  // 2. Event and date
-  const session = findSession(booking.event, booking.date);
-
-  if (session === null) {
-    response.status(400).json({ ok: false, error: 'session_not_available' });
-    return;
-  }
-
-  if (session.left === 0) {
-    response.status(409).json({ ok: false, error: 'session_full' });
-    return;
-  }
-
-  // 3. Double booking
+  // 1. Double booking
   if (isAlreadyBooked(booking)) {
     response.status(409).json({ ok: false, error: 'duplicate' });
     return;
   }
 
-  // 4. Save
+  // 2. Save
   const reference = makeUniqueReference();
   const cancelToken = makeCancelToken();
 
@@ -347,8 +226,123 @@ router.post('/', function (request, response) {
     cancelToken
   );
 
-  // The cancellation token is not sent back: it only goes to the visitor's email (next step)
+  // The cancellation token is not sent back: it only goes to the visitor's email
   response.status(201).json({ ok: true, reference: reference });
+
+  // 3. Confirmation email, after answering, so the visitor never waits for Ethereal
+  sendEmail(confirmationEmail.buildBookingConfirmation, {
+    language: booking.language,
+    eventId: booking.event,
+    date: booking.date,
+    forWhom: booking.forWhom,
+    name: booking.name,
+    email: booking.email,
+    bookerEmail: booking.bookerEmail,
+    reference: reference,
+    cancelToken: cancelToken
+  });
 });
+
+/* ---------- Cancelling with the link from the email ---------- */
+
+// The booking with this cancellation token, or undefined when there is none
+function findByToken(token) {
+  if (typeof token !== 'string' || token === '') {
+    return undefined;
+  }
+
+  return db.prepare('SELECT * FROM bookings WHERE cancel_token = ?').get(token);
+}
+
+// The answer for a token that has no booking or a cancelled one; true when it was sent
+function answerProblem(response, saved) {
+  if (!saved) {
+    response.status(404).json({ ok: false, error: 'not_found' });
+    return true;
+  }
+
+  if (saved.status === 'cancelled') {
+    response.status(409).json({ ok: false, error: 'already_cancelled' });
+    return true;
+  }
+
+  return false;
+}
+
+// Only what the cancel page needs to show the booking (no name, no email)
+function describeForPage(saved) {
+  return {
+    event: saved.event_id,
+    date: saved.session_date,
+    language: saved.language
+  };
+}
+
+// GET /api/bookings/cancel?token=…  – show the booking on the cancel page
+router.get('/cancel', function (request, response) {
+  const saved = findByToken(request.query.token);
+
+  if (answerProblem(response, saved)) {
+    return;
+  }
+
+  response.json({ ok: true, booking: describeForPage(saved) });
+});
+
+// POST /api/bookings/cancel  { token }  – cancel the booking
+router.post('/cancel', function (request, response) {
+  let body = request.body;
+
+  if (!body || typeof body !== 'object') {
+    body = {};
+  }
+
+  const saved = findByToken(body.token);
+
+  if (answerProblem(response, saved)) {
+    return;
+  }
+
+  // Kept in the database with the status and the time of cancelling
+  db.prepare(`
+    UPDATE bookings
+    SET status = 'cancelled', cancelled_at = datetime('now')
+    WHERE id = ?
+  `).run(saved.id);
+
+  response.json({ ok: true, booking: describeForPage(saved) });
+
+  // Cancellation email, after answering
+  sendEmail(cancelledEmail.buildBookingCancelled, {
+    language: saved.language,
+    eventId: saved.event_id,
+    date: saved.session_date,
+    forWhom: saved.for_whom,
+    name: saved.name,
+    email: saved.email,
+    bookerEmail: saved.booker_email,
+    reference: saved.reference
+  });
+});
+
+/* ---------- Sending an email ---------- */
+
+// Builds an email and sends it to Ethereal. A problem never stops the booking or the
+// cancellation: it is only written to the terminal.
+function sendEmail(buildEmail, booking) {
+  try {
+    const email = buildEmail(booking);
+
+    if (email === null) {
+      console.error('Email not sent: event "' + booking.eventId + '" is not in mock-data.js (booking ' + booking.reference + ')');
+      return;
+    }
+
+    mailer.send(email);
+  } catch (error) {
+    // For example a date that does not exist
+    console.error('Email not sent for booking ' + booking.reference + ': ' + error.message);
+  }
+}
 
 module.exports = router;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cancellation page (Polish version)
-  Purpose: cancel a booking from the link in the booking email – one question with Yes and No; Yes shows that the booking is cancelled, No goes to the home page. The booking details come from the link (later from the back end), so nothing has to be typed.
+  Purpose: cancel a booking from the link in the booking email – the page loads the booking from the back end with the secret token in the link (GET /api/bookings/cancel), then asks one question with Yes and No; Yes cancels it (POST /api/bookings/cancel) and shows that it is cancelled, No goes to the home page. Nothing has to be typed.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + cancel.css.
@@ -98,16 +98,18 @@
           <p class="page-head__intro">Otwierasz link do anulowania z e-maila z rezerwacją.</p>
         </div>
       </div>
-      <div class="container cancel-layout" data-cancel data-lang="pl">
+      <div class="container cancel-layout" data-cancel data-lang="pl" data-text-cancelling="Anulujemy…" data-text-cancelling-status="Anulujemy rezerwację, proszę czekać." data-text-not-found-title="Nie znaleźliśmy tej rezerwacji" data-text-not-found="Link do anulowania może być niepełny. Otwórz go ponownie z e-maila z rezerwacją." data-text-already-title="Ta rezerwacja jest już anulowana" data-text-already="Nie musisz robić nic więcej. Jeśli jednak chcesz przyjść, możesz zarezerwować ponownie, o ile są wolne miejsca." data-text-load-error-title="Nie udało się wczytać rezerwacji" data-text-load-error="Coś poszło nie tak. Sprawdź połączenie z internetem i otwórz link ponownie za kilka minut.">
         <noscript>
           <p class="cancel-noscript">Anulowanie rezerwacji wymaga JavaScriptu. Włącz go albo zadzwoń: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, a anulujemy ją za Ciebie.</p>
         </noscript>
-        <!-- Step 1: one question with Yes and No (shown by cancel.js) -->
+        <!-- While the booking is loaded from the server (shown by cancel.js) -->
+        <p class="cancel-loading" role="status" hidden data-cancel-loading>Wczytujemy rezerwację…</p>
+        <!-- Step 1: the booking and one question with Yes and No -->
         <section class="cancel-card" aria-labelledby="cancel-question" hidden data-cancel-question>
           <img class="cancel-card__icon" src="../../assets/images/icons/calendar.svg" alt="" width="56" height="56">
-          <h2 id="cancel-question">Czy na pewno chcesz anulować tę rezerwację?</h2>
-          <!-- The booking: filled in from the link in the email (?event=…&date=…); hidden when the link has no details -->
-          <dl class="cancel-details" hidden data-cancel-details>
+          <h2 id="cancel-question" tabindex="-1">Czy na pewno chcesz anulować tę rezerwację?</h2>
+          <!-- The booking from the server: event, date and time, place -->
+          <dl class="cancel-details">
             <div class="cancel-details__row">
               <dt>Wydarzenie</dt>
               <dd data-cancel-event></dd>
@@ -122,9 +124,23 @@
             </div>
           </dl>
           <p>Twoje miejsce zostanie przekazane innej osobie. Jeśli zmienisz zdanie, możesz zarezerwować ponownie, o ile będą wolne miejsca.</p>
-          <!-- Yes cancels; No keeps the booking and goes to the home page -->
+          <!-- Problem when cancelling (no connection, server problem) -->
+          <div class="alert alert--error cancel-error" tabindex="-1" hidden data-cancel-error>
+            <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+            <div>
+              <h3 class="alert__title">Rezerwacja nie została anulowana</h3>
+              <p>Coś poszło nie tak. Sprawdź połączenie z internetem i ponownie naciśnij Tak, anuluj rezerwację.</p>
+              <p>Możesz też zadzwonić: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, a pomożemy.</p>
+            </div>
+          </div>
+          <!-- Read out by screen readers while the booking is being cancelled -->
+          <p class="visually-hidden" role="status" data-cancel-status></p>
+          <!-- Yes cancels (spinner and "Cancelling…" while waiting); No keeps the booking and goes to the home page -->
           <div class="cancel-card__actions">
-            <button class="btn btn--urgent" type="button" data-cancel-yes>Tak, anuluj rezerwację</button>
+            <button class="btn btn--urgent cancel-yes" type="button" data-cancel-yes>
+              <span class="cancel-yes__spinner" aria-hidden="true" hidden data-cancel-spinner></span>
+              <span data-cancel-yes-text>Tak, anuluj rezerwację</span>
+            </button>
             <a class="btn btn--secondary" href="../">Nie, zachowaj rezerwację</a>
           </div>
         </section>
@@ -133,6 +149,17 @@
           <img class="cancel-card__icon" src="../../assets/images/icons/success.svg" alt="" width="56" height="56">
           <h2 id="cancel-done" tabindex="-1">Rezerwacja została anulowana</h2>
           <p>Wyślemy Ci e-mail z potwierdzeniem anulowania. Nie musisz robić nic więcej.</p>
+          <div class="cancel-card__actions">
+            <a class="btn btn--primary" href="../">Przejdź do strony głównej</a>
+            <a class="btn btn--secondary" href="../wydarzenia/">Zobacz inne wydarzenia</a>
+          </div>
+        </section>
+        <!-- Instead of the question: wrong link, already cancelled or the booking could not be loaded (cancel.js fills in the text) -->
+        <section class="cancel-card cancel-card--problem" aria-labelledby="cancel-problem" hidden data-cancel-problem>
+          <img class="cancel-card__icon" src="../../assets/images/icons/error.svg" alt="" width="56" height="56">
+          <h2 id="cancel-problem" tabindex="-1" data-cancel-problem-title>Nie znaleźliśmy tej rezerwacji</h2>
+          <p data-cancel-problem-text>Link do anulowania może być niepełny. Otwórz go ponownie z e-maila z rezerwacją.</p>
+          <p>Możesz też zadzwonić: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, a pomożemy.</p>
           <div class="cancel-card__actions">
             <a class="btn btn--primary" href="../">Przejdź do strony głównej</a>
             <a class="btn btn--secondary" href="../wydarzenia/">Zobacz inne wydarzenia</a>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Booking confirmation page (Ukrainian version)
-  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the back end will send the real email later.
+  Purpose: shown after a booking – reference number, booking details, who the email was sent to, what happens next and how to cancel. Reads the booking from session storage (PR6); the email with the cancellation link is sent by the back end.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + confirmation.css.
@@ -98,7 +98,7 @@
           <h1>Підтвердження бронювання</h1>
         </div>
       </div>
-      <div class="container confirm-layout" data-confirmation data-lang="uk" data-cancel-url="../skasuvannia/">
+      <div class="container confirm-layout" data-confirmation data-lang="uk">
         <noscript>
           <p class="confirm-noscript">Щоб показати бронювання, цій сторінці потрібен JavaScript. Усі деталі є в листі з підтвердженням, або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>.</p>
         </noscript>
@@ -150,7 +150,7 @@
           <ol class="confirm-next">
             <li>Прочитайте лист із підтвердженням. У ньому всі деталі й посилання для скасування.</li>
             <li>Приходьте приблизно за 10 хвилин до початку. Вас зустріне хтось із Hub.</li>
-            <li>Не зможете прийти? Скасуйте за посиланням з листа або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, щоб місце дісталося комусь іншому. <a href="../skasuvannia/" data-cancel-link>Скасувати це бронювання</a></li>
+            <li>Не зможете прийти? Скасуйте за посиланням з листа або зателефонуйте: <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a>, щоб місце дісталося комусь іншому.</li>
           </ol>
           <div class="confirm-actions">
             <a class="btn btn--primary" href="../">Перейти на головну</a>

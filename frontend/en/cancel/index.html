@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cancellation page (English version)
-  Purpose: cancel a booking from the link in the booking email – one question with Yes and No; Yes shows that the booking is cancelled, No goes to the home page. The booking details come from the link (later from the back end), so nothing has to be typed.
+  Purpose: cancel a booking from the link in the booking email – the page loads the booking from the back end with the secret token in the link (GET /api/bookings/cancel), then asks one question with Yes and No; Yes cancels it (POST /api/bookings/cancel) and shows that it is cancelled, No goes to the home page. Nothing has to be typed.
   Structure: skip link → header → urgent help banner → main content → footer.
   The same page exists in English (en), Polish (pl) and Ukrainian (uk);
   the language switch links between them. Styles: global.css + layout.css + cancel.css.
@@ -98,16 +98,18 @@
           <p class="page-head__intro">You opened the cancellation link from your booking email.</p>
         </div>
       </div>
-      <div class="container cancel-layout" data-cancel data-lang="en">
+      <div class="container cancel-layout" data-cancel data-lang="en" data-text-cancelling="Cancelling…" data-text-cancelling-status="Cancelling your booking, please wait." data-text-not-found-title="We could not find this booking" data-text-not-found="The cancellation link may be incomplete. Open it again from your booking email." data-text-already-title="This booking is already cancelled" data-text-already="You do not need to do anything else. If you want to come after all, you can book again if places are still available." data-text-load-error-title="We could not load your booking" data-text-load-error="Something went wrong. Please check your internet connection and open the link again in a few minutes.">
         <noscript>
           <p class="cancel-noscript">Cancelling a booking needs JavaScript. Please turn it on, or call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a> and we will cancel it for you.</p>
         </noscript>
-        <!-- Step 1: one question with Yes and No (shown by cancel.js) -->
+        <!-- While the booking is loaded from the server (shown by cancel.js) -->
+        <p class="cancel-loading" role="status" hidden data-cancel-loading>Loading your booking…</p>
+        <!-- Step 1: the booking and one question with Yes and No -->
         <section class="cancel-card" aria-labelledby="cancel-question" hidden data-cancel-question>
           <img class="cancel-card__icon" src="../../assets/images/icons/calendar.svg" alt="" width="56" height="56">
-          <h2 id="cancel-question">Are you sure you want to cancel this booking?</h2>
-          <!-- The booking: filled in from the link in the email (?event=…&date=…); hidden when the link has no details -->
-          <dl class="cancel-details" hidden data-cancel-details>
+          <h2 id="cancel-question" tabindex="-1">Are you sure you want to cancel this booking?</h2>
+          <!-- The booking from the server: event, date and time, place -->
+          <dl class="cancel-details">
             <div class="cancel-details__row">
               <dt>Event</dt>
               <dd data-cancel-event></dd>
@@ -122,9 +124,23 @@
             </div>
           </dl>
           <p>Your place will be given to someone else. If you change your mind later, you can book again if places are still available.</p>
-          <!-- Yes cancels; No keeps the booking and goes to the home page -->
+          <!-- Problem when cancelling (no connection, server problem) -->
+          <div class="alert alert--error cancel-error" tabindex="-1" hidden data-cancel-error>
+            <img class="icon" src="../../assets/images/icons/error.svg" alt="" width="24" height="24">
+            <div>
+              <h3 class="alert__title">Your booking was not cancelled</h3>
+              <p>Something went wrong. Please check your internet connection and press Yes, cancel my booking again.</p>
+              <p>You can also call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a> and we will help you.</p>
+            </div>
+          </div>
+          <!-- Read out by screen readers while the booking is being cancelled -->
+          <p class="visually-hidden" role="status" data-cancel-status></p>
+          <!-- Yes cancels (spinner and "Cancelling…" while waiting); No keeps the booking and goes to the home page -->
           <div class="cancel-card__actions">
-            <button class="btn btn--urgent" type="button" data-cancel-yes>Yes, cancel my booking</button>
+            <button class="btn btn--urgent cancel-yes" type="button" data-cancel-yes>
+              <span class="cancel-yes__spinner" aria-hidden="true" hidden data-cancel-spinner></span>
+              <span data-cancel-yes-text>Yes, cancel my booking</span>
+            </button>
             <a class="btn btn--secondary" href="../">No, keep my booking</a>
           </div>
         </section>
@@ -133,6 +149,17 @@
           <img class="cancel-card__icon" src="../../assets/images/icons/success.svg" alt="" width="56" height="56">
           <h2 id="cancel-done" tabindex="-1">Your booking has been cancelled</h2>
           <p>We will send you an email to confirm the cancellation. You do not need to do anything else.</p>
+          <div class="cancel-card__actions">
+            <a class="btn btn--primary" href="../">Go to the home page</a>
+            <a class="btn btn--secondary" href="../events/">See other events</a>
+          </div>
+        </section>
+        <!-- Instead of the question: wrong link, already cancelled or the booking could not be loaded (cancel.js fills in the text) -->
+        <section class="cancel-card cancel-card--problem" aria-labelledby="cancel-problem" hidden data-cancel-problem>
+          <img class="cancel-card__icon" src="../../assets/images/icons/error.svg" alt="" width="56" height="56">
+          <h2 id="cancel-problem" tabindex="-1" data-cancel-problem-title>We could not find this booking</h2>
+          <p data-cancel-problem-text>The cancellation link may be incomplete. Open it again from your booking email.</p>
+          <p>You can also call us on <a href="tel:+48711234567">+48&nbsp;71&nbsp;123&nbsp;45&nbsp;67</a> and we will help you.</p>
           <div class="cancel-card__actions">
             <a class="btn btn--primary" href="../">Go to the home page</a>
             <a class="btn btn--secondary" href="../events/">See other events</a>

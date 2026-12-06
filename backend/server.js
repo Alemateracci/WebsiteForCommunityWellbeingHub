@@ -2,10 +2,11 @@
   Community Wellbeing Hub – back end (Node.js + Express)
   Purpose: runs the whole website from one server.
   - serves the front end (frontend/ folder, root index.html, robots.txt, sitemap.xml, llms.txt)
-  - answers the API under /api (bookings, cancellation and contact form are added in the next steps)
+  - answers the API under /api (bookings and their cancellation)
   - opens the SQLite database with the bookings (db.js)
+  - prepares the sending of emails to the Ethereal test inbox (mailer.js)
   - shows the error page in the right language when a page is not found
-  Settings (port, email addresses, mail login) are read from backend/.env, see .env.example.
+  Settings (port and website address) are read from backend/.env, see .env.example.
   Start with: npm start (or npm run dev to restart on every save)
 */
 
@@ -19,6 +20,7 @@ dotenv.config({ path: path.join(__dirname, '.env'), quiet: true });
 
 // Database (opened and prepared once, when the server starts) and API routes
 const db = require('./db');
+const mailer = require('./mailer');
 const apiRoutes = require('./routes/api');
 
 // Folders of the project
@@ -60,13 +62,12 @@ app.use(express.json({ limit: '20kb' }));
 app.use('/api', apiRoutes);
 
 // Front end files: pages, styles, scripts, fonts and images
-// HTML is checked again on every visit, everything else can be kept by the browser for a day
+// "no-cache": the browser may keep a copy but must ask the server every time whether the
+// file changed. An unchanged file is not sent again (answer 304), a changed one is, so a page
+// never mixes new HTML with an old script or style sheet.
 app.use('/frontend', express.static(frontendFolder, {
-  maxAge: '1d',
-  setHeaders: function (response, filePath) {
-    if (filePath.endsWith('.html')) {
-      response.set('Cache-Control', 'no-cache');
-    }
+  setHeaders: function (response) {
+    response.set('Cache-Control', 'no-cache');
   }
 }));
 
@@ -109,18 +110,8 @@ app.use(function (error, request, response, next) {
     return;
   }
 
-  // Form data that is not valid JSON or is too large
-  if (error.type === 'entity.parse.failed') {
-    response.status(400).json({ ok: false, error: 'invalid_data' });
-    return;
-  }
-
-  if (error.type === 'entity.too.large') {
-    response.status(413).json({ ok: false, error: 'too_large' });
-    return;
-  }
-
-  // Any other problem: written to the terminal, visitors only see a short message
+  // Any problem (also form data that is broken or too large):
+  // written to the terminal, visitors only see a short message
   console.error(error);
 
   if (request.path.startsWith('/api/')) {
@@ -136,6 +127,9 @@ app.listen(port, function () {
   console.log('Community Wellbeing Hub is running at http://localhost:' + port);
   console.log('Database: ' + db.name);
   console.log('Press Ctrl+C to stop.');
+
+  // Get the Ethereal test inbox ready and print its login
+  mailer.setUp();
 });
 
 // Close the database properly when the server is stopped (Ctrl+C)
