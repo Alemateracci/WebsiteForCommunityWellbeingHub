@@ -29,6 +29,10 @@ db.pragma('journal_mode = WAL');
 // Bookings table
 // One row per booking. A cancelled booking is kept and marked as cancelled,
 // so the cancellation link can say "this booking was already cancelled".
+// - name, email, phone: the person who comes to the event
+//   (when booking for someone else, their email and phone are optional)
+// - booker_email: the person who made the booking for someone else (empty when booking for yourself)
+// - emails are saved in lower case, so the double booking check finds Anna@... and anna@... as the same
 db.exec(`
   CREATE TABLE IF NOT EXISTS bookings (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,7 +41,7 @@ db.exec(`
     session_date  TEXT    NOT NULL,
     for_whom      TEXT    NOT NULL CHECK (for_whom IN ('me', 'other')),
     name          TEXT    NOT NULL,
-    email         TEXT    NOT NULL,
+    email         TEXT,
     phone         TEXT,
     booker_email  TEXT,
     newsletter    INTEGER NOT NULL DEFAULT 0 CHECK (newsletter IN (0, 1)),
@@ -49,10 +53,10 @@ db.exec(`
   )
 `);
 
-// Fast search for the double booking check (same person, same event, same date)
+// Fast search for the double booking check (bookings of the same session)
 db.exec(`
-  CREATE INDEX IF NOT EXISTS bookings_same_session
-  ON bookings (email, event_id, session_date)
+  CREATE INDEX IF NOT EXISTS bookings_by_session
+  ON bookings (event_id, session_date)
 `);
 
 module.exports = db;

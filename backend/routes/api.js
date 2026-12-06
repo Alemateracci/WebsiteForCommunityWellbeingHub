@@ -6,11 +6,15 @@
   - problem: { ok: false, error: 'short_code' }
   The front end turns the error code into a message in the page language (EN, PL, UK),
   so the server never sends text that the visitor reads.
-  Next steps add: POST /api/bookings, POST /api/bookings/cancel, POST /api/contact
+  Addresses:
+  - GET  /api/health    server and database check
+  - POST /api/bookings  save a booking (routes/bookings.js)
+  Next steps add: GET and POST /api/bookings/cancel, POST /api/contact
 */
 
 const express = require('express');
 const db = require('../db');
+const bookingsRoutes = require('./bookings');
 
 const router = express.Router();
 
@@ -27,5 +31,8 @@ router.get('/health', function (request, response) {
     time: new Date().toISOString()
   });
 });
+
+// Bookings
+router.use('/bookings', bookingsRoutes);
 
 module.exports = router;
