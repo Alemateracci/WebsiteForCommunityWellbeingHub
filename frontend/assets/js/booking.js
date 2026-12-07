@@ -504,14 +504,17 @@
     heading.focus();
   }
 
-  form.querySelectorAll('[data-next]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const step = steps[currentStep - 1];
+  // Next: check the fields of this step, then show the next step
+  function goNext() {
+    const step = steps[currentStep - 1];
 
-      if (checkStep(step)) {
-        goToStep(currentStep + 1);
-      }
-    });
+    if (checkStep(step)) {
+      goToStep(currentStep + 1);
+    }
+  }
+
+  form.querySelectorAll('[data-next]').forEach(function (button) {
+    button.addEventListener('click', goNext);
   });
 
   // Back never clears what was filled in (NFR14)
@@ -805,6 +808,13 @@
 
     // A booking is already on its way
     if (isSending) {
+      return;
+    }
+
+    // Enter in a field of step 1 or 2 also submits the form:
+    // it works like Next there, so nothing is sent before the last step
+    if (currentStep < steps.length) {
+      goNext();
       return;
     }
 
